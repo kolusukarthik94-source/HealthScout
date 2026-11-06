@@ -1,0 +1,179 @@
+/* India Map and Emergency inherit care-page typography and the chromium-red system. */
+.india-page,.emergency-page {max-width:1160px;}
+.india-page .india-intro {margin:0 0 1.2rem;}
+.india-page .india-intro h1 {font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.18;margin:.7rem 0;}
+.india-page .india-intro p {color:#f2dfe6;}
+.india-page .india-intro .care-hero-link {max-width:230px;}
+.map-search-panel,.emergency-filter-panel {background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:1.3rem 1.5rem;box-shadow:var(--shadow-card);}
+.india-page .india-tabs {display:inline-flex;gap:.3rem;padding:.3rem;background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:13px;margin:0 0 1.2rem;}
+.india-page .india-tabs .btn {min-height:40px;border-radius:10px;font-size:.79rem;padding:.5rem .8rem;box-shadow:none;}
+.india-page .india-tabs .btn-secondary {border-color:transparent;background:transparent;}
+.india-page .india-search {padding:0;border:0;box-shadow:none;border-radius:0;grid-template-columns:minmax(0,1.7fr) minmax(0,1.2fr) minmax(0,.9fr) auto;gap:1rem;}
+.india-page .india-search > div {min-width:0;}
+.india-page .india-search label {font-size:.76rem;color:var(--text-muted);font-weight:650;}
+.india-page .india-search :is(input,select) {min-height:46px;border:1px solid var(--border-color);border-radius:11px;background:var(--bg-subtle);padding:.65rem .8rem;font-size:.86rem;color:var(--text-main);}
+.india-page .india-search .btn {min-height:46px;white-space:normal;}
+.india-page .india-choices {border:1px solid var(--primary-border);border-radius:14px;background:var(--primary-light);padding:1rem;margin-top:1rem;}
+.india-page .india-choices p {font-size:.84rem;font-weight:650;}
+.india-page .india-choices .btn {font-size:.78rem;line-height:1.5;}
+.map-source-note {display:flex;align-items:center;gap:.65rem;color:var(--text-muted);font-size:.78rem;line-height:1.6;margin:1rem .2rem .5rem;}
+.map-source-note .ui-icon {width:18px;height:18px;color:var(--primary);}
+.map-source-note p {margin:0;}
+.india-page .india-status {font-size:.78rem;line-height:1.7;margin:.5rem .2rem 1.1rem;}
+.india-page .india-status.is-error {color:var(--emergency);}
+.india-page .india-workspace {grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:1.2rem;}
+.india-page :is(.india-map-panel,.india-results-panel) {border-radius:20px;border:1px solid var(--border-color);box-shadow:var(--shadow-card);}
+.india-page .india-map-toolbar,.india-page .india-results-heading {padding:1rem 1.2rem;min-height:80px;}
+.india-page .india-map-toolbar strong {font-family:var(--font-heading);font-size:1.05rem;letter-spacing:-.025em;min-width:0;overflow-wrap:anywhere;}
+.india-page .india-map-toolbar .btn {min-height:36px;font-size:.72rem;padding:.4rem .65rem;flex-shrink:0;}
+.india-page .india-results-heading h2 {font-size:1.05rem;letter-spacing:-.025em;margin:.3rem 0 0;}
+.india-page #india-count {font-family:var(--font-heading);border:1px solid var(--primary-border);min-width:32px;text-align:center;font-size:.83rem;}
+.india-page #india-map {height:520px;background:var(--bg-subtle);scroll-margin-top:calc(var(--navbar-height,85px) + 20px);}
+.india-page #india-results-panel {scroll-margin-top:calc(var(--navbar-height,85px) + 20px);}
+.india-page .india-results {height:560px;padding:.6rem;background:var(--bg-subtle);scrollbar-width:thin;}
+.india-page .india-result {padding:1.1rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;margin-bottom:.6rem;transition:border-color 180ms,box-shadow 200ms,background-color 180ms;}
+.india-page .india-result:last-child {margin-bottom:0;}
+.india-page .india-result-title {gap:.65rem;margin-bottom:.7rem;}
+.india-page .india-result-title button {font-family:var(--font-heading);font-size:.94rem;line-height:1.5;font-weight:750;letter-spacing:-.02em;}
+.india-page .india-number {width:26px;height:26px;min-width:26px;font-size:.7rem;border-radius:8px;background:#b32644;}
+.india-page .india-result p {font-size:.75rem;line-height:1.65;margin:.4rem 0;}
+.india-page .india-result .india-bed-label {font-size:.72rem;color:var(--primary-text);background:var(--primary-light);border:1px solid var(--primary-border);border-radius:8px;padding:.4rem .6rem;margin:.8rem 0;}
+.india-page .india-result .india-bed-time {font-size:.68rem;}
+.india-page .india-result.is-selected {box-shadow:inset 3px 0 var(--primary);border-color:var(--primary);background:var(--bg-card);}
+.india-page .india-result-links {gap:.5rem;margin-top:.8rem;align-items:center;}
+.india-page .india-result-links > :is(a,button) {display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:.4rem .6rem;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-card);font:inherit;font-size:.72rem;font-weight:650;color:var(--primary);text-decoration:none;transition:border-color 160ms,background-color 160ms;}
+.india-page .india-result-source {flex-basis:100%;margin-top:.35rem;padding-top:.55rem;border-top:1px solid var(--border-color);}
+.india-page .india-result-source summary {font-size:.71rem;color:var(--text-muted);font-weight:500;}
+.india-page .india-result-source > div {display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem;font-size:.72rem;}
+.india-page .india-empty {font-size:.84rem;padding:2.2rem 1.4rem;line-height:1.8;text-align:center;}
+.india-page .india-empty h3 {color:var(--text-main);font-size:1.1rem;margin:1rem 0 .5rem;letter-spacing:-.025em;}
+.india-page .india-empty p {margin:0;}
+.india-page .india-legend {font-size:.67rem;padding:.85rem 1rem;gap:.8rem;}
+.india-page .india-map-note {font-size:.73rem;line-height:1.6;}
+.india-page .india-coverage,.emergency-help {margin-top:1.2rem;padding:1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border-color);border-radius:15px;}
+.india-page .india-coverage summary,.emergency-help summary {font-size:.83rem;}
+.india-page .india-coverage p,.emergency-help p {font-size:.78rem;line-height:1.8;color:var(--text-muted);margin:.8rem 0;}
+.india-page .leaflet-container {font-family:var(--font-sans);}
+.india-page .leaflet-popup-content-wrapper,.india-page .leaflet-popup-tip {background:var(--bg-card);color:var(--text-main);}
+.india-page .leaflet-popup-content-wrapper {border-radius:14px;}
+.india-page .leaflet-container .leaflet-popup-content {font-size:.79rem;line-height:1.6;min-width:160px;max-width:min(260px,calc(100vw - 100px));overflow-wrap:anywhere;}
+.india-page .leaflet-popup-content a {color:var(--primary);}
+.india-page .leaflet-bar {border:1px solid var(--border-dark);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px #30182020;}
+.india-page .leaflet-bar a {color:var(--text-main);background:var(--bg-card);border-bottom-color:var(--border-color);width:34px;height:34px;line-height:34px;}
+.india-page .leaflet-bar a:hover {background:var(--primary-light);color:var(--primary);}
+.india-page .leaflet-control-attribution {background:var(--bg-card);color:var(--text-muted);font-size:10px;}
+.india-page .leaflet-container .leaflet-control-attribution a {color:var(--primary);}
+.india-page .leaflet-container a.leaflet-popup-close-button {color:var(--text-muted);}
+.map-view-links {display:none;}
+/* Emergency puts location and contact actions ahead of secondary information. */
+.emergency-page .emergency-hero {gap:2rem;margin-bottom:1.2rem;}
+.emergency-hero-actions {display:flex;flex-direction:column;align-items:stretch;gap:.75rem;min-width:190px;}
+.care-page .emergency-gps-btn {background:#fff;color:#8d1931;border:1px solid #fff;min-height:50px;font-size:.9rem;font-weight:750;box-shadow:0 5px 18px #29151d20;}
+.care-page .emergency-gps-btn:is(:hover,:focus-visible) {background:#f9e7ed;color:#721328;border-color:#f9e7ed;}
+.care-page .emergency-gps-btn:disabled {opacity:.7;cursor:wait;transform:none;}
+.emergency-ambulance-link {display:flex;justify-content:center;align-items:center;gap:.5rem;font-size:.84rem;color:#fff;min-height:38px;text-decoration:underline;text-underline-offset:4px;}
+.emergency-ambulance-link .ui-icon {width:17px;height:17px;}
+.emergency-ambulance-link:hover {color:#f9cfdd;}
+.emergency-location-row {display:flex;align-items:center;justify-content:space-between;gap:1.3rem;}
+.emergency-location-info {display:flex;align-items:center;gap:.85rem;flex:1;min-width:0;}
+.emergency-location-info > div {min-width:0;}
+.emergency-location-info .care-eyebrow {margin-bottom:.45rem;}
+#geoStatus {font-size:.87rem;line-height:1.7;overflow-wrap:anywhere;}
+.emergency-district {font-size:.73rem;font-weight:650;min-width:180px;color:var(--text-muted);}
+.emergency-district select {display:block;min-width:0;width:100%;min-height:46px;margin-top:.4rem;border:1px solid var(--border-color);border-radius:11px;padding:.65rem .8rem;background:var(--bg-subtle);color:var(--text-main);font-size:.85rem;}
+.emergency-needs {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0 0;padding:1rem 0 0;border:0;border-top:1px solid var(--border-color);min-width:0;}
+.emergency-needs legend {font-size:.72rem;font-weight:650;color:var(--text-muted);padding:0 .7rem 0 0;}
+.emergency-needs label {display:flex;align-items:center;gap:.5rem;cursor:pointer;padding:.55rem .8rem;border:1px solid var(--border-color);border-radius:11px;font-size:.8rem;min-height:42px;}
+.emergency-needs input {width:17px;height:17px;accent-color:#b91c38;flex-shrink:0;}
+.emergency-needs label:has(input:checked) {background:var(--primary-light);border-color:var(--primary-border);color:var(--primary-text);}
+.emergency-reset {font-size:.76rem;color:var(--primary);font-weight:650;text-underline-offset:4px;margin-left:auto;padding:.5rem 0;}
+.emergency-search-note {display:flex;justify-content:space-between;align-items:center;gap:1.5rem;margin:1rem .2rem 1.8rem;}
+.emergency-search-note p {font-size:.75rem;color:var(--text-muted);line-height:1.8;max-width:650px;margin:0;}
+.emergency-search-note a {font-size:.75rem;line-height:1.8;color:var(--primary);font-weight:650;text-decoration:none;flex-shrink:0;}
+.emergency-search-note a:hover {text-decoration:underline;text-underline-offset:3px;}
+.emergency-search-note .ui-icon {width:15px;height:15px;}
+#emergency-results {scroll-margin-top:calc(var(--navbar-height,85px) + 24px);}
+.emergency-card-list {display:grid;gap:1rem;}
+.emergency-page .triage-card {padding:1.5rem 1.7rem;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-card);box-shadow:var(--shadow-card);margin:0;transition:box-shadow 220ms,border-color 180ms;}
+.emergency-card-heading {display:flex;justify-content:space-between;align-items:start;gap:1.5rem;}
+.emergency-card-heading > div:first-child {min-width:0;flex:1;}
+.emergency-card-heading h2,.emergency-card-heading h3 {font-size:1.24rem;letter-spacing:-.035em;margin:.65rem 0 .4rem;line-height:1.4;}
+.emergency-card-heading p {font-size:.79rem;line-height:1.7;color:var(--text-muted);margin:0;max-width:660px;}
+.emergency-distance {text-align:right;flex-shrink:0;padding-top:.3rem;}
+.emergency-distance strong {font-family:var(--font-heading);font-size:1.9rem;color:var(--primary);letter-spacing:-.05em;display:block;line-height:1.25;}
+.emergency-distance small {font-size:.9rem;letter-spacing:0;}
+.emergency-distance > span {display:block;font-size:.71rem;line-height:1.6;color:var(--text-muted);margin-top:.4rem;}
+.emergency-equipment {display:flex;gap:.4rem;flex-wrap:wrap;margin:.9rem 0 .5rem;}
+.emergency-equipment > span {font-size:.69rem;padding:.3rem .55rem;border:1px solid var(--border-color);border-radius:8px;color:var(--text-muted);background:var(--bg-subtle);}
+.emergency-report-state {border-left:3px solid var(--primary);background:var(--primary-light);color:var(--primary-text);padding:.7rem .9rem;border-radius:0 10px 10px 0;font-size:.79rem;line-height:1.7;margin:1rem 0;}
+.emergency-page .bed-source {font-size:.74rem!important;line-height:1.8;overflow-wrap:anywhere;}
+.emergency-page .triage-actions {display:flex;gap:.65rem;margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--border-color);}
+.emergency-page .triage-actions .btn {flex:0 1 auto;min-width:130px;min-height:44px;justify-content:center;font-size:.8rem;}
+.emergency-page .triage-actions .btn:last-child {margin-left:auto;}
+.emergency-no-match {display:flex;align-items:start;gap:1rem;border:1px solid var(--primary-border);background:var(--bg-card);border-radius:18px;padding:1.3rem;margin-bottom:1.5rem;}
+.emergency-no-match h2 {font-size:1.1rem;letter-spacing:-.025em;margin:0 0 .5rem;}
+.emergency-no-match p {font-size:.84rem;line-height:1.7;color:var(--text-muted);margin:0;}
+.emergency-help {margin-top:1.4rem;}
+@media(hover:hover) and (pointer:fine) {
+ .hs-refined .india-page .india-result:hover,.hs-refined .emergency-page .triage-card:hover {transform:none;border-color:var(--primary-border);box-shadow:0 10px 25px #6d193210;}
+ .india-page .india-result-title button:hover {color:var(--primary);}
+ .india-page .india-result-links > :is(a,button):hover {background:var(--primary-light);border-color:var(--primary-border);}
+ .emergency-needs label:hover {border-color:var(--primary-border);}
+ .emergency-page .triage-actions .btn-primary:hover {transform:translateY(-2px);}
+}
+@media(max-width:1000px) {
+ .india-page .india-search {grid-template-columns:1fr 1fr;}
+ .india-page .india-workspace {grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);}
+ .map-search-panel,.emergency-filter-panel {padding:1.2rem;}
+ .emergency-search-note {align-items:start;flex-direction:column;gap:.5rem;}
+}
+@media(max-width:760px) {
+ .india-page .india-workspace {grid-template-columns:1fr;}
+ .india-page #india-map {height:350px;}
+ .india-page .india-results {height:auto;max-height:650px;}
+ .india-page .map-view-links {display:flex;gap:.5rem;margin:0 0 1rem;}
+ .map-view-links a {display:flex;align-items:center;justify-content:center;flex:1;gap:.5rem;border:1px solid var(--border-color);border-radius:10px;color:var(--primary);background:var(--bg-card);font-size:.8rem;padding:.6rem;text-decoration:none;font-weight:650;}
+ .map-view-links .ui-icon {width:16px;height:16px;}
+ .emergency-page .emergency-hero {flex-direction:column;align-items:start;gap:1.1rem;}
+ .emergency-hero-actions {display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;width:100%;gap:.8rem;}
+ .emergency-hero-actions .emergency-gps-btn {flex:1 1 160px;}
+ .emergency-ambulance-link {flex:0 1 auto;}
+ .emergency-location-row {flex-direction:column;align-items:stretch;gap:1rem;}
+ .emergency-page .triage-card {padding:1.2rem;}
+ .emergency-card-heading {flex-direction:column;gap:.8rem;}
+ .emergency-distance {display:flex;align-items:baseline;gap:.8rem;text-align:left;flex-wrap:wrap;padding:0;}
+ .emergency-distance strong {font-size:1.65rem;}
+ .emergency-distance > span {margin:0;}
+}
+@media(max-width:460px) {
+ .india-page .india-search {grid-template-columns:1fr;gap:.8rem;}
+ .india-page .india-tabs {display:flex;width:100%;}
+ .india-page .india-tabs .btn {flex:1;min-width:0;font-size:.73rem;}
+ .india-page .india-map-toolbar,.india-page .india-results-heading {padding:.85rem 1rem;}
+ .india-page .india-map-toolbar strong {font-size:.9rem;}
+ .india-page .india-result {padding:1rem;}
+ .india-page .india-legend {font-size:.64rem;}
+ .map-source-note {align-items:start;}
+ .emergency-page .triage-actions {display:grid;grid-template-columns:1fr 1fr;}
+ .emergency-page .triage-actions .btn {min-width:0;font-size:.76rem;}
+ .emergency-page .triage-actions .btn:last-child {margin:0;}
+ .emergency-page .triage-actions .btn-primary {grid-column:1/-1;}
+ .emergency-needs {gap:.5rem;}
+ .emergency-needs label {padding:.55rem .7rem;}
+ .emergency-no-match {padding:1rem;gap:.7rem;}
+ .emergency-card-heading h2,.emergency-card-heading h3 {font-size:1.13rem;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .india-page .india-result,.emergency-page .triage-card,.india-page .india-result-links > :is(a,button) {transition:none;}
+ .emergency-page .triage-actions .btn-primary:hover {transform:none;}
+}
+/* The live GPS screen shows status first, then genuine public location results. */
+.emergency-live-alternatives {display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.3rem;margin-top:1rem;font-size:.8rem;}
+.emergency-live-alternatives a {color:var(--primary);font-weight:650;text-underline-offset:3px;}
+.emergency-live-note {font-size:.8rem;line-height:1.65;color:var(--text-muted);margin:1rem 0;}
+#emergencyLiveStatus {font-size:.9rem;line-height:1.6;margin:.2rem 0 0;}
+#emergencyLiveHeading {scroll-margin-top:110px;}
+#emergencyLiveResults {scroll-margin-top:110px;}
+#emergencyLiveMore {display:flex;margin:1.2rem auto;}
+#emergency-live-search [hidden] {display:none!important;}
+#emergency-live-search .emergency-card-heading h3 {font-size:1.12rem;line-height:1.4;letter-spacing:-.025em;margin:.5rem 0;}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Verify your staff email{% endblock %}
+{% block content %}
+<div class="care-shell access-page verification-page"><header class="care-hero"><div><span class="care-kicker">JOIN YOUR HOSPITAL</span><h1>Your team. Your access.</h1><p>Match your employee record, then confirm your work email.</p></div></header>
+<p><a class="btn btn-secondary" href="/hospital-registration">Back to hospital registration</a></p>
+{% if error or message %}<p class="access-feedback {{ 'is-error' if error }}" role="{{ 'alert' if error else 'status' }}">{{ error or message }}</p>{% endif %}
+{% if not mail_ready %}<p class="access-feedback" role="status">Email service is not configured yet. The platform administrator must configure SMTP before staff can receive codes.</p>{% endif %}
+<section class="access-card access-form"><h2>1. Match your staff record</h2><p>Your hospital sets your role. Enter the employee ID and email from its staff list.</p>
+<form method="post" action="/staff-verification/request" class="access-form"><label for="otp-hospital">Hospital</label><select id="otp-hospital" name="hospital_id" required><option value="">Choose verified hospital</option>{% for h in hospitals %}<option value="{{ h.id }}">{{ h.name }}</option>{% endfor %}</select>
+{% if not hospitals %}<p>No hospitals have completed staff-enrollment verification yet.</p>{% endif %}
+<label for="employee-id">Employee ID</label><input id="employee-id" name="employee_id" required maxlength="64" autocomplete="off">
+<label for="work-email">Work email</label><input id="work-email" name="email" type="email" required maxlength="254" autocomplete="email">
+<button class="btn btn-primary" {% if not mail_ready or not hospitals %}disabled{% endif %}>Send verification code</button></form></section>
+<section class="access-card access-form"><h2>2. Verify email</h2><p>Use the latest code from your inbox. Codes expire in 10 minutes. You can request another after 60 seconds, up to 5 times an hour.</p>
+<form method="post" action="/staff-verification/confirm" class="access-form"><label for="staff-otp">Six-digit code</label><input id="staff-otp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button class="btn btn-primary">Verify &amp; activate staff access</button></form><p>After verification, sign in to the staff portal using your existing username and password.</p></section></div>
+{% endblock %}

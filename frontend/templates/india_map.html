@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}India Map & Hospital Search · HealthScout{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/static/css/india-map.css?v=compact-credit-20261103">{% endblock %}
+{% block content %}
+<div class="care-shell india-page">
+    <header class="care-hero india-intro"><div><span class="care-kicker">EXPLORE INDIA</span><h1>Find care on the map.</h1><p>Choose a city. Explore hospital locations nearby.</p></div><a href="/routine" class="btn care-hero-link">Doctors &amp; bed reports {{ icon('arrow') }}</a></header>
+    <section class="map-search-panel" aria-label="Hospital search">
+        <div class="india-tabs" role="group" aria-label="Hospital data source"><button type="button" id="online-mode" class="btn btn-primary" aria-pressed="true">Across India</button><button type="button" id="directory-mode" class="btn btn-secondary" aria-pressed="false">{{ 'Sample' if config.SHOW_DEMO_DIRECTORY else 'Reviewed' }} directory ({{ directory|length }})</button></div>
+        {% include "_map_search.html" %}
+        <div id="place-choices" class="india-choices" hidden aria-label="Choose a matching city"></div>
+    </section>
+    <div class="map-source-note">{{ icon('pin') }}<p><strong>Official sources and reviewed registrations first.</strong> Public map listings are optional and do not confirm quality, beds or appointment access.</p></div>
+    <p id="india-status" class="india-status" role="status" aria-live="polite">Choose a city to begin. Map tiles and directions need internet.</p>
+    <nav class="map-view-links" aria-label="Map and result sections"><a href="#india-map">View map</a><a href="#india-results-panel">View results {{ icon('arrow') }}</a></nav>
+    <div class="india-workspace">
+        <section class="india-map-panel" aria-label="Interactive hospital map"><div class="india-map-toolbar"><strong id="map-area-title">India</strong><button id="fit-map" type="button" class="btn btn-secondary btn-sm">Fit results</button></div><div id="india-map" aria-label="Hospital locations map"></div><p id="map-network-status" class="india-map-note" role="status" hidden>Map tiles could not load. Hospital results and location links are still available.</p><div class="india-legend"><span><i class="india-dot public-dot"></i> Public location</span><span><i class="india-dot sample-dot"></i> Project directory</span></div></section>
+        <section id="india-results-panel" class="india-results-panel" aria-labelledby="india-results-title"><div class="india-results-heading"><div><span class="care-eyebrow">YOUR SEARCH</span><h2 id="india-results-title">Hospital locations</h2></div><span id="india-count" aria-label="Result count">0</span></div><div id="india-results" class="india-results"><div class="india-empty"><span class="care-icon">{{ icon('map') }}</span><h3>Start with a city</h3><p>Search above, then select a hospital to see its pin.</p></div></div></section>
+    </div>
+<p class="india-map-note" id="official-coverage"><strong>{{ official_coverage.hospitals }} hospitals from official sources</strong> · {{ official_coverage.states }} states · {{ official_coverage.union_territories }} union territories · {{ official_coverage.cities }} cities. Each listing links its source. This is a growing directory, not every hospital in India; nearby coverage varies.</p>
+<details class="india-coverage"><summary>Coverage &amp; data sources</summary>{% if public_catalog %}<p><strong>{{ '{:,}'.format(public_catalog.hospital_count|int) }} public hospital locations</strong> · {{ '{:,}'.format(public_catalog.place_count|int) }} indexed places across 28 states and 8 union territories.</p>{% endif %}
+    <p>Search supports Indian places indexed in the included GeoNames dataset. Public map coverage varies: an empty result does not mean there are no hospitals. Results cover your selected radius around the city centre, not every hospital in a state or district. At most 200 public listings are shown per search. Some pins represent approximate hospital-campus centres rather than entrances.</p>
+    <p>City locations: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), snapshot 25 October 2026.
+    Hospital locations: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> via <a href="https://healthsites.io/map?country=India" target="_blank" rel="noopener noreferrer">Healthsites.io</a> (ODbL){% if public_catalog %}, snapshot {{ public_catalog.hospital_snapshot[:10] }}{% endif %}. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map issue</a>.</p>
+    <p>City and hospital searches stay on your computer. The map background loads from OpenStreetMap; directions open Google Maps only when clicked. No patient records or device GPS are sent by India Map. These saved public locations may have changed since the snapshot date; that date is not a bed report timestamp.</p>
+</details>
+
+    <noscript><p class="india-notice">Enable JavaScript for the interactive map, or <a href="/routine">use the project directory</a>.</p></noscript>
+</div>
+<script id="india-directory-data" type="application/json">{{ {'hospitals':directory, 'focused_hospital':focused_hospital, 'demo_mode':config.SHOW_DEMO_DIRECTORY}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/vendor/leaflet/leaflet.js"></script><script src="/static/js/india-map.js?v=compact-credit-20261103"></script>{% endblock %}

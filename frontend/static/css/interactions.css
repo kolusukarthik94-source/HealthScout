@@ -1,0 +1,1040 @@
+/* ==========================================================================
+   HealthScout · Interaction Layer
+   --------------------------------------------------------------------------
+   Additive polish for the HealthScout web frontend. Loads AFTER theme.css.
+   It never rewrites your existing rules — it layers on top using the same
+   design tokens (--primary, --radius-*, --shadow-*, --dur-*, --ease-*).
+
+   CONTENTS
+     1.  Tokens (extensions only)
+     2.  Motion primitives — exactly three: lift / rise / pop
+     3.  Pointer spotlight (cursor-following glow)
+     4.  Surface elevation on hover
+     5.  Buttons — press, ripple, sheen
+     6.  Navigation — animated underline, auto-hide on scroll
+     7.  Scroll progress bar
+     8.  Back-to-top with progress ring
+     9.  Live status pills (PENDING → CONFIRMED → …)
+     10. Number morph (bed counters 5 → 4)
+     11. Focus ring & keyboard polish
+     12. Reduced-motion kill switch
+     13. Dark theme adjustments
+
+   Conventions
+     • Hover effects live inside @media (hover:hover) and (pointer:fine),
+       so touch devices never get "sticky" hover states.
+     • Every animation is disabled under prefers-reduced-motion.
+     • No animation lasts longer than 420ms. No bounce. No spin. No layout shift.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOKENS — extensions only, existing tokens are untouched
+   ========================================================================== */
+:root {
+    /* Motion durations, aligned to your existing scale */
+    --hs-dur-1: 140ms;   /* micro: press, colour */
+    --hs-dur-2: 240ms;   /* standard: hover lift */
+    --hs-dur-3: 380ms;   /* entrance: reveal, transition */
+    --hs-ease: cubic-bezier(0.22, 1, 0.36, 1);   /* ease-out, no overshoot */
+    --hs-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Elevation steps */
+    --hs-lift-1: translateY(-2px);
+    --hs-lift-2: translateY(-4px);
+    --hs-shadow-1: 0 6px 18px #58233810, 0 2px 6px #58233808;
+    --hs-shadow-2: 0 16px 38px #58233818, 0 4px 12px #5823380c;
+    --hs-ring: 0 0 0 1px var(--primary-border);
+
+    /* Accent glows */
+    --hs-glow: 0 0 0 1px #b91c3838, 0 10px 30px #b91c381f;
+    --hs-spotlight: radial-gradient(
+        340px circle at var(--hs-mx, 50%) var(--hs-my, 0%),
+        #b91c3814,
+        transparent 62%
+    );
+}
+
+[data-theme="dark"] {
+    --hs-shadow-1: 0 6px 18px #0006, 0 2px 6px #0004;
+    --hs-shadow-2: 0 16px 38px #0008, 0 4px 12px #0005;
+    --hs-glow: 0 0 0 1px #ff9cb040, 0 10px 30px #b91c3840;
+    --hs-spotlight: radial-gradient(
+        340px circle at var(--hs-mx, 50%) var(--hs-my, 0%),
+        #ff9cb014,
+        transparent 62%
+    );
+}
+
+/* ==========================================================================
+   2. MOTION PRIMITIVES — three, used everywhere, nothing else
+   ========================================================================== */
+
+/* -- rise: entrance. Elements start hidden ONLY when JS is confirmed,
+      so a no-JS visitor still sees a complete page. ----------------------- */
+.hs-js [data-hs-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    will-change: opacity, transform;
+}
+.hs-js [data-hs-reveal].hs-revealed {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity var(--hs-dur-3) var(--hs-ease) var(--hs-delay, 0ms),
+        transform var(--hs-dur-3) var(--hs-ease) var(--hs-delay, 0ms);
+    will-change: auto;
+}
+
+/* -- lift: hover elevation ------------------------------------------------ */
+.hs-lift {
+    transition:
+        transform var(--hs-dur-2) var(--hs-ease),
+        box-shadow var(--hs-dur-2) var(--hs-ease),
+        border-color var(--hs-dur-2) var(--hs-ease);
+}
+
+/* -- pop: press feedback -------------------------------------------------- */
+.hs-pop {
+    transition: transform var(--hs-dur-1) var(--hs-ease-soft);
+}
+.hs-pop:active {
+    transform: scale(0.975);
+}
+
+/* ==========================================================================
+   3. POINTER SPOTLIGHT — a soft light that follows the cursor across cards
+   ========================================================================== */
+.hs-spot {
+    position: relative;
+    isolation: isolate;
+}
+.hs-spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--hs-spotlight);
+    opacity: 0;
+    transition: opacity var(--hs-dur-2) var(--hs-ease);
+    pointer-events: none;
+    z-index: 0;
+}
+.hs-spot > * {
+    position: relative;
+    z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+    .hs-spot:hover::before,
+    .hs-spot:focus-within::before {
+        opacity: 1;
+    }
+}
+
+/* A thin accent bar that grows along the top edge on hover */
+.hs-edge {
+    position: relative;
+    overflow: hidden;
+}
+.hs-edge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary), #e0576f);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--hs-dur-3) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .hs-edge:hover::after,
+    .hs-edge:focus-within::after {
+        transform: scaleX(1);
+    }
+}
+
+/* ==========================================================================
+   4. SURFACE ELEVATION — cards, shortcuts, tiles
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+    .hs-surface:hover,
+    .hs-surface:focus-within {
+        transform: var(--hs-lift-2);
+        box-shadow: var(--hs-shadow-2);
+        border-color: var(--primary-border);
+    }
+}
+
+/* Home shortcut tiles: icon nudge + arrow slide */
+.home-shortcut {
+    transition:
+        transform var(--hs-dur-2) var(--hs-ease),
+        box-shadow var(--hs-dur-2) var(--hs-ease),
+        border-color var(--hs-dur-2) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .home-shortcut:hover {
+        transform: var(--hs-lift-2);
+        box-shadow: var(--hs-shadow-2);
+        border-color: var(--primary-border);
+    }
+    .home-shortcut:hover .home-shortcut-icon {
+        transform: translateY(-2px) scale(1.06);
+        background: var(--primary-light);
+        color: var(--primary-text);
+    }
+    .home-shortcut:hover .home-shortcut-arrow {
+        transform: translateX(5px);
+        opacity: 1;
+    }
+}
+.home-shortcut-icon,
+.home-shortcut-arrow {
+    transition:
+        transform var(--hs-dur-2) var(--hs-ease),
+        background-color var(--hs-dur-2) var(--hs-ease),
+        color var(--hs-dur-2) var(--hs-ease),
+        opacity var(--hs-dur-2) var(--hs-ease);
+}
+.home-shortcut-arrow {
+    opacity: 0.45;
+}
+
+/* Specialty icon buttons */
+.specialty-icon-btn {
+    transition:
+        transform var(--hs-dur-2) var(--hs-ease),
+        box-shadow var(--hs-dur-2) var(--hs-ease),
+        border-color var(--hs-dur-2) var(--hs-ease),
+        background-color var(--hs-dur-2) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .specialty-icon-btn:hover {
+        transform: var(--hs-lift-1);
+        box-shadow: var(--hs-shadow-1);
+        border-color: var(--primary-border);
+    }
+    .specialty-icon-btn:hover .icon-symbol {
+        transform: scale(1.14);
+    }
+}
+.specialty-icon-btn .icon-symbol {
+    display: inline-block;
+    transition: transform var(--hs-dur-2) var(--hs-ease);
+}
+
+/* Small chips / tags / district links */
+.home-district-chip,
+.scheme-tag,
+.helpline-chip,
+.care-pill,
+.badge-verified {
+    transition:
+        transform var(--hs-dur-1) var(--hs-ease),
+        background-color var(--hs-dur-1) var(--hs-ease),
+        border-color var(--hs-dur-1) var(--hs-ease),
+        box-shadow var(--hs-dur-1) var(--hs-ease),
+        color var(--hs-dur-1) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .home-district-chip:hover,
+    .helpline-chip:hover {
+        transform: var(--hs-lift-1);
+        background: var(--primary-light);
+        border-color: var(--primary-border);
+        color: var(--primary-text);
+        box-shadow: var(--hs-shadow-1);
+    }
+}
+
+/* Table rows */
+tbody tr {
+    transition: background-color var(--hs-dur-1) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    tbody tr:hover {
+        background-color: var(--primary-light);
+    }
+}
+
+/* ==========================================================================
+   5. BUTTONS — press, ripple, sheen
+   ========================================================================== */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform var(--hs-dur-1) var(--hs-ease-soft),
+        box-shadow var(--hs-dur-2) var(--hs-ease),
+        background-color var(--hs-dur-1) var(--hs-ease),
+        border-color var(--hs-dur-1) var(--hs-ease),
+        color var(--hs-dur-1) var(--hs-ease);
+}
+.btn:active {
+    transform: scale(0.975);
+    transition-duration: var(--hs-dur-1);
+}
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        box-shadow: var(--hs-glow);
+        transform: var(--hs-lift-1);
+    }
+    .btn-secondary:hover,
+    .btn-outline:hover {
+        box-shadow: var(--hs-shadow-1);
+        transform: var(--hs-lift-1);
+    }
+}
+
+/* Ripple — span injected by interactions.js */
+.hs-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: currentColor;
+    opacity: 0.22;
+    pointer-events: none;
+    animation: hs-ripple 520ms var(--hs-ease) forwards;
+}
+@keyframes hs-ripple {
+    to {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* Sheen sweep across primary buttons on hover */
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        #ffffff2e 48%,
+        transparent 66%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover::after {
+        animation: hs-sheen 700ms var(--hs-ease);
+    }
+}
+@keyframes hs-sheen {
+    to {
+        transform: translateX(120%);
+    }
+}
+
+/* ==========================================================================
+   6. NAVIGATION — animated underline + auto-hide on scroll
+   ========================================================================== */
+.navbar {
+    transition:
+        transform var(--hs-dur-3) var(--hs-ease),
+        box-shadow var(--hs-dur-2) var(--hs-ease),
+        background-color var(--hs-dur-2) var(--hs-ease);
+}
+.hs-js .navbar {
+    will-change: transform;
+}
+/* Added by interactions.js when scrolling down past the fold */
+.navbar.hs-nav-hidden {
+    transform: translateY(-102%);
+}
+.navbar.hs-nav-solid {
+    box-shadow: var(--hs-shadow-1);
+}
+
+/* Animated underline that replaces the plain background-pill hover */
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--hs-dur-2) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+        transform: scaleX(1);
+    }
+}
+.nav-link.active::after {
+    transform: scaleX(1);
+    background: var(--primary);
+}
+
+/* Brand badge reacts to hover */
+.logo-badge {
+    transition:
+        transform var(--hs-dur-2) var(--hs-ease),
+        box-shadow var(--hs-dur-2) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .nav-brand:hover .logo-badge {
+        transform: rotate(-90deg) scale(1.06);
+        box-shadow: var(--hs-glow);
+    }
+}
+
+/* ==========================================================================
+   7. SCROLL PROGRESS BAR
+   ========================================================================== */
+.hs-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    z-index: 1200;
+    background: transparent;
+    pointer-events: none;
+}
+.hs-progress > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #e0576f);
+    box-shadow: 0 0 10px #b91c3866;
+    transition: width 90ms linear;
+}
+
+/* ==========================================================================
+   8. BACK-TO-TOP with progress ring
+   ========================================================================== */
+.hs-totop {
+    position: fixed;
+    right: clamp(0.9rem, 2.5vw, 1.6rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.2rem);
+    z-index: 1150;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--primary-text);
+    box-shadow: var(--hs-shadow-1);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.9);
+    transition:
+        opacity var(--hs-dur-2) var(--hs-ease),
+        transform var(--hs-dur-2) var(--hs-ease),
+        visibility var(--hs-dur-2) step-end,
+        box-shadow var(--hs-dur-2) var(--hs-ease);
+}
+.hs-totop.hs-show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-timing-function: var(--hs-ease);
+    transition-property: opacity, transform, visibility, box-shadow;
+}
+@media (hover: hover) and (pointer: fine) {
+    .hs-totop:hover {
+        transform: var(--hs-lift-1);
+        box-shadow: var(--hs-glow);
+    }
+}
+.hs-totop svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+.hs-totop circle {
+    fill: none;
+    stroke-width: 2.5;
+    cx: 23;
+    cy: 23;
+    r: 20;
+}
+.hs-totop .hs-ring-track {
+    stroke: var(--border-color);
+}
+.hs-totop .hs-ring-fill {
+    stroke: var(--primary);
+    stroke-linecap: round;
+    stroke-dasharray: 125.6;
+    stroke-dashoffset: 125.6;
+    transition: stroke-dashoffset 90ms linear;
+}
+.hs-totop span {
+    font-size: 1rem;
+    line-height: 1;
+}
+/* Lift above the mobile bottom bar */
+@media (max-width: 900px) {
+    .hs-totop {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 4.6rem);
+        width: 42px;
+        height: 42px;
+    }
+    .hs-totop svg {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   9. LIVE STATUS PILLS — PENDING → CONFIRMED → COMPLETED / CANCELLED
+   ========================================================================== */
+.hs-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full, 999px);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    transition:
+        background-color var(--hs-dur-3) var(--hs-ease),
+        color var(--hs-dur-3) var(--hs-ease),
+        border-color var(--hs-dur-3) var(--hs-ease),
+        box-shadow var(--hs-dur-3) var(--hs-ease);
+}
+.hs-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform var(--hs-dur-3) var(--hs-ease);
+}
+
+.hs-status[data-status="pending"] {
+    background: #fff5e6;
+    color: #92600a;
+    border-color: #f2d9a8;
+}
+.hs-status[data-status="pending"]::before {
+    animation: hs-dot-pulse 1.8s var(--hs-ease-soft) infinite;
+}
+.hs-status[data-status="confirmed"] {
+    background: #e7f6ee;
+    color: #14663c;
+    border-color: #b3e2c7;
+}
+.hs-status[data-status="completed"] {
+    background: #eaf0fa;
+    color: #26487f;
+    border-color: #c3d4ef;
+}
+.hs-status[data-status="cancelled"],
+.hs-status[data-status="expired"] {
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .hs-status[data-status="pending"] {
+    background: #3d2e15;
+    color: #ffce7a;
+    border-color: #6b5220;
+}
+[data-theme="dark"] .hs-status[data-status="confirmed"] {
+    background: #163326;
+    color: #7fe0aa;
+    border-color: #2c6446;
+}
+[data-theme="dark"] .hs-status[data-status="completed"] {
+    background: #1c2740;
+    color: #a8c4f0;
+    border-color: #33456b;
+}
+
+@keyframes hs-dot-pulse {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%      { transform: scale(1.6); opacity: 0.45; }
+}
+
+/* One-shot flash when a status changes in place (live updates) */
+.hs-flash {
+    animation: hs-flash 900ms var(--hs-ease);
+}
+@keyframes hs-flash {
+    0%   { box-shadow: 0 0 0 0 #b91c3866; }
+    35%  { box-shadow: 0 0 0 7px #b91c3800; }
+    100% { box-shadow: 0 0 0 0 #b91c3800; }
+}
+
+/* ==========================================================================
+   10. NUMBER MORPH — bed counters animating 5 → 4
+   ========================================================================== */
+.hs-num {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    transition: color var(--hs-dur-3) var(--hs-ease);
+}
+.hs-num.hs-num-down { color: var(--primary); }
+.hs-num.hs-num-up   { color: #14663c; }
+[data-theme="dark"] .hs-num.hs-num-up { color: #7fe0aa; }
+
+/* A small delta badge that floats up and fades */
+.hs-delta {
+    position: absolute;
+    font-size: 0.75rem;
+    font-weight: 800;
+    pointer-events: none;
+    animation: hs-delta 1100ms var(--hs-ease) forwards;
+}
+@keyframes hs-delta {
+    0%   { opacity: 0; transform: translateY(4px); }
+    20%  { opacity: 1; transform: translateY(-2px); }
+    100% { opacity: 0; transform: translateY(-18px); }
+}
+
+/* Skeleton shimmer for loading regions */
+.hs-skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--bg-subtle) 25%,
+        var(--border-color) 37%,
+        var(--bg-subtle) 63%
+    );
+    background-size: 400% 100%;
+    animation: hs-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm, 8px);
+}
+@keyframes hs-shimmer {
+    0%   { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+/* ==========================================================================
+   11. FOCUS RING & KEYBOARD POLISH
+   ========================================================================== */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring, var(--primary));
+    outline-offset: 2px;
+    border-radius: var(--radius-sm, 8px);
+}
+/* Remove the default focus ring only where we supply our own */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Smooth anchor scrolling with room for the sticky navbar */
+html {
+    scroll-behavior: smooth;
+}
+:target,
+[id] {
+    scroll-margin-top: calc(var(--navbar-height, 64px) + 1rem);
+}
+
+/* Lenis smooth scrolling (Darkroom Engineering) */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+/* Details/summary: animate the marker */
+details > summary {
+    cursor: pointer;
+    transition: color var(--hs-dur-1) var(--hs-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    details > summary:hover {
+        color: var(--primary-text);
+    }
+}
+
+/* ==========================================================================
+   12. REDUCED MOTION — everything off, instantly
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .hs-js [data-hs-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .hs-totop,
+    .hs-progress {
+        transition: none !important;
+    }
+    .btn-primary:hover::after {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   13. DARK THEME ADJUSTMENTS
+   ========================================================================== */
+[data-theme="dark"] .hs-surface:hover,
+[data-theme="dark"] .home-shortcut:hover {
+    border-color: var(--primary-border);
+}
+[data-theme="dark"] .hs-ripple {
+    opacity: 0.3;
+}
+
+/* UI UX Pro Max refinement: shared surfaces, readable controls, quiet motion. */
+.hs-refined {
+    --bg-page: #f6f5f7;
+    --bg-subtle: #f0edf1;
+    --border-color: #e3dfe5;
+    --text-main: #292330;
+    --text-muted: #625968;
+    --shadow-card: 0 2px 4px #26132b03, 0 12px 32px #26132b06;
+    --hs-lift-2: translateY(-3px);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] .hs-refined {
+    --bg-page: #181419;
+    --bg-subtle: #352a32;
+    --border-color: #51444f;
+    --text-main: #fff3f7;
+    --text-muted: #dac9d2;
+    --shadow-card: 0 12px 32px #0003;
+}
+.hs-refined .main-wrapper {padding-top: 1.75rem; padding-bottom: 6rem;}
+.hs-refined :is(h1,h2,h3) {text-wrap: balance;}
+.hs-refined :is(.navbar,.auth-header) .brand-text {letter-spacing: -.045em; font-weight: 800;}
+.hs-refined .navbar {backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-color);}
+.hs-refined .nav-link {border-radius: 9px; font-weight: 650;}
+.hs-refined .nav-link.active {background: var(--primary-light); color: var(--primary-text);}
+.hs-refined .offline-access {font-size: .75rem; padding: .55rem 1rem; background: var(--bg-card); color: var(--text-muted); border-bottom: 1px solid var(--border-color);}
+.hs-refined :is(.home-hero,.care-hero,.ops-hero,.reports-hero) {
+    border: 1px solid #ffffff1f;
+    border-radius: 28px;
+    box-shadow: 0 18px 42px #521e3014;
+}
+.hs-refined .home-hero {
+    padding: clamp(1.5rem,4.5vw,3.75rem);
+    background: radial-gradient(ellipse at 95% 10%,#d8527040,transparent 55%),linear-gradient(115deg,#321421,#771a35 70%,#9c2844);
+}
+.hs-refined .home-hero h1 {font-size: clamp(2.4rem,5vw,4.4rem); letter-spacing: -.055em; line-height: 1.08; font-weight: 800;}
+.hs-refined .home-hero > p {font-size: 1.08rem; max-width: 540px; color: #f1dfe6;}
+.hs-refined .home-eyebrow {font-size: .75rem; letter-spacing: .16em;}
+.hs-refined .home-hero .main-search .site-search-controls {border-radius: 18px; padding: .55rem; gap: .5rem;}
+.hs-refined #voiceSearchBtn {width: 44px; height: 44px; border-radius: 12px;}
+.hs-refined .main-search .site-search-controls {grid-template-columns: minmax(0,1fr) 44px auto;}
+.hs-refined .search-suggestions {padding: .6rem; border-radius: 18px;}
+.hs-refined .search-suggestion {min-height: 52px; border-radius: 11px;}
+.hs-refined .home-section-heading {margin: 2.5rem 0 1.25rem;}
+.hs-refined .home-section-heading h2 {font-size: clamp(1.3rem,2vw,1.7rem); letter-spacing: -.035em;}
+.hs-refined .home-shortcuts {gap: 1rem;}
+.hs-refined .home-shortcut {padding: 1.65rem; border-radius: 22px; box-shadow: var(--shadow-card);}
+.hs-refined .home-shortcut-icon {width: 52px; height: 52px; border-radius: 16px; margin-bottom: 1.6rem;}
+.hs-refined .home-shortcut h3 {font-size: 1.05rem; line-height: 1.4;}
+.hs-refined .home-shortcut p {font-size: .9rem; line-height: 1.65;}
+.hs-refined .home-shortcut-arrow {opacity: 1; border: 1px solid var(--border-color); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center;}
+.hs-refined :is(.care-card,.ops-panel,.report-kpi,.hospital-card,.home-help) {border-color: var(--border-color); border-radius: 20px; box-shadow: var(--shadow-card);}
+.hs-refined .care-card {padding: 1.5rem;}
+.hs-refined :is(.care-intro,.care-meta,.care-footnote,.report-status,.auth-form-intro) {font-size: .9rem; line-height: 1.7;}
+.hs-refined :is(.care-hero,.ops-hero,.reports-hero) h1 {line-height: 1.15; letter-spacing: -.04em;}
+.hs-refined .auth-form-panel {box-shadow: var(--shadow-card);}
+.hs-refined .auth-form label {font-size: .9rem; margin-top: 1.15rem;}
+.hs-refined :is(.auth-form,.care-shell,.ops-shell) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),select,textarea) {font-size: 1rem; border-radius: 12px; min-height: 48px;}
+.hs-refined .btn {min-height: 44px; font-weight: 700; letter-spacing: -.01em;}
+.hs-refined .btn-primary {box-shadow: 0 4px 12px #901b321c,inset 0 1px 0 #ffffff24;}
+.hs-refined .btn:disabled {cursor: not-allowed; transform: none; box-shadow: none;}
+.hs-refined :is(a,button,input,select,textarea,summary):focus-visible {outline: 3px solid var(--focus-ring); outline-offset: 4px;}
+.hs-refined .home-help summary {font-size: .92rem; padding: 1rem 0;}
+.hs-refined .home-help details p {font-size: .9rem;}
+.hs-refined .home-help details[open] summary {color: var(--primary);}
+.hs-refined :is(.ops-metrics strong,.bed-metric-value,.report-kpi strong) {font-variant-numeric: tabular-nums;}
+.hs-refined th {font-size: .78rem; letter-spacing: .03em;}
+.hs-refined td {padding-block: 1rem;}
+@media (hover:hover) and (pointer:fine) {
+    .hs-refined .nav-link:hover {background: var(--primary-light);}
+    .hs-refined .home-shortcut:hover {border-color: var(--primary); box-shadow: 0 10px 28px #79223a12;}
+    .hs-refined .home-shortcut:hover .home-shortcut-icon {transform: translateY(-2px);}
+}
+@media (max-width: 680px) {
+    .hs-refined .main-wrapper {padding-top: 1rem;}
+    .hs-refined :is(.home-hero,.care-hero,.ops-hero,.reports-hero) {border-radius: 20px;}
+    .hs-refined .home-hero {padding: 1.5rem;}
+    .hs-refined .home-hero h1 {font-size: clamp(2.2rem,9vw,3rem);}
+    .hs-refined .home-hero > p {font-size: 1rem;}
+    .hs-refined .home-hero .main-search .site-search-controls {grid-template-columns: minmax(0,1fr) 44px;}
+    .hs-refined .home-shortcuts {grid-template-columns: 1fr; gap: .75rem;}
+    .hs-refined .home-shortcut {display: grid; grid-template-columns: 44px minmax(0,1fr) 32px; gap: .25rem 1rem; padding: 1.2rem; align-items: center;}
+    .hs-refined .home-shortcut-icon {grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; border-radius: 12px;}
+    .hs-refined .home-shortcut h3 {grid-column: 2; margin: 0;}
+    .hs-refined .home-shortcut p {grid-column: 2; margin: 0; font-size: .85rem;}
+    .hs-refined .home-shortcut-arrow {grid-column: 3; grid-row: 1 / 3; align-self: center; margin: 0;}
+    .hs-refined .home-section-heading {align-items: flex-start; flex-direction: column; gap: .4rem; margin-top: 2rem;}
+    .hs-refined .care-card {padding: 1.2rem;}
+}
+@media (prefers-reduced-motion: reduce) {
+    .hs-refined *, .hs-refined *::before, .hs-refined *::after {animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;}
+    .hs-refined .home-shortcut:hover, .hs-refined .home-shortcut:hover .home-shortcut-icon {transform: none;}
+}
+/* Portal choices must remain readable when switching between colour themes. */
+.hs-refined .auth-role-switch {background: var(--bg-subtle); border: 1px solid var(--border-color);}
+.hs-refined .auth-role-switch a {color: var(--text-muted);}
+.hs-refined .auth-role-switch a.active, .hs-refined .auth-role-switch a[aria-current="page"] {background: var(--bg-card); color: var(--primary-text);}
+
+
+/* ==========================================================================
+   12. UNIFIED DESIGN SYSTEM PATTERNS (Awesome-Design-MD Integration)
+   Linear Telemetry · Stripe Transactional Trust · Vercel Focus Precision
+   ========================================================================== */
+
+:root {
+  /* Linear Tokens (Operations & Bed Census) */
+  --linear-hairline: var(--border-color);
+  --linear-hairline-strong: var(--border-dark);
+  --linear-panel-bg: var(--bg-card);
+  --linear-pill-pending-bg: rgba(180, 83, 9, 0.12);
+  --linear-pill-pending-text: #b45309;
+  --linear-pill-confirmed-bg: rgba(21, 128, 61, 0.12);
+  --linear-pill-confirmed-text: #15803d;
+
+  /* Stripe Tokens (Appointment Slips & Trust Cards) */
+  --stripe-card-bg: var(--bg-card);
+  --stripe-border: var(--border-color);
+  --stripe-shadow: 0 4px 6px -1px rgba(50, 50, 93, 0.08), 0 1px 3px -1px rgba(0, 0, 0, 0.06);
+  --stripe-tabular-font: system-ui, -apple-system, sans-serif;
+
+  /* Vercel Tokens (Filter Chips & Focus Precision) */
+  --vercel-chip-bg: var(--bg-subtle);
+  --vercel-chip-active-bg: var(--brand-ink);
+  --vercel-chip-active-text: #ffffff;
+  --vercel-focus-ring: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--primary);
+}
+
+[data-theme="dark"] {
+  --linear-panel-bg: var(--bg-card);
+  --linear-hairline: var(--border-color);
+  --linear-hairline-strong: #4b3b45;
+  --stripe-card-bg: var(--bg-card);
+  --stripe-border: var(--border-color);
+  --vercel-chip-bg: var(--bg-subtle);
+  --vercel-chip-active-bg: #fff3f7;
+  --vercel-chip-active-text: #181419;
+}
+
+/* Linear: High-Density Telemetry Card */
+.hs-linear-card {
+  background: var(--linear-panel-bg);
+  border: 1px solid var(--linear-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  transition: border-color var(--hs-dur-1) var(--hs-ease), box-shadow var(--hs-dur-2) var(--hs-ease);
+}
+.hs-linear-card:hover {
+  border-color: var(--linear-hairline-strong);
+  box-shadow: var(--hs-shadow-1);
+}
+.hs-linear-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.hs-linear-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--primary);
+}
+.hs-linear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 0.75rem;
+}
+.hs-metric-block {
+  background: var(--bg-subtle);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+.hs-metric-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.hs-metric-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: var(--stripe-tabular-font);
+}
+.hs-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.hs-status-pending {
+  background: var(--linear-pill-pending-bg);
+  color: var(--linear-pill-pending-text);
+}
+.hs-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: hs-pulse 1.8s infinite;
+}
+@keyframes hs-pulse {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0.4; transform: scale(0.9); }
+}
+
+/* Stripe: Transactional Trust Slip */
+.hs-stripe-slip {
+  background: var(--stripe-card-bg);
+  border: 1px solid var(--stripe-border);
+  box-shadow: var(--stripe-shadow);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+.hs-stripe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.hs-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--status-available);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.hs-stripe-token-box {
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--primary);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.25rem;
+}
+.hs-stripe-token-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.hs-stripe-token-code {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-family: var(--stripe-tabular-font);
+}
+.hs-stripe-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.hs-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.hs-ledger-total {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 0.6rem;
+  font-size: 1.05rem;
+}
+
+/* Vercel: Precision Filter Bar */
+.hs-vercel-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  scrollbar-width: thin;
+}
+.hs-vercel-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  background: var(--vercel-chip-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--hs-dur-1) var(--hs-ease), color var(--hs-dur-1) var(--hs-ease);
+}
+.hs-vercel-chip:hover {
+  background: var(--border-color);
+}
+.hs-vercel-chip.is-active {
+  background: var(--vercel-chip-active-bg);
+  color: var(--vercel-chip-active-text);
+  border-color: transparent;
+}
+.hs-vercel-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--vercel-focus-ring);
+}
+
+.hs-badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  border-radius: 9999px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.hs-badge-live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+}
+

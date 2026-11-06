@@ -1,0 +1,22 @@
+HEALTHSCOUT PUBLIC INDIA CATALOGUE
+
+Hospital locations: © OpenStreetMap contributors, via Healthsites.io.
+https://www.openstreetmap.org/copyright
+https://healthsites.io/map?country=India
+Hospital extract generated 2026-10-25T03:37:22 UTC. Licensed under ODbL 1.0.
+See ODbL-1.0.txt and HEALTHSITES-PROVENANCE.txt for upstream notices.
+
+City/place locations and alternate names: GeoNames, snapshot 2026-10-25.
+https://www.geonames.org/
+https://download.geonames.org/export/dump/readme.txt
+Licensed under Creative Commons Attribution 4.0:
+https://creativecommons.org/licenses/by/4.0/
+
+Modifications by HealthScout: filtered Indian populated places and hospitals;
+normalized searchable names; mapped state codes; converted hospital polygons to
+approximate centres; selected public fields; stored results in SQLite.
+The hospital-derived database is distributed under ODbL 1.0. GeoNames place
+contents retain CC BY 4.0 attribution. No rights in upstream data are claimed.
+The included editable SQLite catalogue and builder provide the derived data.
+These data licences do not apply to private user/patient records or imply that
+any patient records are included. No live bed information is supplied.

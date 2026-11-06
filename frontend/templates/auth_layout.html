@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set staff_entry = request.url.path == '/admin/login' %}
+{% block content %}
+<section class="auth-shell {{ 'staff-entry' if staff_entry }}" aria-labelledby="auth-title">
+    <nav class="auth-role-switch" aria-label="Choose your sign-in portal">
+        <a href="/login" class="hvr-shadow {{ 'is-selected' if not staff_entry }}" {% if not staff_entry %}aria-current="page"{% endif %}><span data-i18n="patientVisitor">Patient / Visitor</span><small data-i18n="patientEntryHint">Find care &amp; manage visits</small></a>
+        <a href="/admin/login" class="hvr-shadow {{ 'is-selected' if staff_entry }}" {% if staff_entry %}aria-current="page"{% endif %}><span data-i18n="adminStaff">Admin / Staff</span><small data-i18n="staffEntryHint">Your hospital workspace</small></a>
+    </nav>
+    <div class="auth-grid">
+        <div class="auth-story auth-story-compact">
+            <div class="auth-emblem" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="43"/><path d="M50 25 V75 M25 50 H75"/></svg></div>
+            <span class="auth-kicker">HEALTHSCOUT</span>
+            <h1 id="auth-title" data-i18n="{{ 'staffWelcome' if staff_entry else 'patientWelcome' }}">{{ 'Care starts with your team.' if staff_entry else 'Find care.\nStay informed.' }}</h1>
+            <p data-i18n="{{ 'staffWelcomeText' if staff_entry else 'patientWelcomeText' }}">{{ 'A focused workspace for approved hospital teams and platform administrators.' if staff_entry else 'Choose a hospital. Check its reports. Manage your visits.' }}</p>
+            {% if staff_entry %}<div class="staff-capabilities"><span>Bed reports</span><span>Appointments</span><span>Team access</span></div>{% endif %}
+            <div class="premium-auth-guide">
+                <span class="premium-caption" data-i18n="premiumGuide">YOUR NEXT STEP, MADE SIMPLE</span>
+                <div><span>01</span><strong data-i18n="{{ 'premiumStaff1' if staff_entry else 'premiumPatient1' }}">{{ 'Keep your hospital up to date' if staff_entry else 'Discover hospitals near you' }}</strong></div>
+                <div><span>02</span><strong data-i18n="{{ 'premiumStaff2' if staff_entry else 'premiumPatient2' }}">{{ 'Manage appointment requests' if staff_entry else 'Check reports before your visit' }}</strong></div>
+                <div><span>03</span><strong data-i18n="{{ 'premiumStaff3' if staff_entry else 'premiumPatient3' }}">{{ 'Coordinate with your team' if staff_entry else 'Keep your requests in one place' }}</strong></div>
+            </div>
+        </div>
+        <div class="auth-form-panel">
+            {% block auth_form %}{% endblock %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/auth-controls.js?v=1" defer></script>{% endblock %}

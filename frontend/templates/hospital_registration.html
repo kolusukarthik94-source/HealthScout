@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}Hospital Registration & Staff Access{% endblock %}
+{% macro field(name,label,type='text',extra='',wide=false) %}
+<div class="access-field {{ 'access-wide' if wide }}"><label for="reg-{{ name }}">{{ label }}</label><input id="reg-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ (values or {}).get(name,'') }}" required {{ extra|safe }}></div>
+{% endmacro %}
+{% block content %}
+<div class="care-shell access-page">
+<header class="care-hero access-hero"><div><span class="care-kicker">FOR HOSPITAL TEAMS</span><h1>Bring your hospital on board.</h1><p>Report beds. Coordinate visits. Help patients find care.</p></div><span class="access-hero-icon" aria-hidden="true">{{ icon('hospital') }}</span></header>
+{% if message or error %}<p class="access-feedback {{ 'is-error' if error }}" role="{{ 'alert' if error else 'status' }}">{{ error or message }}</p>{% endif %}
+<div class="access-layout"><aside class="access-guide"><span class="care-eyebrow">A SIMPLE START</span><h2>Your team. Connected.</h2><ol><li><span>01</span><div><strong>Create your account</strong><p>Use your own login.</p></div></li><li><span>02</span><div><strong>Request access</strong><p>Register a hospital or join your team.</p></div></li><li><span>03</span><div><strong>Start after approval</strong><p>A superadmin verifies every request.</p></div></li></ol><div class="access-note">{{ icon('check') }}<p>Any hospital can participate. A phone or computer is enough; an online hospital database is not required.</p></div><a href="/admin/login" class="access-text-link">Already approved? Staff sign in {{ icon('arrow') }}</a></aside>
+<section class="access-main" aria-label="Hospital registration and access">
+{% if not current_user %}
+<div class="access-card access-welcome"><span class="care-icon">{{ icon('hospital') }}</span><h2>Start with your own account</h2><p>Sign in to submit hospital details or request staff access. You can check your application here.</p><div class="access-actions"><a href="/register?hospital=true" class="btn btn-primary">Create account to apply {{ icon('arrow') }}</a><a href="/login?hospital=true" class="btn btn-secondary">Sign in / Check application</a></div><p class="access-small">Staff permissions begin only after approval.</p></div>
+{% else %}
+{% for item in applications %}<article class="access-card access-application"><div class="access-application-heading"><h2>{{ item.details.name or item.hospital_name }}</h2><span class="care-pill">{{ item.status|capitalize }}</span></div><p class="access-small">Application #{{ item.id }} · {{ item.created_at }} UTC</p>{% if item.review_note %}<p>Review: {{ item.review_note }}</p>{% endif %}{% if item.status == 'pending' %}<p>Awaiting superadmin review. Return here to check your status.</p>{% endif %}</article>{% endfor %}
+{% if current_user.role != 'citizen' %}<div class="access-card"><h2>Your workspace is ready</h2><p>Open the portal to work within your approved role.</p><a href="/admin" class="btn btn-primary">Open staff portal {{ icon('arrow') }}</a></div>
+{% elif applications|selectattr('status','equalto','pending')|list %}<p class="access-feedback" role="status">Your application is being reviewed. Staff access is not active yet.</p>
+{% else %}
+<div class="access-intro"><h2>Choose how to join</h2><p>Signed in as <strong>{{ current_user.full_name }}</strong>. Application details are private to you and the superadmin. Approved hospital contact and location details become public.</p></div>
+<details class="access-card access-option" {% if (values or {}).get('kind','hospital') == 'hospital' %}open{% endif %}><summary><span>{{ icon('hospital') }} Register a new hospital</span><small>Add your organisation</small></summary>
+<form method="post" action="/hospital-registration" class="access-form"><input type="hidden" name="kind" value="hospital">
+<fieldset><legend><span>01</span> Hospital details</legend><div class="access-fields">
+{{ field('name','Hospital name',extra='maxlength="160"',wide=true) }}
+{{ field('code','Unique hospital code',extra='minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" aria-describedby="code-help"') }}
+{{ field('registration_number','Registration / licence number',extra='maxlength="100"') }}
+<p id="code-help" class="access-field-help access-wide">Code: 3–32 letters, numbers, - or _. Licence details are used only for review.</p>
+{{ field('address','Public hospital address',extra='minlength="5" maxlength="300"',wide=true) }}
+{{ field('district','District',extra='maxlength="100"') }}
+<div class="access-field"><label for="reg-state">State / Union territory</label><select name="state" id="reg-state" required><option value="">Choose state</option>{% for state in states %}<option {% if (values or {}).get('state') == state %}selected{% endif %}>{{ state }}</option>{% endfor %}</select></div>
+{{ field('phone','Public hospital phone','tel',extra='maxlength="24" data-validate="hospital-phone" autocomplete="tel"',wide=true) }}
+<p class="access-field-help access-wide">Use a mobile number or landline with its STD code.</p></div></fieldset>
+<fieldset><legend><span>02</span> Bed capacity</legend><div class="access-fields">
+{{ field('total_icu','Total ICU capacity','number',extra='min="0" max="100000"') }}
+{{ field('total_general','Total general bed capacity','number',extra='min="0" max="100000"') }}
+</div><p class="access-field-help">Capacity does not confirm open beds. Submit a current bed report after approval.</p></fieldset>
+<fieldset><legend><span>03</span> Your authority</legend><div class="access-fields">
+{{ field('contact_role','Your job title / authority',extra='minlength="2" maxlength="160"',wide=true) }}
+{{ field('contact_phone','Your mobile number · private to reviewers','tel',extra='maxlength="24" data-validate="mobile"',wide=true) }}
+</div></fieldset><button type="submit" class="btn btn-primary">Submit hospital for approval {{ icon('arrow') }}</button></form></details>
+<details class="access-card access-option" {% if (values or {}).get('kind') == 'staff' %}open{% endif %}><summary><span>{{ icon('check') }} Join an existing hospital</span><small>Request staff access</small></summary>
+<div class="access-form"><p>Your hospital administrator must add your employee ID and work email to its verified staff list. Your hospital sets your role.</p><a href="/staff-verification" class="btn btn-primary">Match staff record &amp; verify email {{ icon('arrow') }}</a></div></details>
+{% endif %}{% endif %}
+</section></div></div>
+{% endblock %}

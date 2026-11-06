@@ -1,0 +1,24 @@
+{% from "_ui_icons.html" import icon %}
+<div class="care-shell emergency-page" id="emergency-live-search">
+    <header class="care-hero emergency-hero">
+        <div><span class="care-kicker">EMERGENCY HOSPITAL SEARCH</span><h1>Care near you.</h1><p>Live location. Nearby hospitals. Call to confirm care.</p></div>
+        <div class="emergency-hero-actions"><button type="button" id="emergencyLiveRetry" class="btn emergency-gps-btn">Use my live location</button><a href="tel:108" class="emergency-ambulance-link">{{ icon('phone') }} Call 108</a></div>
+    </header>
+    <section class="emergency-filter-panel" aria-label="Live location search">
+        <div class="emergency-location-row">
+            <div class="emergency-location-info"><span class="care-icon">{{ icon('pin') }}</span><div><span class="care-eyebrow">YOUR LIVE LOCATION</span><p id="emergencyLiveStatus" role="status" aria-live="polite" aria-atomic="true">Getting your location… Allow location when asked.</p></div></div>
+            <label class="emergency-district" for="emergencyLiveRadius">Straight-line radius<select id="emergencyLiveRadius">{% for km in [2,5,10,15,20,25,30,35,40,45,50] %}<option value="{{ km }}" {{ 'selected' if km==10 }}>{{ km }} km</option>{% endfor %}</select></label>
+        </div>
+        <form action="/map" method="get" class="emergency-location-row"><label for="emergencyCity">Or search by city<input id="emergencyCity" name="city" placeholder="e.g. Chennai" minlength="2" maxlength="100" required></label><button type="submit" class="btn btn-secondary">Search city</button></form>
+        <label class="search-check"><input type="checkbox" id="emergencyVerifiedOnly" checked> Identity-reviewed hospitals only</label>
+        <div class="emergency-live-alternatives"><button type="button" id="emergencyLiveCancel" class="btn btn-secondary" hidden>Cancel search</button><a href="/map">Search a city instead {{ icon('arrow') }}</a><a href="/emergency">Browse district bed reports</a></div>
+    </section>
+    <noscript><p>Enable JavaScript for live location, or <a href="/map">search a city</a>.</p></noscript>
+    <section id="emergencyLiveResults" aria-labelledby="emergencyLiveHeading" hidden>
+        <div class="care-section-heading"><div><span class="care-eyebrow">REVIEWED FIRST</span><h2 id="emergencyLiveHeading" tabindex="-1"><button type="button" id="emergencyLiveSearch" class="btn btn-primary" aria-label="Refresh nearby hospitals" title="Refresh nearby hospitals">Nearby hospitals {{ icon('arrow') }}</button></h2></div><span id="emergencyLiveCount" class="care-meta"></span></div>
+        <p id="emergencyLiveEmpty" class="emergency-no-match" hidden>No matching hospitals within this radius. Try up to 50 km or search a city. Public listings are optional and unverified.</p>
+        <div id="emergencyLiveCards" class="emergency-card-list"></div>
+        <button type="button" id="emergencyLiveMore" class="btn btn-secondary" hidden>Show more hospitals</button>
+        <p id="emergencyLiveSource" class="emergency-live-note"></p>
+    </section>
+</div>

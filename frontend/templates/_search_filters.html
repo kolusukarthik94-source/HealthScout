@@ -1,0 +1,26 @@
+<details class="search-refinements" {% if selected_district != 'all' or selected_specialty != 'all' or only_icu or sort_by != 'name' %}open{% endif %}>
+    <summary><span>Refine results</span><span class="refinement-hint">District, specialty, beds &amp; sort</span></summary>
+    <div class="search-filter-grid">
+        <label><span>District</span><select aria-label="District" name="district" class="select-sm" style="font-weight: 700;">
+                <option value="all" {% if selected_district == 'all' %}selected{% endif %}>All Districts (అన్ని జిల్లాలు)</option>
+                {% for d in districts %}
+                    <option value="{{ d }}" {% if d|lower == selected_district|lower %}selected{% endif %}>{{ d }}</option>
+                {% endfor %}
+            </select></label>
+        <label><span>Specialty</span><select aria-label="Specialty" name="specialty" class="select-sm" style="font-weight: 700;">
+                <option value="all" {% if selected_specialty == 'all' %}selected{% endif %}>All Specialties (అన్ని విభాగాలు)</option>
+                {% for s in specialties %}
+                    <option value="{{ s }}" {% if s|lower == selected_specialty|lower %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select></label>
+        <label><span>Sort results</span><select aria-label="Sort hospital results" name="sort_by" class="select-sm" style="font-weight: 700;">
+                <option value="beds" {% if sort_by == 'beds' %}selected{% endif %}>🛏️ Sort: Most Available Beds</option>
+                <option value="name" {% if sort_by == 'name' %}selected{% endif %}>🔤 Sort: Name (A to Z)</option>
+            </select></label>
+    </div>
+    <div class="search-filter-footer">
+        <label class="search-check"><input type="checkbox" name="only_icu" value="true" {% if only_icu %}checked{% endif %}><span>Only Show Hospitals with Open ICU Beds</span></label>
+        <a href="/routine" class="search-reset">Reset all</a>
+    </div>
+</details>
+<p id="filterPending" class="filter-note" role="status" hidden>Filters changed. Press Search to update results.</p>

@@ -1,0 +1,39 @@
+HEALTHSCOUT — CLICK TO OPEN ON YOUR MAC
+
+1. Extract this ZIP into a new folder.
+2. Open the extracted HealthScout folder.
+3. Double-click HealthScout.app.
+4. Wait for the launcher to start HealthScout and open its interface.
+5. Keep the launcher window open while using HealthScout.
+6. Click Stop or close the launcher when finished.
+
+Keep HealthScout.app INSIDE the project folder beside main.py, scripts,
+backend, frontend and data. It needs those files. For convenient access,
+make a Finder alias to HealthScout.app rather than moving the app away.
+
+This package contains the corrected application code, your original Swift
+Mac launcher and the saved Python selection included in your original ZIP.
+It reuses the Python environment already selected on your Mac; the Python
+runtime and installed dependencies are not bundled in this download.
+
+If the launcher asks you to Choose Python:
+- Click Choose Python in the launcher.
+- Select the Python executable from your existing HealthScout environment.
+  For a project virtual environment, this is .venv/bin/python or venv/bin/python.
+- The launcher saves that choice and starts the app. You choose it once.
+- If unsure which file to choose, send a screenshot of the launcher message.
+
+If the launcher says the server exited, click View Log and share the error.
+
+The existing interface opens in your browser automatically. Its local server
+runs in the background while the launcher is open. This preserves the original
+click-to-open workflow; it is not a newly packaged Java Swing application.
+The uploaded launcher's source is scripts/macos_launcher.swift (Swift/AppKit).
+
+The corrected application passed 457 Python tests and all 16 JavaScript test
+files. The launcher-server lifecycle was tested, and the supplied native app's
+bytes, executable permissions and bundle files were preserved. The native
+macOS window itself could not be executed in the Linux review environment.
+
+See REVIEW/HealthScout_Bug_Report.txt for the seven fixes and test results.
+Your original uploaded project was not overwritten.

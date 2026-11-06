@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}Live Hospital Reports · HealthScout{% endblock %}
+{% block content %}
+<section id="liveReports" class="reports-shell" aria-labelledby="reportTitle">
+    <header class="reports-hero motion-surface">
+        <div><span class="reports-kicker">HOSPITAL REPORTS</span><h1 id="reportTitle">A clearer view of care.</h1><p>Choose a hospital. See its saved reports, sources and latest updates.</p></div>
+        <div class="reports-live"><span class="reports-status-dot"></span><strong id="reportConnection">Loading reports</strong><small id="reportUpdated">Connecting to the project database…</small></div>
+    </header>
+    <form id="reportFilters" class="report-controls" aria-label="Report filters">
+        <label class="report-hospital-choice">Hospital<select id="reportHospital" name="hospital_id"><option value="">Select a hospital…</option></select></label>
+        <label>Narrow by district<select id="reportDistrict" name="district"><option value="all">All districts</option></select></label>
+        <label>Ward<select id="reportWard" name="ward"><option value="icu">ICU beds</option><option value="general">General beds</option></select></label>
+        <button class="btn btn-primary" id="reportRefresh" type="submit">↻ Refresh now</button>
+    </form>
+    {% if config.DEMO_MODE %}<label class="report-demo-choice"><input id="reportDemo" type="checkbox"> Show sample data · classroom demonstration only</label>{% endif %}
+    <div id="reportSelectionPrompt" class="report-selection-prompt"><span class="care-icon">{{ icon('chart') }}</span><h2>Start with a hospital</h2><p>Select a hospital above to view its reports. Sample counts stay hidden unless you turn them on.</p></div>
+    <p id="reportStatus" class="report-status" role="status" aria-live="polite">Choose a hospital. Its reports refresh every 15 seconds while this page is visible.</p>
+    <div id="reportContent" hidden>
+    <div id="reportProvenance" class="report-provenance hs-prose hs-prose-sm" role="note"></div>
+    <div class="report-kpis" id="reportKpis" aria-label="Current report summary"></div>
+    <div class="report-grid">
+        <article class="report-card motion-surface">
+            <div class="report-card-heading"><div><span class="report-eyebrow">01 / CAPACITY</span><h2>Bed status</h2></div><a id="bedChartDownload" class="report-download" hidden>Save chart</a></div>
+            <p>Recent reports only. Missing data means unknown.</p>
+            <div id="reportDistribution" class="report-chart" aria-live="off"><p class="report-empty">Loading current bed data…</p></div>
+        </article>
+        <article class="report-card motion-surface">
+            <div class="report-card-heading"><div><span class="report-eyebrow">02 / RECORDED CHANGES</span><h2>Updates over time</h2></div></div>
+            <p>Saved bed updates from the last seven days.</p>
+            <div id="reportHistory" class="report-chart"><p class="report-empty">Choose a hospital to view recorded changes.</p></div>
+        </article>
+        <article class="report-card report-fee-card motion-surface">
+            <div class="report-card-heading"><div><span class="report-eyebrow">03 / CONSULTATION FEES</span><h2>Fees by specialty</h2></div><a id="feeChartDownload" class="report-download" hidden>Save chart</a></div>
+            <p>Average recorded fees for active listed doctors. Confirm the charge with the hospital.</p>
+            <div id="reportFees" class="report-chart"><p class="report-empty">Loading recorded fees…</p></div>
+        </article>
+    </div>
+    <details class="report-card report-table-section"><summary>View report breakdown <span class="report-chip" id="reportCoverage">Checking coverage</span></summary>
+        <div id="reportHospitalBars" class="report-chart report-ready-chart"><p class="report-empty">Loading hospital reports…</p></div>
+        <div class="data-table-container" tabindex="0" role="region" aria-label="District report data"><table class="data-table"><thead><tr><th>District</th><th>Current / listed hospitals</th><th>Ready beds</th><th>Occupied beds</th><th>Reported capacity</th></tr></thead><tbody id="reportDistrictRows"></tbody></table></div>
+    </details>
+    </div>
+    <noscript><p class="report-empty">Enable JavaScript to view interactive reports. Public hospital pages show the latest saved bed reports without JavaScript.</p></noscript>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/reports.js?v=offline-local-chromium-select-20261026" defer></script>{% endblock %}

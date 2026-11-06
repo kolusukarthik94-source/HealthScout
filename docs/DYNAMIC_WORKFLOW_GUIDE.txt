@@ -1,0 +1,91 @@
+HEALTHSCOUT — HOW THE WEBSITE AND DATABASE WORK TOGETHER
+Updated 27 October 2026
+
+Appointments
+Patient chooses doctor and date
+  -> The server checks the doctor's schedule, leave and reserved times.
+  -> The page displays available slots, rechecking every 15 seconds while open.
+  -> Send request: the server validates contact details, access and the slot again.
+  -> One database transaction reserves the slot as PENDING for 30 minutes.
+  -> Hospital receptionist/manager confirms it: status becomes CONFIRMED.
+  -> My Bookings, the receipt, pass and staff list update within 15 seconds
+     while visible and connected. Check now performs an immediate check.
+  -> Hospital marks the visit COMPLETED after attendance.
+
+A cancelled or expired pending request releases its slot. Expiry is processed
+when appointments, slots or notifications are read, and before booking/status
+writes. No background timer needs to be running on the patient's device.
+A pending request is not a confirmed visit. Two simultaneous requests cannot
+reserve the same doctor/date/time. A slot shown on screen is not held until the
+server accepts the request. The database remains the final authority.
+
+Bed counts
+Authorized hospital staff count ICU and general beds and publish a census.
+Ready -> occupied -> cleaning -> ready; maintenance beds are unavailable.
+Saved counts feed the selected hospital page (30-second refresh), Reports
+(15-second refresh) and staff summaries (15-second refresh).
+A successful refresh means the app checked the database. It does NOT mean
+hospital staff just checked every bed. The hospital report time remains visible.
+Reports older than the configured 60-minute window become unknown. Bed actions
+retain the full-census time. Staff must reconfirm the complete census regularly.
+If another staff member changes counts while a form is open, reload before
+saving. The old form cannot overwrite the newer census. Typed entries are
+preserved on screen so staff can review them before reloading.
+
+Appointment requests never reduce bed counts and do not allocate an inpatient
+bed. This release covers appointment slots and aggregate bed counts only.
+
+Where information comes from
+- Registered hospital details and doctor rosters: the local project database,
+  entered/maintained through approved staff access.
+- Bed counts: recorded hospital staff reports or a configured authorized portal
+  integration. No real hospital live-data feed is added by this release.
+- The classroom demo directory and its bed counts/fees are sample records.
+  Samples remain labelled; public bed counts require choosing a hospital and,
+  for demo data, choosing to view samples. Never use sample counts for care.
+- Nationwide map listings: the existing public location catalogue; they do not
+  supply verified live beds or automatic appointment access.
+Small hospitals can update counts using this staff portal on a phone/computer;
+they do not need an existing online database.
+
+Privacy and connection state
+The server checks the signed-in user and current hospital role on every private
+refresh. Changing account or losing access clears the refreshed private areas
+and requests sign-in. Private responses use no-store and are not saved in
+browser storage. A failed connection labels displayed bookings as last received
+records; public availability becomes unknown. Background refreshes pause on
+hidden pages. Staff selections and booking input are not overwritten by polling.
+MediMitra's voice settings, consent and transcript review are unchanged.
+
+In-app notifications
+Booking requests and status changes are recorded in the same database transaction
+as the booking update. Notifications are visible only to the owner and authorized
+hospital staff. Email/SMS delivery is not connected. Sharing remains an explicit
+user action and a shared pass link still requires an authorized sign-in.
+
+For a real shared service
+The HP-drive app currently runs on this Mac. People on separate devices need a
+shared deployed backend/database with HTTPS and approved hospital staff accounts.
+Separate local copies do not synchronize with one another. The deployment setup
+already in the project is preparation; this release does not publish the site or
+connect real hospitals. Only publish real counts supplied by authorized staff.
+
+Code map for the project demonstration
+- frontend/templates: server-rendered pages and booking progress.
+- frontend/static/js/operations.js: booking form, slots and staff submissions.
+- frontend/static/js/live-updates.js: authorized private page refreshes.
+- frontend/static/js/availability.js / reports.js: public hospital reports.
+- backend/main.py / backend/app/api: request validation, permissions and routes.
+- backend/app/services/booking_service.py / schedules.py: booking rules.
+- backend/app/services/hospital_operations.py: staff actions and audit trail.
+- backend/app/models/database.py: transactional storage and conflict protection.
+- tests/test_live_workflow.py: patient/staff/bed integration regressions.
+
+Validation for this update
+397 isolated Python tests passed. All seven JavaScript test scripts passed.
+The browser test verified that another booking removes a selected slot, keeps
+patient entries intact, and disables submission until a new slot is chosen.
+A staff confirmation appeared automatically on the open patient receipt.
+Expiry, cancellations, scope restrictions and concurrent bed-write conflicts
+were verified against an isolated test database. No real patient test bookings
+were created on the HP drive.

@@ -1,0 +1,11 @@
+<p class="bed-source" {% if bed and bed.is_usable %}data-bed-expires="{{ bed.expires_at }}"{% endif %} style="font-size: 0.82rem; margin: 0.5rem 0 0.8rem; color: var(--text-muted);">
+    {% if bed and bed.last_updated != 'unknown' %}
+        <strong>{{ 'Sample data' if bed.data_source == 'demo' else ('Staff report' if bed.data_source == 'staff' else ('Portal report' if bed.data_source == 'scrape' else 'Unverified source')) }}</strong>
+        • {{ 'Sample saved' if bed.data_source == 'demo' else 'Reported' }} {{ bed.last_updated }} UTC
+        {% if bed.data_source == 'demo' %}<strong>• Not received from this hospital; current real availability unknown.</strong>{% endif %}
+        {% if not bed.is_usable %}<strong style="color: var(--emergency);">• Unverified or outdated — current availability unknown</strong>{% endif %}
+        {% if bed.data_source != 'demo' %}• Confirm with the hospital{% endif %}
+    {% else %}
+        <strong>Availability unknown — no bed report is recorded.</strong>
+    {% endif %}
+</p>

@@ -1,0 +1,6 @@
+{% macro booking_progress(a) %}
+<div class="booking-progress" data-booking-progress="{{ a.status.value }}" {% if a.status.value=='pending' and a.expires_at %}data-booking-expires="{{ a.expires_at }}"{% endif %}>
+  <ol aria-label="Appointment progress"><li class="done">Request saved</li><li class="{{ 'done' if a.status.value in ['confirmed','completed'] else '' }}">Hospital confirms</li><li class="{{ 'done' if a.status.value=='completed' else '' }}">Visit completed</li></ol>
+  <p>{% if a.status.value=='pending' %}Waiting for hospital confirmation. You do not have a confirmed appointment yet.{% if a.expires_at %} The hospital must confirm by <time data-epoch="{{ a.expires_at }}"></time>.{% endif %}{% elif a.status.value=='confirmed' %}The hospital confirmed your appointment. Your slot is reserved.{% elif a.status.value=='completed' %}The hospital marked this visit completed.{% elif a.status.value=='expired' %}The hospital did not confirm before the deadline. Your slot was released. Choose another time or contact the hospital.{% elif a.status.value=='cancelled' %}Cancelled. The slot was released.{% endif %}</p>
+</div>
+{% endmacro %}

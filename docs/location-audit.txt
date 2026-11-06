@@ -1,0 +1,34 @@
+HealthScout location audit — 3 November 2026
+Saved directly in /Volumes/HP USB/health scout/HealthScout App
+
+FIXED
+The manual emergency page no longer chooses Hyderabad before a user chooses a location. Empty location and equipment-only submissions show a location prompt instead of distances. Existing GPS coordinates survive filter changes.
+Removed rough travel-time estimates from emergency cards. Every card identifies straight-line distance and its origin (device or approximate district reference).
+India Map result cards explicitly identify straight-line distance from the selected city centre.
+Offline directory rebuilt and service-worker cache version advanced to v12.
+
+ADDED
+Government General Hospital, Guntur — official identity source:
+https://guntur.ap.gov.in/notice/redressal-of-grievances-in-guntur-medical-college-ggh-guntur-govt-college-of-nursing-guntur/
+Approximate campus coordinate from the existing OpenStreetMap/Healthsites snapshot:
+https://www.openstreetmap.org/way/100113792
+Manipal Hospital, Vijayawada (Tadepalli) — official identity/address source:
+https://natboard.edu.in/natboard-data/publicnotice/Notice_202505077158.pdf
+Approximate campus coordinate from the existing OpenStreetMap/Healthsites snapshot:
+https://www.openstreetmap.org/node/5036963303
+Neither addition invents phone numbers, doctors, booking slots or live beds.
+Curated directory now contains 86 hospitals, 59 cities, 28 states and 8 union territories.
+
+VERIFICATION
+110 targeted Python tests passed (distance mathematics, input validation, nearby ordering, emergency entry and fallback, official-directory import safeguards, national discovery and offline data).
+2 JavaScript suites passed (offline directory and service worker).
+Browser: emergency page without origin shows no distance; selecting Guntur shows new GGH and Manipal listings; Vijayawada city search displays four sourced results with explicit city-centre distance labels; offline page displays 86 listings. No map-page console errors observed.
+All 84 pre-existing curated hospital coordinates matched their persisted database values. Coordinate bounds and duplicate identity/map-source validation passed for the expanded register.
+On startup the existing insert-only importer added records 95 and 96; it preserves existing patient, staff, doctor, booking and bed-report records. A SQLite backup was saved before startup/import.
+Earlier isolated workflow audit: 117 tests passed; browser booking -> admin confirmation -> patient cancellation and admin bed updates persisted correctly in a separate test database. See booking-workflow-audit.txt.
+
+LIMITATIONS
+This verifies distance computation and displayed origin, not every physical map pin or hospital entrance. Campus pins remain approximate. Public unreviewed map locations can still be incomplete, duplicated or inaccurate and remain excluded by default. No supplied example of an incorrect hospital/origin was received during this audit.
+Browser GPS accuracy at the user's actual location was not tested. City-centre/district distances will differ from distances from the user's device. Driving distances require an external route calculation.
+The legacy /api/v1/emergency endpoint retains its configured default origin and modelled eta_minutes for compatibility; those rough estimates are no longer displayed on the emergency page.
+Local persisted test bookings do not establish a real hospital integration. Notifications are simulated; default scraper inputs are local fixtures. Actual appointment acceptance and physical bed availability require hospital confirmation.

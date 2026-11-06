@@ -1,0 +1,21 @@
+Signup / sign-in repair - 4 November 2026
+
+Diagnosis: the reported email already belongs to an active account, while the newly entered username does not exist. Duplicate-email rejection is valid and remains enforced.
+
+Changes:
+- Patient and staff sign-in accept a username or email with the existing password.
+- Email lookup ignores case and whitespace; ambiguous legacy email matches fail safely.
+- Registration errors provide direct sign-in and account-recovery links.
+- Failed patient sign-in preserves the identifier, never the password.
+- Signed-in registration resubmissions redirect without attempting another account creation.
+
+Validation:
+28 tests passed across registration feedback, account recovery, sign-in entry and admin entry.
+Browser verified on isolated test database: new signup, logout, uppercase email sign-in, duplicate-email rejection and recovery links.
+Existing accounts and passwords were not changed.
+
+Deployment: restart the existing app on port 8000 to load Python changes. The session sandbox could not terminate its existing server process. Browser test server used port 8124 and a separate temporary database; it is not the working app database.
+
+Follow-up verification:
+Strengthened test_new_account_can_register_and_sign_in to check the actual account page, POST logout between each login, signed-out access rejection, and username/email login to the same account.
+Browser: created a fresh synthetic patient, logged out, signed in with its username/password, confirmed the account identity, logged out again, signed in with its email/password, and confirmed the same identity. All steps succeeded against a temporary database using code directly from the USB folder.

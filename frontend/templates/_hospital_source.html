@@ -1,0 +1,9 @@
+{% if hospital.directory_source %}{% set source=hospital.directory_source %}
+<details class="hospital-source" style="margin:.8rem 0;padding:.75rem 1rem;border:1px solid var(--border-color);border-radius:12px;">
+<summary style="cursor:pointer;font-weight:700;">Official source · checked {{ source.source_checked_at }}</summary>
+<p><a href="{{ source.source_url }}" target="_blank" rel="noopener noreferrer">{{ source.source_name }} ↗</a>{% for item in source.additional_sources %} · <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label|default(item.name) }} ↗</a>{% endfor %}</p>
+<p>Identity and public contact information only. No partnership, bed availability or booking access is implied.</p>
+<p><a href="{{ source.location_source_url }}" target="_blank" rel="noopener noreferrer">Map location: {{ source.location_source_name }} ↗</a> · snapshot {{ source.location_snapshot }}. {{ source.location_note }}</p>
+<p>Beds stay unknown until authorised hospital staff publish a current report.</p>
+</details>
+{% endif %}

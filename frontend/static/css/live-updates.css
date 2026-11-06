@@ -1,0 +1,13 @@
+.live-sync{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;padding:.75rem 1rem;margin:1rem 0;background:var(--bg-secondary,#fff5f6);border:1px solid #b91c381f;border-radius:16px;font-size:.83rem;color:var(--text-muted,#635a65)}
+.live-sync [data-live-status]{flex:1;min-width:180px}.live-sync-dot{width:8px;height:8px;border-radius:50%;background:#b91c38;box-shadow:0 0 0 4px #b91c3814;flex-shrink:0}.live-sync[data-state=warning] .live-sync-dot{background:#92601d;box-shadow:0 0 0 4px #92601d14}.live-sync a{font-weight:700;color:var(--primary,#b91c38)}
+.booking-progress{margin:1rem 0;padding:.9rem 1rem;border:1px solid #b91c381a;border-radius:14px;background:#fffafb}.booking-progress ol{display:flex;gap:.6rem 1rem;flex-wrap:wrap;list-style:none;padding:0;margin:0;font-size:.8rem;font-weight:700;color:var(--text-muted,#6c6470)}.booking-progress li{display:flex;align-items:center;gap:.4rem}.booking-progress li::before{content:'';width:8px;height:8px;border:2px solid #b9aeb5;border-radius:50%;flex-shrink:0}.booking-progress li.done{color:#9b1735}.booking-progress li.done::before{background:#b91c38;border-color:#b91c38}.booking-progress p{font-size:.84rem;margin:.65rem 0 0;line-height:1.6}.workflow-help{margin:1rem 0;font-size:.9rem}.workflow-help summary{cursor:pointer;font-weight:700;color:var(--primary,#b91c38)}.workflow-help p{margin:.6rem 0;line-height:1.6}.live-public-status{font-size:.82rem;color:var(--text-muted,#635a65);margin:1rem 0}.live-stale::before{content:'Status not current — connection unavailable';display:block;padding:.6rem;margin-bottom:.6rem;background:#fff4df;color:#775219;font-size:.84rem;border-radius:8px}.live-sync .btn:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.live-sync .btn:hover{transform:none}}
+@media print{.live-sync,.live-public-status{display:none!important}.booking-progress{break-inside:avoid}.live-stale::before{color:#000;border:1px solid #000}}
+
+/* A distinct lavender update-status box, with readable light and dark variants. */
+.live-sync { background: #f0edff; border-color: #c8bdf2; color: #43356b; }
+.live-sync .live-sync-dot { background: #7150b5; box-shadow: 0 0 0 4px #7150b51a; }
+[data-theme="dark"] .live-sync { background: #373047; border-color: #8b78ae; color: #eee6ff; }
+[data-theme="dark"] .live-sync .live-sync-dot { background: #c4a5ff; box-shadow: 0 0 0 4px #c4a5ff20; }
+.live-sync[data-state="warning"] { background: #fff4df; border-color: #d2a460; color: #775219; }
+[data-theme="dark"] .live-sync[data-state="warning"] { background: #443821; border-color: #bd955c; color: #ffe1a7; }

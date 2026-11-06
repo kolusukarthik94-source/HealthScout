@@ -1,0 +1,363 @@
+/* ==========================================================================
+   HealthScout · Design System Foundation
+   File: frontend/static/css/design-system.css
+   --------------------------------------------------------------------------
+   Tokens, Accessible Palette, Modular Type Scale, Gradients & Locales.
+   Loads BEFORE interactions.css and components.css.
+   Strict vanilla CSS. Zero dependencies. No build step required.
+
+   CONTENTS:
+     1. Design Tokens & Extended Accessible Palette (Light Mode)
+     2. Dark Mode Tokens ([data-theme="dark"])
+     3. High-Contrast Interactive Boundaries & Semantic Tokens
+     4. Modular Typography Scale (Major Third 1.250)
+     5. Locale Adjustments for Telugu (te) & Hindi (hi)
+     6. Curated Gradient System (6 Gradients + Dark Variants)
+     7. Elevation, Shadows & Spacing Scales
+     8. Container Queries & Layout Constraints
+     9. Accessible Focus-Visible & Reduced-Motion Kill Switch
+   ========================================================================== */
+
+/* ==========================================================================
+   1. DESIGN TOKENS & ACCESSIBLE PALETTE (LIGHT MODE)
+   ========================================================================== */
+:root {
+    /* --- Core Brand Colors (Chromium-Red & Metallic Accents) --- */
+    --primary: #b91c38;
+    --primary-hover: #93162c;
+    --primary-active: #781023;
+    --primary-light: #fff0f2;
+    --primary-border: #edcbd1;
+    --primary-text: #801a30;
+    --brand-red: #b91c38;
+    --brand-silver: #e5e7ed;
+    --brand-ink: #301820;
+
+    /* --- Neutral Surfaces (Light Mode) --- */
+    --bg-page: #f8f5f6;
+    --bg-card: #ffffff;
+    --bg-card-raised: #ffffff;
+    --bg-subtle: #f1ecee;
+    --bg-muted: #ebe4e7;
+    --bg-overlay: rgba(24, 20, 25, 0.45);
+
+    /* --- Text & Contrast Hierarchy --- */
+    --text-main: #2d1d25;      /* 15.98:1 on #ffffff - Exceeds WCAG AAA */
+    --text-muted: #685760;     /* 6.73:1 on #ffffff - Exceeds WCAG AA */
+    --text-subtle: #75616b;    /* 5.71:1 on #ffffff - Exceeds WCAG AA */
+    --text-inverse: #ffffff;   /* 6.39:1 on #b91c38 - Exceeds WCAG AA */
+
+    /* --- Structural & Interactive Borders --- */
+    --border-color: #e5dce0;        /* Subtle layout division */
+    --border-dark: #c9b9c0;         /* Card structural containment */
+    --border-interactive: #9e828d;  /* 3.1:1 on white - Pass WCAG Non-Text */
+    --focus-ring: #b91c38;          /* 6.39:1 against white */
+    --focus-ring-offset: #ffffff;
+
+    /* --- Accessible Semantic Feedback Tokens --- */
+    /* Success: Clinical verification & confirmed bookings */
+    --success: #15803d;        /* 5.02:1 on #ffffff - WCAG AA Pass */
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --success-text: #14532d;   /* 8.94:1 on white */
+
+    /* Warning: Pending appointment holds & Stale (>24h) data */
+    --warning: #92400e;        /* Replaces amber-500 (#f59e0b 2.15:1 FAIL) -> 7.09:1 WCAG AA Pass */
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+    --warning-text: #78350f;
+
+    /* Danger: Emergency SOS, triage, cancellations & errors */
+    --danger: #b91c38;         /* 6.39:1 on #ffffff - WCAG AA Pass */
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #7f1d1d;
+
+    /* Info: Directory advisories & system notices */
+    --info: #1d4ed8;           /* 6.70:1 on #ffffff - WCAG AA Pass */
+    --info-bg: #eff6ff;
+    --info-border: #bfdbfe;
+    --info-text: #1e3a8a;
+
+    /* --- Radii Tokens --- */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* --- Spacing Scale (8pt Grid System) --- */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-16: 4rem;    /* 64px */
+
+    /* --- Tap Targets & Viewport Safe Areas --- */
+    --min-tap-target: 48px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+}
+
+/* ==========================================================================
+   2. DARK MODE TOKENS ([data-theme="dark"])
+   ========================================================================== */
+[data-theme="dark"] {
+    --primary: #ff9cb0;         /* 8.17:1 against dark surface #251f25 */
+    --primary-hover: #ffb8c7;
+    --primary-active: #ff859d;
+    --primary-light: #3f1823;
+    --primary-border: #632233;
+    --primary-text: #ffd3dc;
+    --brand-red: #ff9cb0;
+    --brand-silver: #453c44;
+    --brand-ink: #fff0f3;
+
+    /* --- Neutral Surfaces (Dark Mode) --- */
+    --bg-page: #181419;
+    --bg-card: #251f25;
+    --bg-card-raised: #2f2730;
+    --bg-subtle: #352a32;
+    --bg-muted: #42353f;
+    --bg-overlay: rgba(10, 8, 11, 0.75);
+
+    /* --- Text & Contrast Hierarchy --- */
+    --text-main: #fff3f7;      /* 14.92:1 on #251f25 - WCAG AAA */
+    --text-muted: #c9b9c0;     /* 6.84:1 on #251f25 - WCAG AA */
+    --text-subtle: #a899a2;    /* 5.95:1 on #251f25 - WCAG AA */
+    --text-inverse: #181419;
+
+    /* --- Structural & Interactive Borders --- */
+    --border-color: #4b3b45;
+    --border-dark: #644e5c;
+    --border-interactive: #8f7283;  /* 3.2:1 against #251f25 */
+    --focus-ring: #ff9cb0;
+    --focus-ring-offset: #181419;
+
+    /* --- Semantic Tokens (Dark Mode) --- */
+    --success: #4ade80;        /* 9.26:1 on #251f25 */
+    --success-bg: #143521;
+    --success-border: #1e5230;
+    --success-text: #86efac;
+
+    --warning: #fbbf24;        /* 9.67:1 on #251f25 */
+    --warning-bg: #38280f;
+    --warning-border: #593e14;
+    --warning-text: #fde68a;
+
+    --danger: #f87171;         /* 5.83:1 on #251f25 */
+    --danger-bg: #38161b;
+    --danger-border: #592028;
+    --danger-text: #fca5a5;
+
+    --info: #60a5fa;           /* 6.35:1 on #251f25 */
+    --info-bg: #172a45;
+    --info-border: #234470;
+    --info-text: #93c5fd;
+}
+
+/* ==========================================================================
+   3. CURATED GRADIENT SYSTEM (Light & Dark Variants)
+   ========================================================================== */
+:root {
+    /* 1. Discovery Hero: Deep brand red into subtle rose light */
+    --hs-grad-hero: linear-gradient(135deg, #2b1119 0%, #7d172e 55%, #b91c38 100%);
+
+    /* 2. Staff Workspace Hero: Executive slate-navy into deep burgundy */
+    --hs-grad-workspace: linear-gradient(135deg, #181f2b 0%, #2f2231 60%, #5e1629 100%);
+
+    /* 3. Auth Screen Ambient: Radial atmospheric glow */
+    --hs-grad-auth: radial-gradient(circle at 50% 0%, #fff0f3 0%, #f8f5f6 65%, #f1ecee 100%);
+
+    /* 4. Primary Button Interactive: High-contrast crimson with subtle sheen */
+    --hs-grad-btn-primary: linear-gradient(180deg, #c7203e 0%, #b91c38 60%, #a61730 100%);
+    --hs-grad-btn-hover: linear-gradient(180deg, #b91c38 0%, #9e142c 100%);
+
+    /* 5. Emergency SOS: High-visibility urgency gradient */
+    --hs-grad-emergency: linear-gradient(135deg, #991b1b 0%, #b91c38 50%, #dc2626 100%);
+
+    /* 6. Surface Card Highlight: Top edge 1px specular lighting */
+    --hs-grad-card-edge: linear-gradient(90deg, rgba(185, 28, 56, 0) 0%, rgba(185, 28, 56, 0.45) 50%, rgba(185, 28, 56, 0) 100%);
+
+    /* 7. Table Header Subtle Banding */
+    --hs-grad-table-header: linear-gradient(180deg, #faf7f8 0%, #f1ecee 100%);
+}
+
+[data-theme="dark"] {
+    --hs-grad-hero: linear-gradient(135deg, #181216 0%, #3a1521 60%, #521827 100%);
+    --hs-grad-workspace: linear-gradient(135deg, #12161f 0%, #231b25 60%, #3a1622 100%);
+    --hs-grad-auth: radial-gradient(circle at 50% 0%, #2c1a24 0%, #181419 70%);
+    --hs-grad-btn-primary: linear-gradient(180deg, #ff9cb0 0%, #e06c83 100%);
+    --hs-grad-btn-hover: linear-gradient(180deg, #ffb3c2 0%, #eb7c93 100%);
+    --hs-grad-emergency: linear-gradient(135deg, #7f1d1d 0%, #991b1b 60%, #b91c38 100%);
+    --hs-grad-card-edge: linear-gradient(90deg, rgba(255, 156, 176, 0) 0%, rgba(255, 156, 176, 0.35) 50%, rgba(255, 156, 176, 0) 100%);
+    --hs-grad-table-header: linear-gradient(180deg, #2a232b 0%, #221c23 100%);
+}
+
+/* ==========================================================================
+   4. MODULAR TYPOGRAPHY SCALE (Major Third 1.250 Scale)
+   ========================================================================== */
+:root {
+    --font-heading: 'HS Manrope', system-ui, -apple-system, sans-serif;
+    --font-body: 'HS DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    /* Modular steps (Base 16px) */
+    --type-display: 2.441rem;   /* 39.06px */
+    --type-h1:      1.953rem;   /* 31.25px */
+    --type-h2:      1.563rem;   /* 25.00px */
+    --type-h3:      1.250rem;   /* 20.00px */
+    --type-body:    1.000rem;   /* 16.00px */
+    --type-small:   0.875rem;   /* 14.00px */
+    --type-caption: 0.750rem;   /* 12.00px */
+
+    /* Line Heights */
+    --lh-display: 1.15;
+    --lh-h1:      1.20;
+    --lh-h2:      1.25;
+    --lh-h3:      1.35;
+    --lh-body:    1.60;
+    --lh-compact: 1.40;
+
+    /* Letter Spacing */
+    --ls-display: -0.035em;
+    --ls-h1:      -0.025em;
+    --ls-h2:      -0.020em;
+    --ls-h3:      -0.015em;
+    --ls-body:    0em;
+    --ls-small:   0.010em;
+    --ls-caption: 0.025em;
+
+    /* Max Measure (Readability) */
+    --measure-display: 24ch;
+    --measure-heading: 36ch;
+    --measure-body:    68ch;
+}
+
+/* Typography Hierarchy Enforcement */
+h1, .hs-display-h1 {
+    font-family: var(--font-heading);
+    font-size: var(--type-h1);
+    line-height: var(--lh-h1);
+    letter-spacing: var(--ls-h1);
+    font-weight: 700;
+    color: var(--text-main);
+    max-width: var(--measure-heading);
+}
+
+h2, .hs-display-h2 {
+    font-family: var(--font-heading);
+    font-size: var(--type-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--ls-h2);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+h3, .hs-display-h3 {
+    font-family: var(--font-heading);
+    font-size: var(--type-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: var(--ls-h3);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+p, li, .hs-body {
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: var(--lh-body);
+    letter-spacing: var(--ls-body);
+    color: var(--text-main);
+    max-width: var(--measure-body);
+}
+
+small, .hs-caption {
+    font-family: var(--font-body);
+    font-size: var(--type-caption);
+    line-height: var(--lh-compact);
+    letter-spacing: var(--ls-caption);
+}
+
+/* ==========================================================================
+   5. LOCALE ADJUSTMENTS: TELUGU (te) & HINDI (hi)
+   ========================================================================== */
+/*
+   Telugu and Hindi scripts feature complex conjunct ligatures and high vertical
+   matras (vowel signs). Standard English line-height (1.6) causes severe vertical
+   clipping and visual overcrowding. Negative letter-spacing is strictly reset to 0
+   to preserve Indic typographic integrity.
+*/
+:lang(te), [lang="te"],
+:lang(hi), [lang="hi"] {
+    --lh-display: 1.30 !important;
+    --lh-h1:      1.35 !important;
+    --lh-h2:      1.40 !important;
+    --lh-h3:      1.45 !important;
+    --lh-body:    1.75 !important;
+    --lh-compact: 1.55 !important;
+
+    /* Reset negative tracking: prevents ligature collisions in complex glyphs */
+    --ls-display: 0 !important;
+    --ls-h1:      0 !important;
+    --ls-h2:      0 !important;
+    --ls-h3:      0 !important;
+    --ls-body:    0 !important;
+
+    /* Optical sizing scaling: compensate for taller grapheme clusters */
+    font-size-adjust: 0.52;
+}
+
+/* ==========================================================================
+   6. ELEVATION, SHADOWS & CONTAINER QUERIES
+   ========================================================================== */
+:root {
+    --shadow-sm: 0 2px 6px rgba(48, 24, 32, 0.05);
+    --shadow-md: 0 6px 18px rgba(48, 24, 32, 0.08), 0 2px 6px rgba(48, 24, 32, 0.04);
+    --shadow-lg: 0 16px 36px rgba(48, 24, 32, 0.12), 0 4px 12px rgba(48, 24, 32, 0.06);
+    --shadow-glow: 0 0 0 1px var(--primary-border), 0 8px 24px rgba(185, 28, 56, 0.14);
+}
+
+[data-theme="dark"] {
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65);
+    --shadow-glow: 0 0 0 1px var(--primary-border), 0 8px 28px rgba(255, 156, 176, 0.18);
+}
+
+/* Card Container Context for Responsive Component Adaptations */
+.hosp-card, .care-card, .ops-card, .stat-card {
+    container-type: inline-size;
+    container-name: card;
+}
+
+/* ==========================================================================
+   7. ACCESSIBLE FOCUS STATES & REDUCED MOTION KILL SWITCH
+   ========================================================================== */
+:focus-visible {
+    outline: 2px solid var(--focus-ring) !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 4px rgba(185, 28, 56, 0.20) !important;
+}
+
+[data-theme="dark"] :focus-visible {
+    outline: 2px solid var(--focus-ring) !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 4px rgba(255, 156, 176, 0.25) !important;
+}
+
+/* Absolute Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

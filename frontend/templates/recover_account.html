@@ -1,0 +1,15 @@
+{% extends 'auth_layout.html' %}
+{% block title %}Recover your account · HealthScout{% endblock %}
+{% block auth_form %}
+<span class="auth-form-kicker">ACCOUNT RECOVERY</span><h2>{{ 'Password updated' if complete else 'Reset your password' }}</h2>
+{% if complete %}<p class="ops-feedback success" role="status">Your password has been updated and all previous sessions are signed out. Your recovery code has been used.</p><p>Sign in with your new password, then save a new recovery code from Account security.</p><a href="/login" class="btn btn-primary">Sign in</a>
+{% else %}<p class="auth-form-intro">Use the recovery code you previously saved from Account security.</p>
+{% if error %}<p class="ops-feedback error" id="authError" role="alert" tabindex="-1">{{ error }}</p>{% endif %}
+<form method="post" action="/recover-account" class="auth-form">
+<label for="recoveryUsername">Username</label><input id="recoveryUsername" name="username" autocomplete="username" maxlength="64" required>
+<label for="recoveryCode">Recovery code</label><input id="recoveryCode" name="code" type="password" autocomplete="off" maxlength="128" required>
+<label for="recoveryPassword">New password (minimum 12 characters)</label><input id="recoveryPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<label for="recoveryConfirm">Confirm new password</label><input id="recoveryConfirm" name="confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button class="btn btn-primary" type="submit">Reset password</button></form>
+<details class="workflow-help"><summary>Don’t have a recovery code?</summary><p>Self-service reset requires a code saved before losing access. If you are still signed in and know your password, create one in Account security. Otherwise contact your HealthScout administrator for help; hospital booking staff cannot recover your password.</p></details><p class="auth-switch-note"><a href="/login">Back to sign in</a></p>{% endif %}
+{% endblock %}

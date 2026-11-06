@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}Appointment Pass #{{ appointment.id }} · HealthScout{% endblock %}
+{% from '_booking_progress.html' import booking_progress %}
+{% block content %}
+<div class="care-shell pass-page" data-live-page="pass-{{ appointment.id }}">
+    <div class="pass-actions no-print"><a href="/my-bookings" class="btn btn-secondary">← My bookings</a><div><a href="{{ whatsapp_direct_url or whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Share via WhatsApp</a><button onclick="window.print()" class="btn btn-primary">Print / Save PDF</button></div></div>
+    {% include '_live_updates.html' %}
+    <article data-live-region="pass" id="printPassCard" class="care-card appointment-pass">
+        <header class="pass-header"><div><span class="care-eyebrow">APPOINTMENT RECORD</span><h1>HealthScout Digital Pass</h1><p>Current status requires an authorized sign-in.</p></div><div class="pass-token"><span>BOOKING ID</span><strong>#{{ appointment.id }}</strong></div></header>
+        <section class="pass-schedule"><div><span class="care-eyebrow">YOUR VISIT</span><h2>{{ appointment.appointment_date }}</h2><p>{{ appointment.time_slot }}</p><span class="booking-status status-{{ appointment.status.value }}">{{ appointment.status.value|upper }}</span></div><figure class="care-qr"><img src="{{ qr_code_base64 }}" alt="Appointment information QR code" width="140" height="140"><figcaption>{{ 'VOID / '+appointment.status.value|upper if appointment.status.value in ['cancelled','expired'] else 'INFORMATIONAL QR' }}</figcaption></figure></section>
+        {{ booking_progress(appointment) }}
+        <div class="pass-detail-grid"><section><span class="care-eyebrow">Hospital</span><h2>{{ hospital.name }}</h2><p>{{ hospital.address }} · {{ hospital.district }}</p><a href="tel:{{ hospital.phone }}">{{ hospital.phone }}</a></section><section><span class="care-eyebrow">Doctor</span><h2>{{ doctor.name }}</h2><p>{{ doctor.specialty }} · {{ doctor.qualification }}</p><p>Recorded fee: <strong>₹ {{ "%.0f"|format(appointment.consultation_fee) if appointment.consultation_fee is not none else 'Not recorded' }}</strong></p></section></div>
+        <section class="pass-patient"><span class="care-eyebrow">Patient details</span><dl><div><dt>Name</dt><dd>{{ appointment.patient_name }}</dd></div><div><dt>Mobile</dt><dd>{{ appointment.patient_phone }}</dd></div><div><dt>Reason for visit</dt><dd>{{ appointment.reason or 'Not recorded' }}</dd></div></dl></section>
+        <section class="pass-notes"><h2>Before your visit</h2><ul><li>This record is <strong>{{ appointment.status.value|upper }}</strong>. Pending, expired or cancelled requests are not confirmed appointments.</li><li>Confirm required documents, the fee and payment options with the hospital. This app does not collect payments.</li><li>A shared pass link still needs an authorized HealthScout account.</li></ul></section>
+    </article>
+</div>
+{% endblock %}

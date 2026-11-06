@@ -1,0 +1,15 @@
+/workspace/scratch/3d7df34fdb65/healthscout_review/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-10-29 06:28:40 [INFO] [healthscout:<module>:44] HealthScout logging initialized successfully at /workspace/scratch/3d7df34fdb65/healthscout_review/HealthScout/logs/app.log
+2026-10-29 06:28:40 [INFO] [healthscout:_init_database:123] Verifying database schema at /tmp/healthscout-upload-smoke-i4ihfkc0/copied.db
+/health 200
+/login 200
+/routine 200
+/map 200
+2026-10-29 06:28:44 [INFO] [healthscout:location_origin:125] Using district fallback coordinates for 'hyderabad': (17.385, 78.4867)
+2026-10-29 06:28:44 [INFO] [healthscout:emergency_triage:171] No recent ICU availability meets the requested equipment criteria.
+2026-10-29 06:28:44 [INFO] [healthscout:location_origin:125] Using district fallback coordinates for 'hyderabad': (17.385, 78.4867)
+/emergency 200
+/api/v1/hospitals 200
+/api/v1/india/places?city=Chennai 200
+PASS: startup and7 routes with a temporary copy of the bundled database; original database untouched.

@@ -1,0 +1,13 @@
+HealthScout visual checks — 29 October 2026
+
+Tested the installed frontend using an isolated local server and demo account; no patient records or bookings were changed.
+
+PASS: light/dark toggle, route-panel colours and typography, no horizontal overflow at desktop and narrow phone layout, route-button touch height about 44 CSS px (browser zoom affects measured CSS size), loading/disabled state, live road result, Refresh by keyboard Enter, Show more (3 to 5 Chennai cards), Clear conversation, modal close/reopen, patient demo sign-in, main search suggestions, keyboard ArrowDown/Enter opening the selected hospital, Search submission returning 5 Chennai listings.
+
+Fixed: theme.css contained an !important fixed crimson focus outline that overrode the new Radix light/dark colours. Removed that override and used the theme-aware focus token. Verified computed light #cb1d63 and dark #ff92ad outlines. Forced-colours focus remains Highlight. Updated generated stylesheet and build script consistently; bumped stylesheet URLs in base.html.
+
+Checks: 7 colour-contrast assertions passed; routing privacy/error/retry JavaScript checks passed; 14 emergency checks and 35 assistant privacy checks passed. MediMitra speech file SHA-256 remains b75d301d74ed2c496944c57711e8dd4b8e71fbb49d0a088b38f9196925fb6a8b.
+
+Screenshots: docs/design-visual-checks/light.png, dark.png, light-search.png.
+
+Limits: this focused review covers the new design-library styles and affected controls, not every feature of the whole application. No real microphone/GPS, telephone call, booking submission, staff data edit, or exhaustive browser/device matrix was exercised. Routing uses public Chennai city-centre coordinates, not the user's location. Forced-colours behavior was checked in CSS, not on a physical high-contrast display.

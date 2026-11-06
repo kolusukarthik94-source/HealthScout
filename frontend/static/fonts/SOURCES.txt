@@ -1,0 +1,4 @@
+Manrope and DM Sans variable fonts, downloaded 26 October 2026 from the Google Fonts repository.
+https://github.com/google/fonts/tree/main/ofl/manrope
+https://github.com/google/fonts/tree/main/ofl/dmsans
+Original files retained without modification. Each font is provided under its accompanying SIL Open Font License.

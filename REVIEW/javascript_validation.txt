@@ -1,0 +1,51 @@
+FILE availability_local_test.cjs EXIT 0
+Public availability: failed internet signal clears counts; reachable local server restores fresh report.
+
+FILE contact_gps_js_test.cjs EXIT 0
+46 shared contact cases and GPS success/failure/retry scenarios passed.
+
+FILE emergency_nearby_test.cjs EXIT 0
+15 emergency GPS, distance, privacy, failure and rendering checks passed.
+
+FILE font_loading_test.cjs EXIT 0
+Font loading: success, timeout and missing-library checks passed.
+
+FILE gsap_motion_test.cjs EXIT 0
+GSAP: normal entrance, stagger cap, missing library, reduced motion and preference-change cleanup passed.
+
+FILE live_updates_test.cjs EXIT 0
+Private live refresh: updates, edit protection, errors, recovery, stale responses, hidden pages, account changes and census conflicts passed.
+
+FILE navigation_motion_test.cjs EXIT 0
+Native map, city, GPS, sign-in and anchor navigation preserved with and without reduced motion.
+
+FILE nested_scroll_test.cjs EXIT 0
+3 nested-scroll checks passed using the shipped Lenis bundle and initializer.
+
+FILE offline_directory_test.cjs EXIT 0
+Offline directory: search, radius, provenance, immutable data and privacy tests passed.
+
+FILE offline_status_test.cjs EXIT 0
+Offline status: browser offline with reachable localhost, stopped server and denied storage passed.
+
+FILE offline_worker_test.cjs EXIT 0
+Offline worker: public-only caching, navigation fallback, POST exclusion and readiness tests passed.
+
+FILE reports_client_test.cjs EXIT 0
+Live report client: periodic updates, stale-response protection, expiry, failure and recovery passed.
+
+FILE road_routing_test.cjs EXIT 0
+Road routing: explicit consent, units, privacy, attribution, errors and retry passed.
+
+FILE scout_discovery_test.cjs EXIT 0
+2–50 km boundaries and explicit public-listing choice passed.
+Synchronous provider watch is stopped after its first fix.
+10 direct-search, GPS privacy and cancellation checks passed.
+
+FILE scout_privacy_test.cjs EXIT 0
+35 assistant consent, transcript review, privacy, safe speech and action checks passed.
+Main search: explicit consent, cancellation, editable review and private-text blocking passed.
+
+FILE scout_test.cjs EXIT 0
+120 MediMitra conversation, privacy and speech lifecycle checks passed.
+

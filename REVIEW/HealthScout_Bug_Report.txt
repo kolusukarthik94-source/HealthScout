@@ -1,0 +1,280 @@
+HEALTHSCOUT — BUG REVIEW AND CORRECTED MAC LAUNCHER PACKAGE
+Review date: 29 October 2026
+Input: the uploaded HealthScout.zip
+Result: seven confirmed issues fixed in a separate reviewed source copy.
+
+READ THIS FIRST
+
+The most consequential defects were a non-portable archive, emergency search
+silently using the wrong city, and a conditional sample-scraping overwrite of
+staff bed reports. The reviewed source includes the fixes and regression tests.
+This is a code and reproducible-behavior review, not a guarantee that every
+possible defect has been eliminated.
+
+The original upload was preserved. Application tests used temporary databases.
+The bundled application database, public India catalogue and official hospital
+register were copied byte-for-byte from their real files inside the upload.
+Their contents were not rewritten or reset while repairing the broken links.
+
+VALIDATION RESULTS
+
+* Final Python suite: 457 passed, 1 warning; 82.93s (0:01:22).
+* JavaScript: all 16 test files passed, including the new scrolling test.
+* Python compile check: passed for backend, frontend, main.py, run_desktop.py
+  and scripts.
+* The pinned requirements installed successfully using CPython 3.12.14.
+* Startup against a temporary copy of the supplied application database passed.
+  Seven routes returned HTTP 200: /health, /login, /routine, /map, /emergency,
+  /api/v1/hospitals and /api/v1/india/places?city=Chennai.
+* The deployment-payload test passed. It reconstructs the files selected by
+  Docker COPY statements and checks actual application startup, official
+  imports, the local India catalogue and the three sample scraping targets.
+* A separate check with sample listings hidden and official imports enabled
+  resolved all 59 available district choices from 84 public hospital records.
+* The sole Python warning is Starlette's existing deprecation notice about
+  its httpx TestClient integration. It did not fail the tests. Dependency pins
+  were retained because they installed and the tests passed.
+
+The review environment required local socket access for TestClient. Restricted
+execution caused the test client's thread/event-loop wakeup to stall; the same
+tests completed with that restriction lifted. This was an environment issue,
+not counted as a project defect.
+
+FINDING 1 — ABSOLUTE USB-DRIVE DATA LINKS
+Priority: HIGH. Status: FIXED IN THE REVIEWED ARCHIVE.
+
+The ZIP stores seven data entries as symbolic links to absolute paths under:
+    /Volumes/HP USB/HealthScout/
+
+Examples:
+    data/healthscout.db
+    data/india_catalog.sqlite
+    data/official_hospitals.json
+
+These entries depend on a particular external drive and directory. On another
+computer they become broken links, or some ZIP extractors turn their target
+paths into ordinary text files. SQLite/JSON loaders cannot use such text as a
+database or register. This can prevent startup or break directory searches.
+
+The real target files were already included under data/database and
+data/mock_portals. The reviewed archive contains ordinary files at the paths
+the running application expects. No new patient database or hospital register
+was invented. The application database, public catalogue and register were
+compared to their original bundled targets and matched exactly.
+
+The portable archive, rather than the text source patch alone, contains this
+repair. All seven original link entries are materialized. The tiny unused
+legacy india_hospitals.db placeholder is preserved as supplied; the application
+uses healthscout.db and india_catalog.sqlite.
+
+FINDING 2 — EMERGENCY DISTRICT SEARCH USES THE WRONG CITY
+Priority: HIGH. Status: FIXED.
+
+Source: backend/app/services/haversine.py, location_origin(), around line 92.
+Related: backend/main.py, emergency page and GeolocationError handler;
+frontend/templates/emergency.html; frontend/static/js/emergency-location.js.
+
+The dropdown offered every database district, but the fallback coordinate
+dictionary contained only five city names. A request for Chennai fell back to
+the globally configured Hyderabad coordinates, 17.385, 78.4867. The page still
+said the origin was Chennai. This affected hospital ranking, distances, rough
+travel-time estimates and the origin passed to directions links.
+
+Reproduction: move a synthetic test hospital into Chennai, then request
+/api/v1/emergency?district=Chennai and /emergency?district=Chennai. Before the
+fix, the closest result was a Hyderabad hospital, and both triage and the
+contact-only fallback used Hyderabad as their origin. Four focused regression
+cases failed against the original location code.
+
+Fix:
+* Explicit districts use a known local reference point, or the mean coordinates
+  of public hospitals in that selected district.
+* A district that cannot be located returns an explicit HTTP 422 error.
+* Valid device GPS coordinates continue to take precedence.
+* Configured DEFAULT_LATITUDE and DEFAULT_LONGITUDE remain available when no
+  district is explicitly selected. Custom installation defaults are preserved.
+* The interface now labels district-based results as using an approximate
+  reference point. This should not be presented as the user's exact location.
+
+Tests: tests/test_emergency_location.py covers Chennai ranking/directions,
+contact-only fallback, unavailable districts, GPS precedence, and custom
+default coordinates for both HTML and JSON endpoints.
+
+FINDING 3 — DEMO SCRAPING CAN REPLACE A STAFF BED REPORT
+Priority: HIGH, CONDITIONAL. Status: FIXED.
+
+Source: backend/app/services/scraper.py, around lines 168–177;
+backend/app/models/database.py, update_bed_counts(), around lines 791–792.
+
+The original sample target registry used database IDs 1, 2 and 6. Those IDs
+only identify the intended samples in a normally seeded database. In a reused
+database with demo mode enabled, an ID could belong to a registered hospital.
+The local-file write path did not require that hospital's existing census to
+be a demo record.
+
+Reproduction used synthetic data: hospital ID 1 had a staff census with ICU 1
+and general beds 2. The original default scraper reported SUCCESS and changed
+that record to demo, ICU 15 and general beds 92.
+
+Scope matters: this does not describe ordinary untouched demo seeding, or
+production mode. Production mode already disables local sample portals.
+Curated OFF-* catalogue records also had an existing separate protection.
+
+Fix: sample targets now resolve stable sample hospital codes to current IDs
+and require demo provenance. An additional check inside the database write
+transaction rejects a demo update unless the existing report is already demo.
+That check also protects explicit/custom sample targets and the interval
+between choosing a target and writing its result.
+
+Tests: tests/test_scraper_identity.py covers changed numeric IDs, explicit
+sample targets aimed at staff reports, and databases without sample records.
+Existing scraping and booking regression tests also passed.
+
+FINDING 4 — DOCKER PAYLOAD OMITS REQUIRED RUNTIME FILES
+Priority: HIGH FOR DOCKER DEPLOYMENTS. Status: FIXED.
+
+Source: Dockerfile, lines 10–13; backend/main.py startup lifespan;
+backend/app/services/official_directory.py, entries().
+
+The original Dockerfile copied the public India catalogue but omitted
+data/official_hospitals.json. Default configuration enables official hospital
+imports, so startup attempts to read a file absent from the image. It also
+omitted data/mock_portals, which the default demo scraper needs.
+
+The failure was reproduced by building a temporary directory containing only
+the Dockerfile's COPY inputs and starting FastAPI with official imports
+enabled. The original payload raised FileNotFoundError for the hospital
+register. After adding the two COPY instructions, the payload started and
+all three sample scrape targets succeeded.
+
+Fix: include data/official_hospitals.json and data/mock_portals in the image.
+Test: tests/test_deployment_payload.py.
+
+This verifies the selected filesystem payload and application behavior.
+An actual Docker engine build and container permission/volume behavior were
+not run in this review.
+
+FINDING 5 — HOSPITAL EXPORT TEXT CAN BECOME SPREADSHEET FORMULAS
+Priority: MEDIUM. Status: FIXED.
+
+Source: backend/app/services/export_service.py, around lines 44 and 173.
+
+The appointment CSV exporter already used _safe_csv_cell(), but hospital CSV
+and Excel exports wrote hospital names and districts directly. A formula-like
+name such as =1+1 was emitted unchanged. In the generated Excel workbook,
+openpyxl classified the corresponding cell as a formula rather than text.
+
+This can alter the meaning of exported data and creates a formula-injection
+path when untrusted hospital text reaches an export. The reproduction used
+harmless synthetic strings and did not execute a spreadsheet formula.
+
+Fix: reuse the existing escaping helper for hospital export rows. Text that
+starts with a formula marker remains literal text. Actual numeric fields
+remain numeric, including the hospital ID and bed counts.
+
+Test: tests/test_export_safety.py exercises the real CSV and Excel endpoints
+and checks literal text and preserved numeric cell types.
+
+FINDING 6 — NEARBY SEARCH FILTER CAN DISAGREE WITH DISPLAYED RESULTS
+Priority: MEDIUM. Status: FIXED.
+
+Source: frontend/static/js/emergency-nearby.js, around lines 17–20 and 91–100.
+
+The radius and refresh controls were disabled while GPS/search was running,
+but the identity-reviewed-only checkbox stayed enabled. If the user changed
+that checkbox during a request, its handler tried to start another search.
+The busy guard ignored that request, so results from the old filter appeared
+under the newly selected checkbox state.
+
+Executed reproduction before the fix:
+    checkboxShowsReviewedOnly: true
+    actualRequestVerifiedOnly: false
+    renderedUnreviewedCards: 6
+
+Fix: disable the checkbox for the duration of the request and restore it in
+the existing idle handler. A subsequent change starts the appropriate search.
+
+Test: tests/emergency_nearby_test.cjs now includes the checkbox omitted by
+its old test harness and checks pending, success, cancellation and changed
+filter behavior. The updated file reports 15 passing checks.
+
+FINDING 7 — SMOOTH SCROLLING CAPTURES INPUT MEANT FOR INNER PANES
+Priority: MEDIUM. Status: FIXED.
+
+Source: frontend/static/js/lenis-init.js, line 31.
+
+The bundled Lenis initializer used the default allowNestedScroll=false.
+There were no per-pane exceptions. Its wheel handler prevented native scroll
+inside overflow containers and requested page scrolling instead. This affects
+scrollable interfaces such as booking dialogs, chat history and map lists.
+
+An executable reproduction using the actual shipped Lenis library and real
+initializer, with simulated DOM geometry, observed:
+    nestedScrollingEnabled: false
+    wheelDefaultPrevented: true
+    documentScrollRequested: 100
+
+Fix: set allowNestedScroll: true in the existing initializer.
+
+Test: tests/nested_scroll_test.cjs verifies inner-pane scrolling, containment
+at a pane edge, and continued ordinary page smoothing. Three checks passed.
+This is a library-handler test; real browser/device interaction remains a
+manual acceptance check.
+
+HOW TO USE THIS MAC LAUNCHER PACKAGE
+
+Extract HealthScout_Click_To_Open_Mac.zip into a NEW directory and open its
+HealthScout folder. Double-click HealthScout.app. The launcher starts the
+server and opens the interface automatically. Keep its window open while
+using the project, then click Stop or close the launcher when finished.
+
+Keep the app beside main.py and the other project files. The original saved
+Python selection is retained for the same Mac. If that environment is no
+longer available, use Choose Python to select your existing HealthScout
+Python environment once. A Python runtime and dependencies are not bundled.
+See START_HERE.txt for the click-to-open workflow and SETUP.md if you need
+to install a Python environment on a different computer.
+
+To run tests after installing the requirements:
+    python -m pytest tests -q
+
+If your development machine has unrelated global pytest plugins, the review
+used PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 to isolate the supplied test suite.
+The JavaScript checks are the 16 tests/*_test.cjs files, run individually with
+Node, for example node tests/nested_scroll_test.cjs. Node is needed for these
+checks, not for building or serving the application.
+
+WHAT IS IN THE ZIP
+
+This package contains the corrected backend, frontend, scripts, tests, root
+launchers, configuration examples, Docker files, core documentation and
+portable data, together with the original HealthScout.app and the original
+saved Python selection. The app bundle is copied unchanged from your upload.
+The long-name Chrome shortcut is omitted because it does not start the server.
+
+It includes this report, a source diff and validation logs in REVIEW/.
+START_HERE.txt describes the Mac launcher workflow. Duplicate nested ZIPs,
+redundant data/database copies, caches, logs, backups, reference presentations,
+PDFs and screenshot archives are omitted. They remain in the original upload.
+
+The source patch describes text changes. It does not contain the binary data
+files needed to repair the original absolute symlinks; use the reviewed ZIP
+for the complete portable source/data copy.
+
+REMAINING REVIEW LIMITS
+
+No real device GPS, interactive browser rendering, physical phone/trackpad,
+native Tkinter window, native macOS app or actual Docker engine was exercised.
+Live map tiles, routing services, delivery of notifications and real hospital
+availability were not validated. This review does not establish clinical
+accuracy or production readiness.
+
+District reference points remain approximate and depend on listed hospital
+coordinates. Use device location when actual user-relative distances matter.
+
+The duplicate *_clean database helpers and bed_inventory model have callers
+in tests rather than live routes. Their divergence is a maintenance concern,
+but it was not misreported as a live endpoint vulnerability or rewritten here.
+
+The seven listed defects have concrete fixes and reproducible checks. Further
+features, redesign work and an exhaustive security audit were outside scope.

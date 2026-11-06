@@ -1,0 +1,372 @@
+[
+  {
+    "url": "https://aiimsbhubaneswar.nic.in/contact-us/",
+    "status": 200,
+    "final_url": "https://aiimsbhubaneswar.nic.in/contact-us/"
+  },
+  {
+    "url": "https://aiimspatna.edu.in/contact",
+    "status": 307,
+    "note": "HTTP error; needs manual review, not proof hospital is invalid"
+  },
+  {
+    "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=223",
+    "status": 200,
+    "final_url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=223"
+  },
+  {
+    "url": "https://aizawl.nic.in/public-utility/civil-hospital/",
+    "status": 200,
+    "final_url": "https://aizawl.nic.in/public-utility/civil-hospital/"
+  },
+  {
+    "url": "https://amch-dibrugarh.assam.gov.in/sites/default/files/public_utility/citizen%20Charter%20.pdf",
+    "status": 200,
+    "final_url": "https://amch-dibrugarh.assam.gov.in/sites/default/files/public_utility/citizen%20Charter%20.pdf"
+  },
+  {
+    "url": "https://bengaluruurban.nic.in/en/public-utility/bowringhospital/",
+    "status": 200,
+    "final_url": "https://bengaluruurban.nic.in/en/public-utility/bowringhospital/"
+  },
+  {
+    "url": "https://bengaluruurban.nic.in/en/public-utility/victoria-hospital/",
+    "status": 200,
+    "final_url": "https://bengaluruurban.nic.in/en/public-utility/victoria-hospital/"
+  },
+  {
+    "url": "https://bhopaldivisionmp.nic.in/en/public-utility/hamidia-hospital-bhopal/",
+    "status": 200,
+    "final_url": "https://bhopaldivisionmp.nic.in/en/public-utility/hamidia-hospital-bhopal/"
+  },
+  {
+    "url": "https://bjgmcpune.com/contact-us/",
+    "status": 200,
+    "final_url": "https://bjgmcpune.com/contact-us/"
+  },
+  {
+    "url": "https://chennai.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://chennai.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://chennai.nic.in/public-utility/government-general-hospital/",
+    "status": 200,
+    "final_url": "https://chennai.nic.in/public-utility/government-general-hospital/"
+  },
+  {
+    "url": "https://chennai.nic.in/public-utility/govt-stanley-hospital/",
+    "status": 200,
+    "final_url": "https://chennai.nic.in/public-utility/govt-stanley-hospital/"
+  },
+  {
+    "url": "https://coimbatore.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://coimbatore.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://ddd.gov.in/document/govt-hospital-marwad-nani-daman-updated-on-17-02-2014/",
+    "status": 200,
+    "final_url": "https://ddd.gov.in/document/govt-hospital-marwad-nani-daman-updated-on-17-02-2014/"
+  },
+  {
+    "url": "https://dehradun.gov.in/public-utility-category/hospitals/",
+    "status": 503,
+    "note": "HTTP error; needs manual review, not proof hospital is invalid"
+  },
+  {
+    "url": "https://dhs.andamannicobar.gov.in/HealthInstitute",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://dhs.goa.gov.in/pages/hospital/north-goa-district-hospital-mapusa",
+    "status": 200,
+    "final_url": "https://dhs.goa.gov.in/pages/hospital/north-goa-district-hospital-mapusa"
+  },
+  {
+    "url": "https://dnh.gov.in/public-utility/shri-vinoba-bhave-civil-hospital/",
+    "status": 200,
+    "final_url": "https://dnh.gov.in/public-utility/shri-vinoba-bhave-civil-hospital/"
+  },
+  {
+    "url": "https://eastkhasihills.gov.in/kha/public-utility/civil-hospital-2/",
+    "status": 200,
+    "final_url": "https://eastkhasihills.gov.in/kha/public-utility/civil-hospital-2/"
+  },
+  {
+    "url": "https://eastkhasihills.gov.in/public-utility/bethany-hospital/",
+    "status": 200,
+    "final_url": "https://eastkhasihills.gov.in/public-utility/bethany-hospital/"
+  },
+  {
+    "url": "https://gandhihospital.telangana.gov.in/contact.html",
+    "status": 200,
+    "final_url": "https://gandhihospital.telangana.gov.in/contact.html"
+  },
+  {
+    "url": "https://gangtokdistrict.nic.in/public-utility/central-referral-hospital/",
+    "status": 200,
+    "final_url": "https://gangtokdistrict.nic.in/public-utility/central-referral-hospital/"
+  },
+  {
+    "url": "https://ghp.py.gov.in/contact-us",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://gmch.gov.in/contact-us",
+    "status": 200,
+    "final_url": "https://gmch.gov.in/contact-us"
+  },
+  {
+    "url": "https://gmchassam.gov.in/",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://heritage.ahmedabadcity.gov.in/helpline/en",
+    "status": 200,
+    "final_url": "https://heritage.ahmedabadcity.gov.in/helpline/en"
+  },
+  {
+    "url": "https://hpkangra.nic.in/public-utility-category/hospitals/page/2/",
+    "status": 200,
+    "final_url": "https://hpkangra.nic.in/public-utility-category/hospitals/page/2/"
+  },
+  {
+    "url": "https://imphalwest.nic.in/public-utility-category/hospitals/page/3/",
+    "status": 200,
+    "final_url": "https://imphalwest.nic.in/public-utility-category/hospitals/page/3/"
+  },
+  {
+    "url": "https://imphalwest.nic.in/public-utility/regional-institute-of-medical-science-rims/",
+    "status": 200,
+    "final_url": "https://imphalwest.nic.in/public-utility/regional-institute-of-medical-science-rims/"
+  },
+  {
+    "url": "https://itanagar.nic.in/public-utility/heema-hospital/",
+    "status": 200,
+    "final_url": "https://itanagar.nic.in/public-utility/heema-hospital/"
+  },
+  {
+    "url": "https://itanagar.nic.in/public-utility/ramakrishna-mission-hospital/",
+    "status": 200,
+    "final_url": "https://itanagar.nic.in/public-utility/ramakrishna-mission-hospital/"
+  },
+  {
+    "url": "https://jammu.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://jammu.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://jipmer.edu.in/contact-us",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://kohima.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://kohima.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://kozhikode.nic.in/en/public-utility/government-medical-college-kozhikode/",
+    "status": 200,
+    "final_url": "https://kozhikode.nic.in/en/public-utility/government-medical-college-kozhikode/"
+  },
+  {
+    "url": "https://ladakh.gov.in/cec-dr-mohd-jaffer-akhoon-interacts-with-aiims-super-specialist-doctors-at-qambar-ali-akhoon-memorial-hospital-in-kargil/",
+    "status": 200,
+    "final_url": "https://ladakh.gov.in/cec-dr-mohd-jaffer-akhoon-interacts-with-aiims-super-specialist-doctors-at-qambar-ali-akhoon-memorial-hospital-in-kargil/"
+  },
+  {
+    "url": "https://lakshadweep.gov.in/public-utility/indira-gandhi-hospital-kavaratti/",
+    "status": 200,
+    "final_url": "https://lakshadweep.gov.in/public-utility/indira-gandhi-hospital-kavaratti/"
+  },
+  {
+    "url": "https://leh.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://leh.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://lucknow.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://lucknow.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://madurai.nic.in/public-utility/government-rajaji-hospital-madurai/",
+    "status": 200,
+    "final_url": "https://madurai.nic.in/public-utility/government-rajaji-hospital-madurai/"
+  },
+  {
+    "url": "https://nhm.utl.gov.in/",
+    "status": 200,
+    "final_url": "https://nhm.utl.gov.in/"
+  },
+  {
+    "url": "https://odishatourism.gov.in/en/hospitals-list",
+    "status": 200,
+    "final_url": "https://odishatourism.gov.in/en/hospitals-list"
+  },
+  {
+    "url": "https://patiala.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://patiala.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://patna.nic.in/public-utility/pmch-patna/",
+    "status": 200,
+    "final_url": "https://patna.nic.in/public-utility/pmch-patna/"
+  },
+  {
+    "url": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/Page_Data.jsp?dep_id=388",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://raipur.gov.in/en/public-utility/dr-bhimrao-ambedkar-memorial-hospital-raipur/",
+    "status": 200,
+    "final_url": "https://raipur.gov.in/en/public-utility/dr-bhimrao-ambedkar-memorial-hospital-raipur/"
+  },
+  {
+    "url": "https://ranchi.nic.in/public-utility/sadar-hospital-ranchi/",
+    "status": 200,
+    "final_url": "https://ranchi.nic.in/public-utility/sadar-hospital-ranchi/"
+  },
+  {
+    "url": "https://rarediseases.mohfw.gov.in/hospital_detail/17",
+    "status": 200,
+    "final_url": "https://rarediseases.mohfw.gov.in/hospital_detail/17"
+  },
+  {
+    "url": "https://rghs.rajasthan.gov.in/GovernmentHospitalList.pdf",
+    "status": 200,
+    "final_url": "https://rghs.rajasthan.gov.in/GovernmentHospitalList.pdf"
+  },
+  {
+    "url": "https://rimsranchi.ac.in/about.php",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://rohtak.gov.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://rohtak.gov.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://srinagar.nic.in/public-utility/smhs-hospital/",
+    "status": 200,
+    "final_url": "https://srinagar.nic.in/public-utility/smhs-hospital/"
+  },
+  {
+    "url": "https://stnmhospital.com/hospital-departments",
+    "status": 200,
+    "final_url": "https://stnmhospital.com/hospital-departments"
+  },
+  {
+    "url": "https://tirupati.ap.gov.in/public-utility/sri-venkateswara-ramnarayan-ruia-government-general-hospital-ruia-hospital/",
+    "status": 200,
+    "final_url": "https://tirupati.ap.gov.in/public-utility/sri-venkateswara-ramnarayan-ruia-government-general-hospital-ruia-hospital/"
+  },
+  {
+    "url": "https://trivandrum.nic.in/en/public-utility/government-medical-college-thiruvananthapuram/",
+    "status": 200,
+    "final_url": "https://trivandrum.nic.in/en/public-utility/government-medical-college-thiruvananthapuram/"
+  },
+  {
+    "url": "https://visakhapatnam.ap.gov.in/public-utility/king-george-hospital/",
+    "status": 200,
+    "final_url": "https://visakhapatnam.ap.gov.in/public-utility/king-george-hospital/"
+  },
+  {
+    "url": "https://vmmc-sjh.mohfw.gov.in/",
+    "status": 200,
+    "final_url": "https://vmmc-sjh.mohfw.gov.in/"
+  },
+  {
+    "url": "https://warangal.telangana.gov.in/health/",
+    "status": 200,
+    "final_url": "https://warangal.telangana.gov.in/health/"
+  },
+  {
+    "url": "https://westtripura.nic.in/public-utility-category/hospitals/",
+    "status": 200,
+    "final_url": "https://westtripura.nic.in/public-utility-category/hospitals/"
+  },
+  {
+    "url": "https://www.aiims.edu/index.php/en/component/content/article/79-about-aiims/347-important-phone-numbers",
+    "status": 200,
+    "final_url": "https://www.aiims.edu/index.php/en/component/content/article/79-about-aiims/347-important-phone-numbers"
+  },
+  {
+    "url": "https://www.aiimsbathinda.edu.in/CitizenCharterDetail.aspx",
+    "status": 200,
+    "final_url": "https://www.aiimsbathinda.edu.in/CitizenCharterDetail.aspx"
+  },
+  {
+    "url": "https://www.aiimsmangalagiri.edu.in/",
+    "status": 200,
+    "final_url": "https://www.aiimsmangalagiri.edu.in/"
+  },
+  {
+    "url": "https://www.aiimsraipur.edu.in/",
+    "status": 200,
+    "final_url": "https://www.aiimsraipur.edu.in/"
+  },
+  {
+    "url": "https://www.asterhospitals.in/hospitals/aster-ramesh-vijayawada-main",
+    "status": 200,
+    "final_url": "https://www.asterhospitals.in/hospitals/aster-ramesh-vijayawada-main"
+  },
+  {
+    "url": "https://www.asterhospitals.in/hospitals/aster-ramesh-vijayawada-mg-rd",
+    "status": 200,
+    "final_url": "https://www.asterhospitals.in/hospitals/aster-ramesh-vijayawada-mg-rd"
+  },
+  {
+    "url": "https://www.cmcvellore.ac.in/contact-us/",
+    "status": 200,
+    "final_url": "https://www.cmcvellore.ac.in/contact-us/"
+  },
+  {
+    "url": "https://www.goa.gov.in/department/goa-medical-college-and-hospital/",
+    "status": 500,
+    "note": "HTTP error; needs manual review, not proof hospital is invalid"
+  },
+  {
+    "url": "https://www.ipgmer.gov.in/contact",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://www.kem.edu/contact-us",
+    "status": 200,
+    "final_url": "https://www.kem.edu/contact-us"
+  },
+  {
+    "url": "https://www.medicalcollegekolkata.in/Download_file/file_doc/Admission-MBBS-2024.pdf",
+    "status": 200,
+    "final_url": "https://www.medicalcollegekolkata.in/Download_file/file_doc/Admission-MBBS-2024.pdf"
+  },
+  {
+    "url": "https://www.rmlh.mohfw.gov.in/Index1.aspx?langid=1&lev=1&lid=236&lsid=1231",
+    "status": null,
+    "note": "URLError; unreachable during this check, not proof hospital is invalid"
+  },
+  {
+    "url": "https://www.telangana.gov.in/contacts/hospitals/",
+    "status": 200,
+    "final_url": "https://www.telangana.gov.in/contacts/hospitals/"
+  },
+  {
+    "url": "https://www.unmicrc.org/PageDetail.aspx?menu=18",
+    "status": 200,
+    "final_url": "https://www.unmicrc.org/PageDetail.aspx?menu=18"
+  },
+  {
+    "url": "https://zmc.edu.in/pages/hospital",
+    "status": 200,
+    "final_url": "https://zmc.edu.in/pages/hospital"
+  }
+]

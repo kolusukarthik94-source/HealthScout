@@ -1,0 +1,669 @@
+HEALTHSCOUT — OFFICIAL HOSPITAL DIRECTORY
+
+83 hospitals across 57 cities, all 28 states and 8 union territories.
+Curated coverage, not a complete India registry. A nearby search can still be empty: it is limited to your chosen 2–50 km radius.
+Identity/contact sources checked: 27 October 2026.
+Map locations: matched OpenStreetMap/Healthsites campus coordinates, snapshot 25 October 2026. Approximate; confirm the correct entrance.
+
+No hospital was given a staff account. No doctor roster, appointment slot, rating, bed capacity or availability was imported.
+Beds and equipment stay UNKNOWN until an authorised hospital bed operator or manager publishes a full census. Expired reports become unknown again.
+To enable updates: the hospital representative requests staff access for the existing hospital; the superadmin verifies identity and authority before granting the required hospital role.
+Appointment booking becomes available only after an authorised hospital manager adds actual doctors and schedules.
+
+The app inserts missing official-directory records on startup. The importer is repeatable and never overwrites existing accounts, hospital edits, bed reports or appointments.
+An official listing supports identity/contact information. It is not an accreditation, quality ranking, partnership, or a guarantee of current opening status or care. Confirm services directly with the hospital.
+Source links appear on hospital details and search cards; map coordinates have separate attribution.
+
+COVERAGE
+
+Andaman and Nicobar Islands: 2
+Andhra Pradesh: 4
+Arunachal Pradesh: 2
+Assam: 2
+Bihar: 2
+Chandigarh: 2
+Chhattisgarh: 2
+Dadra and Nagar Haveli and Daman and Diu: 2
+Delhi: 3
+Goa: 2
+Gujarat: 2
+Haryana: 2
+Himachal Pradesh: 2
+Jammu and Kashmir: 2
+Jharkhand: 2
+Karnataka: 2
+Kerala: 2
+Ladakh: 2
+Lakshadweep: 2
+Madhya Pradesh: 2
+Maharashtra: 2
+Manipur: 2
+Meghalaya: 2
+Mizoram: 2
+Nagaland: 2
+Odisha: 2
+Puducherry: 2
+Punjab: 2
+Rajasthan: 2
+Sikkim: 2
+Tamil Nadu: 8
+Telangana: 4
+Tripura: 2
+Uttar Pradesh: 2
+Uttarakhand: 2
+West Bengal: 2
+
+SOURCE REGISTER
+
+ANDAMAN AND NICOBAR ISLANDS
+
+Dr. R. P. Hospital, Mayabunder — Mayabunder [OFF-MAYABUNDER-RPH]
+Address: Mayabunder, North and Middle Andaman, Andaman and Nicobar Islands
+Directorate of Health Services, Andaman and Nicobar Administration: https://dhs.andamannicobar.gov.in/HealthInstitute
+North and Middle Andaman government health institution landlines: https://northmiddle.andaman.nic.in/officers-contact/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7631997500
+
+G. B. Pant Hospital — Sri Vijaya Puram [OFF-SVP-GBPANT]
+Address: Sri Vijaya Puram (Port Blair), South Andaman, Andaman and Nicobar Islands
+Directorate of Health Services, Andaman and Nicobar Administration: https://dhs.andamannicobar.gov.in/HealthInstitute
+Andaman and Nicobar Administration medical contacts: https://tourism.andamannicobar.gov.in/travel-care.php
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/454542247
+
+ANDHRA PRADESH
+
+Sri Venkateswara Ramnarayan Ruia Government General Hospital — Tirupati [OFF-TPT-RUIA]
+Address: Alipiri Road, Tirupati, Andhra Pradesh 517507
+Tirupati District, Government of Andhra Pradesh: https://tirupati.ap.gov.in/public-utility/sri-venkateswara-ramnarayan-ruia-government-general-hospital-ruia-hospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7113926662
+
+Aster Ramesh Hospital, Vijayawada MG Road — Vijayawada [OFF-VJA-RAMESH-MG]
+Address: MG Road, Opposite Indira Gandhi Municipal Stadium, Labbipet, Vijayawada 520010
+Aster Hospitals: https://www.asterhospitals.in/hospitals/aster-ramesh-vijayawada-mg-rd
+Aster Ramesh · Vijayawada contact: https://www.asterhospitals.in/aster-ramesh-hospitals
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/11583276215
+
+Aster Ramesh Hospital, Vijayawada Main — Vijayawada [OFF-VJA-RAMESH-MAIN]
+Address: Ramesh Hospital Road, Near ITI College Bus Stop, Vijayawada 520008
+Aster Hospitals: https://www.asterhospitals.in/hospitals/aster-ramesh-vijayawada-main
+Aster Ramesh · Vijayawada contact: https://www.asterhospitals.in/aster-ramesh-hospitals
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/408933562
+
+King George Hospital, Visakhapatnam — Visakhapatnam [OFF-VSK-KGH]
+Address: King George Hospital, Maharani Peta, Visakhapatnam 530002
+Visakhapatnam District, Government of Andhra Pradesh: https://visakhapatnam.ap.gov.in/public-utility/king-george-hospital/
+Andhra Medical College · campus address: https://amc.edu.in/contact/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/224474117
+
+ARUNACHAL PRADESH
+
+Heema Hospital — Itanagar [OFF-ITA-HEEMA]
+Address: 344, Bank Tinali, Main Road, opposite BSNL Office, Itanagar 791111
+Itanagar Capital Complex District Administration: https://itanagar.nic.in/public-utility/heema-hospital/
+Official hospital website: https://heemahospital.co.in/index.html
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7615441769
+
+Ramakrishna Mission Hospital, Itanagar — Itanagar [OFF-ITA-RKM]
+Address: P.O. Ramakrishna Mission, Itanagar, Arunachal Pradesh 791113
+Itanagar Capital Complex District Administration: https://itanagar.nic.in/public-utility/ramakrishna-mission-hospital/
+Official hospital website: https://itanagar.rkmm.org/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/129818618
+
+ASSAM
+
+Assam Medical College and Hospital — Dibrugarh [OFF-DIB-AMCH]
+Address: Barbari, Dibrugarh, Assam 786002
+Assam Medical College and Hospital, Government of Assam: https://amch-dibrugarh.assam.gov.in/sites/default/files/public_utility/citizen%20Charter%20.pdf
+Official hospital website: https://amch-dibrugarh.assam.gov.in/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7150745436
+
+Gauhati Medical College and Hospital — Guwahati [OFF-GUW-GMCH]
+Address: Bhangagarh, Guwahati, Assam 781032
+Gauhati Medical College and Hospital, Government of Assam: https://gmchassam.gov.in/
+Government of Assam hospital contact page: https://gmch.assam.gov.in/contact-us
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6168636020
+
+BIHAR
+
+All India Institute of Medical Sciences, Patna — Patna [OFF-PAT-AIIMS]
+Address: Phulwarisharif, Patna, Bihar 801507
+All India Institute of Medical Sciences, Patna: https://aiimspatna.edu.in/contact
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/8411203150
+
+Patna Medical College and Hospital — Patna [OFF-PAT-PMCH]
+Address: Ashok Rajpath, Patna, Bihar 800004
+Patna District, Government of Bihar: https://patna.nic.in/public-utility/pmch-patna/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/688919783
+
+CHANDIGARH
+
+Government Medical College and Hospital, Sector 32 — Chandigarh [OFF-CHD-GMCH]
+Address: Sector 32, Chandigarh
+Government Medical College and Hospital, Chandigarh: https://gmch.gov.in/contact-us
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/129453616
+
+Postgraduate Institute of Medical Education and Research — Chandigarh [OFF-CHD-PGIMER]
+Address: Sector 12, Chandigarh 160012
+Postgraduate Institute of Medical Education and Research, Chandigarh: https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/Page_Data.jsp?dep_id=388
+PGIMER contact details: https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/ContactUs.jsp
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6908111185
+
+CHHATTISGARH
+
+All India Institute of Medical Sciences, Raipur — Raipur [OFF-RPR-AIIMS]
+Address: Tatibandh, G E Road, Raipur, Chhattisgarh 492099
+AIIMS Raipur: https://www.aiimsraipur.edu.in/
+AIIMS Raipur hospital enquiry and address: https://website.aiimsraipur.edu.in/Grievance.aspx
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/343167390
+
+Dr. Bhimrao Ambedkar Memorial Hospital — Raipur [OFF-RPR-BRAM]
+Address: Jail Road, Raipur, Chhattisgarh 492001
+Raipur District, Government of Chhattisgarh: https://raipur.gov.in/en/public-utility/dr-bhimrao-ambedkar-memorial-hospital-raipur/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/468454353
+
+DADRA AND NAGAR HAVELI AND DAMAN AND DIU
+
+Government Hospital, Marwad — Daman [OFF-DAM-MARWAD]
+Address: Marwad, Nani Daman
+Administration of Dadra and Nagar Haveli and Daman and Diu: https://ddd.gov.in/document/govt-hospital-marwad-nani-daman-updated-on-17-02-2014/
+Ministry of Health and Family Welfare — government treatment centre list: https://www.nvhcp.mohfw.gov.in/Landingpage/List_of_treatment_centers
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/588364287
+
+Shri Vinoba Bhave Civil Hospital — Silvassa [OFF-SIL-VINOBA]
+Address: Sanjibhai Rupjibhai Delkar Marg, Sayli Road, Silvassa 396230
+Dadra and Nagar Haveli District Administration: https://dnh.gov.in/public-utility/shri-vinoba-bhave-civil-hospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6908120557
+
+DELHI
+
+All India Institute of Medical Sciences, New Delhi — New Delhi [OFF-DEL-AIIMS]
+Address: Ansari Nagar, New Delhi 110029
+AIIMS New Delhi: https://www.aiims.edu/index.php/en/component/content/article/79-about-aiims/347-important-phone-numbers
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7130306819
+
+Dr. Ram Manohar Lohia Hospital — New Delhi [OFF-DEL-RML]
+Address: Baba Kharak Singh Marg, near Gurudwara Bangla Sahib, Connaught Place, New Delhi 110001
+Dr. Ram Manohar Lohia Hospital, Ministry of Health and Family Welfare: https://www.rmlh.mohfw.gov.in/Index1.aspx?langid=1&lev=1&lid=236&lsid=1231
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/34404757
+
+VMMC and Safdarjung Hospital — New Delhi [OFF-DEL-SAFDARJUNG]
+Address: Ansari Nagar West, New Delhi, Delhi 110029
+VMMC and Safdarjung Hospital, Ministry of Health and Family Welfare: https://vmmc-sjh.mohfw.gov.in/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/454523330
+
+GOA
+
+Goa Medical College and Hospital — Bambolim [OFF-GOA-GMC]
+Address: Bambolim, Tiswadi, Goa 403202
+Government of Goa: https://www.goa.gov.in/department/goa-medical-college-and-hospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/1381915092
+
+North Goa District Hospital — Mapusa [OFF-MAPUSA-DH]
+Address: Mapusa Jamatkhana Road, Peddem, Mapusa, Goa 403507
+Directorate of Health Services, Government of Goa: https://dhs.goa.gov.in/pages/hospital/north-goa-district-hospital-mapusa
+National Health Mission Goa hospital contacts: https://nhm.goa.gov.in/health-centers-hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/1155613086
+
+GUJARAT
+
+Civil Hospital, Asarwa — Ahmedabad [OFF-AHM-CIVIL]
+Address: Asarwa, Ahmedabad, Gujarat
+Ahmedabad Municipal Corporation: https://heritage.ahmedabadcity.gov.in/helpline/en
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/327204068
+
+U. N. Mehta Institute of Cardiology and Research Centre — Ahmedabad [OFF-AHM-UNMEHTA]
+Address: Civil Hospital Campus, Asarwa, Ahmedabad, Gujarat 380016
+U. N. Mehta Institute of Cardiology and Research Centre: https://www.unmicrc.org/PageDetail.aspx?menu=18
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6974509084
+
+HARYANA
+
+Civil Hospital, Rohtak — Rohtak [OFF-ROH-CIVIL]
+Address: Subhash Road, Rohtak, Haryana
+Rohtak District, Government of Haryana: https://rohtak.gov.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7168803961
+
+Pandit Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences — Rohtak [OFF-ROH-PGIMS]
+Address: Rohtak, Haryana
+Rohtak District, Government of Haryana: https://rohtak.gov.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6994008580
+
+HIMACHAL PRADESH
+
+Zonal Hospital, Dharamshala — Dharamshala [OFF-DHA-ZONAL]
+Address: Dharamshala, Kangra, Himachal Pradesh 176215
+Kangra District, Government of Himachal Pradesh: https://hpkangra.nic.in/public-utility-category/hospitals/page/2/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/194167809
+
+Dr. Rajendra Prasad Government Medical College and Hospital, Tanda — Tanda [OFF-TAN-RPGMC]
+Address: Tanda, Kangra, Himachal Pradesh
+Kangra District, Government of Himachal Pradesh: https://hpkangra.nic.in/public-utility-category/hospitals/page/2/
+Hospital institutional history: https://rpgmc.ac.in/about/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/3040888831
+
+JAMMU AND KASHMIR
+
+Government Medical College Hospital, Jammu — Jammu [OFF-JAM-GMC]
+Address: Bakshi Nagar, Jammu, Jammu and Kashmir
+Jammu District, Government of Jammu and Kashmir: https://jammu.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/168951822
+
+Shri Maharaja Hari Singh Hospital — Srinagar [OFF-SRI-SMHS]
+Address: Gole Market, Karan Nagar, Srinagar, Jammu and Kashmir 190010
+Srinagar District, Government of Jammu and Kashmir: https://srinagar.nic.in/public-utility/smhs-hospital/
+Government Medical College Srinagar — hospital location: https://www.gmcs.ac.in/InnerPagelevel1.aspx?assid=IcAZzO4amRY%3D&pid=20KFUBVjJgQ%3D
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/1198176448
+
+JHARKHAND
+
+Rajendra Institute of Medical Sciences Hospital — Ranchi [OFF-RAN-RIMS]
+Address: Bariatu, Ranchi, Jharkhand 834009
+Rajendra Institute of Medical Sciences, Government of Jharkhand: https://rimsranchi.ac.in/about.php
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7676866181
+
+Sadar Hospital, Ranchi — Ranchi [OFF-RAN-SADAR]
+Address: Mahatma Gandhi Main Road, New Barhi Toli, Ranchi, Jharkhand 834001
+Ranchi District, Government of Jharkhand: https://ranchi.nic.in/public-utility/sadar-hospital-ranchi/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/287216863
+
+KARNATAKA
+
+Bowring and Lady Curzon Hospitals — Bengaluru [OFF-BLR-BOWRING]
+Address: Lady Curzon Road, Shivaji Nagar, Tasker Town, Bengaluru, Karnataka 560001
+Bengaluru Urban District, Government of Karnataka: https://bengaluruurban.nic.in/en/public-utility/bowringhospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/45444044
+
+Victoria Hospital, Bengaluru — Bengaluru [OFF-BLR-VICTORIA]
+Address: Near City Market, Fort Road, Halsurpete, Nagarathpete, Bengaluru 560002
+Bengaluru Urban District, Government of Karnataka: https://bengaluruurban.nic.in/en/public-utility/victoria-hospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/150350476
+
+KERALA
+
+Government Medical College Hospital, Kozhikode — Kozhikode [OFF-KOZH-MCH]
+Address: Medical College Junction, Mavoor Road, Kozhikode, Kerala 673008
+Kozhikode District, Government of Kerala: https://kozhikode.nic.in/en/public-utility/government-medical-college-kozhikode/
+Government Medical College contact details: https://www.govtmedicalcollegekozhikode.ac.in/contact-us
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/958858617
+
+Government Medical College Hospital, Thiruvananthapuram — Thiruvananthapuram [OFF-TVM-MCH]
+Address: Ulloor Road, Thiruvananthapuram, Kerala 695011
+Thiruvananthapuram District, Government of Kerala: https://trivandrum.nic.in/en/public-utility/government-medical-college-thiruvananthapuram/
+Government Medical College hospital profile: https://www.tmc.kerala.gov.in/public/about
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/386663999
+
+LADAKH
+
+Qambar Ali Akhoon Memorial District Hospital, Kargil — Kargil [OFF-KAR-QAAM]
+Address: Kurbathang, Kargil, Ladakh
+Administration of the Union Territory of Ladakh: https://ladakh.gov.in/cec-dr-mohd-jaffer-akhoon-interacts-with-aiims-super-specialist-doctors-at-qambar-ali-akhoon-memorial-hospital-in-kargil/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/1334492669
+
+Sonam Nurboo Memorial Hospital — Leh [OFF-LEH-SNM]
+Address: Government S.N.M. Hospital, Leh, Ladakh 194101
+Leh District, Union Territory of Ladakh: https://leh.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/27761109
+
+LAKSHADWEEP
+
+Rajiv Gandhi Speciality Hospital — Agatti [OFF-AGATTI-RGSH]
+Address: Agatti, Lakshadweep 682553
+National Health Mission, Lakshadweep Administration: https://nhm.utl.gov.in/
+Ministry of Health and Family Welfare treatment-centre listing: https://nvhcp.mohfw.gov.in/Landingpage/List_of_treatment_centers
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/638573755
+
+Indira Gandhi Hospital, Kavaratti — Kavaratti [OFF-KAV-IGH]
+Address: Kavaratti, Lakshadweep 682555
+Lakshadweep Administration: https://lakshadweep.gov.in/public-utility/indira-gandhi-hospital-kavaratti/
+National Health Mission Lakshadweep hospital contacts: https://nhm.utl.gov.in/OperationalDialysisCentres.aspx
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/638704816
+
+MADHYA PRADESH
+
+All India Institute of Medical Sciences, Bhopal — Bhopal [OFF-BPL-AIIMS]
+Address: AIIMS Campus Road, Saket Nagar, Bhopal, Madhya Pradesh 462026
+Ministry of Health and Family Welfare, Government of India: https://rarediseases.mohfw.gov.in/hospital_detail/17
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7106710075
+
+Hamidia Hospital — Bhopal [OFF-BPL-HAMIDIA]
+Address: Sultania Road, Royal Market, Bhopal 462001
+Bhopal Division, Government of Madhya Pradesh: https://bhopaldivisionmp.nic.in/en/public-utility/hamidia-hospital-bhopal/
+Gandhi Medical College hospital profile: https://www.gmcbhopal.net/index.php/en/hospital/hamidia-hospital-bhopal-m-p
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/364479903
+
+MAHARASHTRA
+
+Seth G.S. Medical College and KEM Hospital — Mumbai [OFF-MUM-KEM]
+Address: Acharya Donde Marg, Parel, Mumbai 400012
+KEM Hospital: https://www.kem.edu/contact-us
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/113561413
+
+Sassoon General Hospital — Pune [OFF-PUNE-SASSOON]
+Address: Jai Prakash Narayan Road, Railway Station Road, Pune, Maharashtra 411001
+B. J. Government Medical College and Sassoon General Hospital, Pune: https://bjgmcpune.com/contact-us/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7068194960
+
+MANIPUR
+
+Regional Institute of Medical Sciences Hospital, Imphal — Imphal [OFF-IMP-RIMS]
+Address: Lamphelpat, Imphal, Manipur 795004
+Imphal West District, Government of Manipur: https://imphalwest.nic.in/public-utility/regional-institute-of-medical-science-rims/
+Official institute contact page: https://rims.edu.in/rimsman/contact-us/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/662494891
+
+Shija Hospitals and Research Institute, Langol — Imphal [OFF-IMP-SHIJA]
+Address: Health Village, Langol, Imphal West, Manipur 795004
+Imphal West District, Government of Manipur: https://imphalwest.nic.in/public-utility-category/hospitals/page/3/
+Official hospital website: https://www.shijahospitals.com/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6908093918
+
+MEGHALAYA
+
+Bethany Hospital, Shillong — Shillong [OFF-SHL-BETHANY]
+Address: Nongrim Hills, opposite Nagaland House, Shillong, Meghalaya 793003
+East Khasi Hills District, Government of Meghalaya: https://eastkhasihills.gov.in/public-utility/bethany-hospital/
+Official hospital website: https://bethanyhospitals.com/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/278820821
+
+Civil Hospital, Shillong — Shillong [OFF-SHL-CIVIL]
+Address: Laban, Lachumiere, Shillong, Meghalaya 793001
+East Khasi Hills District, Government of Meghalaya: https://eastkhasihills.gov.in/kha/public-utility/civil-hospital-2/
+National Health Mission Meghalaya hospital directory: https://nhmmeghalaya.nic.in/hospitals.html
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/1375751934
+
+MIZORAM
+
+Civil Hospital, Aizawl — Aizawl [OFF-AIZ-CIVIL]
+Address: Near Millennium Centre, Bazar Bungkawn, Aizawl, Mizoram
+Aizawl District, Government of Mizoram: https://aizawl.nic.in/public-utility/civil-hospital/
+Official citizen charter and casualty telephone: https://health.mizoram.gov.in/uploads/attachments/2024/07/7bc8184541c1223c0065688d985f9a9e/citizens-charter-cha.pdf
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/487812363
+
+Zoram Medical College and Hospital (State Referral Hospital, Falkawn) — Falkawn [OFF-FAL-ZMC]
+Address: Falkawn, Aizawl, Mizoram
+Zoram Medical College and Hospital: https://zmc.edu.in/pages/hospital
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6909859597
+
+NAGALAND
+
+Naga Hospital Authority, Kohima — Kohima [OFF-KOH-NAGA]
+Address: Hospital Colony, Kohima, Nagaland 797001
+Kohima District, Government of Nagaland: https://kohima.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6255303391
+
+Oking Hospital — Kohima [OFF-KOH-OKING]
+Address: Phool Bari, Kohima, Nagaland 797001
+Kohima District, Government of Nagaland: https://kohima.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6763195716
+
+ODISHA
+
+All India Institute of Medical Sciences, Bhubaneswar — Bhubaneswar [OFF-BBS-AIIMS]
+Address: Sijua, Patrapada, Bhubaneswar, Odisha 751019
+All India Institute of Medical Sciences, Bhubaneswar: https://aiimsbhubaneswar.nic.in/contact-us/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/490265841
+
+PGIMER and Capital Hospital, Bhubaneswar — Bhubaneswar [OFF-BBS-CAPITAL]
+Address: Unit 6, Ganga Nagar, Bhubaneswar, Odisha
+Department of Tourism, Government of Odisha: https://odishatourism.gov.in/en/hospitals-list
+Government of Odisha hospital contacts: https://odisha.gov.in/en/contacts/emergency
+Bhubaneswar official city tourism hospital addresses: https://visit.bhubaneswar.me/tourist-information/hospital
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/340644738
+
+PUDUCHERRY
+
+Indira Gandhi Government General Hospital and Post Graduate Institute — Puducherry [OFF-PDY-IGGGH]
+Address: Victor Simonel Street, Puducherry 605001
+Indira Gandhi Government General Hospital, Government of Puducherry: https://ghp.py.gov.in/contact-us
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/334271509
+
+JIPMER Hospital, Puducherry — Puducherry [OFF-PDY-JIPMER]
+Address: JIPMER Campus Road, Gorimedu, Dhanvantari Nagar, Puducherry 605006
+JIPMER: https://jipmer.edu.in/contact-us
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6908065227
+
+PUNJAB
+
+All India Institute of Medical Sciences, Bathinda — Bathinda [OFF-BAT-AIIMS]
+Address: Mandi Dabwali Road, near Giani Zail Singh College, Bathinda, Punjab
+All India Institute of Medical Sciences, Bathinda: https://www.aiimsbathinda.edu.in/CitizenCharterDetail.aspx
+Bathinda District hospital directory: https://bathinda.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/775912805
+
+Rajindra Hospital, Patiala — Patiala [OFF-PAT-RAJINDRA]
+Address: Sangrur Road, Patiala, Punjab 147001
+Patiala District, Government of Punjab: https://patiala.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/626943916
+
+RAJASTHAN
+
+Sawai Man Singh Hospital — Jaipur [OFF-JAI-SMS]
+Address: JLN Marg, Jaipur, Rajasthan
+Rajasthan Government Health Scheme, Government of Rajasthan: https://rghs.rajasthan.gov.in/GovernmentHospitalList.pdf
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/4793756922
+
+All India Institute of Medical Sciences, Jodhpur — Jodhpur [OFF-JOD-AIIMS]
+Address: Basni Industrial Area, Phase II, Jodhpur, Rajasthan 342005
+Rajasthan Government Health Scheme, Government of Rajasthan: https://rghs.rajasthan.gov.in/GovernmentHospitalList.pdf
+IIT Jodhpur hospital directory — address: https://iitj.ac.in/health-center/en/empanelled-hospitals
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/1211744310
+
+SIKKIM
+
+Central Referral Hospital, Tadong — Gangtok [OFF-GTK-CRH]
+Address: 5th Mile, Tadong, Gangtok, Sikkim 737102
+Gangtok District, Government of Sikkim: https://gangtokdistrict.nic.in/public-utility/central-referral-hospital/
+Official Central Referral Hospital website: https://www.smu.edu.in/crh/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6908120518
+
+Sir Thutob Namgyal Memorial Hospital, Sochakgang — Gangtok [OFF-GTK-STNM]
+Address: Sochakgang, Gangtok, Sikkim 737101
+Sir Thutob Namgyal Memorial Hospital: https://stnmhospital.com/hospital-departments
+Government of Sikkim medical college: STNM Sochakgang campus: https://hlsgmc.sikkim.gov.in/
+Government of Sikkim official hospital name notification: https://www.sikkim.gov.in/uploads/Gazette/STNM_Hospital%2C_Sochakgang_20221116.pdf
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/349556187
+
+TAMIL NADU
+
+Apollo Hospital, Greams Lane — Chennai [OFF-CHN-APOLLO]
+Address: 21 Greams Lane, Chennai 600006
+Chennai District, Government of Tamil Nadu: https://chennai.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/211260239
+
+C.S.I. Kalyani Hospital — Chennai [OFF-CHN-KALYANI]
+Address: 15 Dr. Radhakrishnan Salai, Mylapore, Chennai 600004
+Chennai District, Government of Tamil Nadu: https://chennai.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/211274279
+
+Government General Hospital, Chennai — Chennai [OFF-CHN-GGH]
+Address: Poonamallee High Road, Park Town, Chennai 600003
+Chennai District, Government of Tamil Nadu: https://chennai.nic.in/public-utility/government-general-hospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/27618339
+
+Government Kilpauk Hospital — Chennai [OFF-CHN-KILPAUK]
+Address: Kilpauk, Chennai 600010
+Chennai District, Government of Tamil Nadu: https://chennai.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/7252333314
+
+Government Stanley Hospital — Chennai [OFF-CHN-STANLEY]
+Address: Old Jail Road, Chennai 600001
+Chennai District, Government of Tamil Nadu: https://chennai.nic.in/public-utility/govt-stanley-hospital/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/47416302
+
+Government Coimbatore Medical College Hospital — Coimbatore [OFF-CBE-CMCH]
+Address: Trichy Road, Coimbatore 641018
+Coimbatore District, Government of Tamil Nadu: https://coimbatore.nic.in/public-utility-category/hospitals/
+Coimbatore Medical College hospital location: https://cmccbe.ac.in/about-us/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/377993519
+
+Government Rajaji Hospital — Madurai [OFF-MDU-RAJAJI]
+Address: Panagal Road, Madurai 625020
+Madurai District, Government of Tamil Nadu: https://madurai.nic.in/public-utility/government-rajaji-hospital-madurai/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/93467324
+
+Christian Medical College Hospital, Vellore — Vellore [OFF-VEL-CMC]
+Address: Ida Scudder Road, Vellore 632004
+Christian Medical College Vellore: https://www.cmcvellore.ac.in/contact-us/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/120272987
+
+TELANGANA
+
+Nizam's Institute of Medical Sciences — Hyderabad [OFF-HYD-NIMS]
+Address: Punjagutta, Hyderabad 500082
+Government of Telangana: https://www.telangana.gov.in/contacts/hospitals/
+Government ISTI portal · address: https://www.indiascienceandtechnology.gov.in/allstinstitutions/nizams-institute-medical-sciences
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/237976870
+
+Osmania General Hospital — Hyderabad [OFF-HYD-OGH]
+Address: Afzalgunj, Hyderabad 500012
+Government of Telangana: https://www.telangana.gov.in/contacts/hospitals/
+Telangana DCA · hospital premises address: https://dca.telangana.gov.in/open_record.php?ID=226
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/238302531
+
+Gandhi Hospital, Secunderabad — Secunderabad [OFF-SEC-GANDHI]
+Address: Musheerabad, Secunderabad 500003
+Gandhi Hospital, Government of Telangana: https://gandhihospital.telangana.gov.in/contact.html
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/319567708
+
+Mahatma Gandhi Memorial Hospital — Warangal [OFF-WGL-MGM]
+Address: MGM Hospital, Sherpura, Warangal, Telangana 506002
+Warangal District, Government of Telangana: https://warangal.telangana.gov.in/health/
+Hanumakonda District hospital listing: https://hanumakonda.telangana.gov.in/public-utility-category/govthospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/2712684081
+
+TRIPURA
+
+Agartala Government Medical College and GBP Hospital — Agartala [OFF-AGT-GBP]
+Address: GB Bazar, Agartala, Tripura
+West Tripura District, Government of Tripura: https://westtripura.nic.in/public-utility-category/hospitals/
+Government of Tripura hospital telephone directory: https://tripuratourism.gov.in/images/documents/1731059876.pdf
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/6908111111
+
+Indira Gandhi Memorial Hospital, Agartala — Agartala [OFF-AGT-IGM]
+Address: IGM Chowmuhani, AK Road, Agartala, Tripura 799001
+West Tripura District, Government of Tripura: https://westtripura.nic.in/public-utility-category/hospitals/
+Government of Tripura hospital telephone directory: https://tripuratourism.gov.in/images/documents/1731059876.pdf
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/361004663
+
+UTTAR PRADESH
+
+King George's Medical University Hospital — Lucknow [OFF-LKO-KGMU]
+Address: Chowk, Lucknow, Uttar Pradesh
+Lucknow District, Government of Uttar Pradesh: https://lucknow.nic.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/212500773
+
+Sanjay Gandhi Postgraduate Institute of Medical Sciences — Lucknow [OFF-LKO-SGPGIMS]
+Address: Raebareli Road, Lucknow, Uttar Pradesh 226014
+Lucknow District, Government of Uttar Pradesh: https://lucknow.nic.in/public-utility-category/hospitals/
+SGPGIMS institutional address: https://www.sgpgims.org.in/Home/RTI_Home.html
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/214823970
+
+UTTARAKHAND
+
+Government Doon Hospital — Dehradun [OFF-DEH-DOON]
+Address: New Road, Race Course, Dehradun, Uttarakhand 248001
+Dehradun District, Government of Uttarakhand: https://dehradun.gov.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/4254504792
+
+All India Institute of Medical Sciences, Rishikesh — Rishikesh [OFF-RIS-AIIMS]
+Address: Virbhadra Road, Rishikesh, Uttarakhand 249203
+All India Institute of Medical Sciences, Rishikesh: https://aiimsrishikesh.edu.in/a1_1/?page_id=223
+Dehradun District hospital directory: https://dehradun.gov.in/public-utility-category/hospitals/
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/825078065
+
+WEST BENGAL
+
+IPGMER and SSKM Hospital — Kolkata [OFF-KOL-SSKM]
+Address: 244, A.J.C. Bose Road, Kolkata, West Bengal 700020
+IPGMER and SSKM Hospital, Government of West Bengal: https://www.ipgmer.gov.in/contact
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/way/52097642
+
+Medical College and Hospital, Kolkata — Kolkata [OFF-KOL-MCH]
+Address: 88, College Street, Kolkata, West Bengal 700073
+Medical College, Kolkata, Government of West Bengal: https://www.medicalcollegekolkata.in/Download_file/file_doc/Admission-MBBS-2024.pdf
+Government medical college and hospital directory: https://www.nipccd.nic.in/file/dcwc/dir/ogmc.pdf
+Source checked: 2026-10-27
+Map location: https://www.openstreetmap.org/node/1189036837
+
+Map attribution: Map coordinates: © OpenStreetMap contributors via Healthsites.io (ODbL), snapshot 25 October 2026. Matched by hospital identity and locality; approximate campus locations.

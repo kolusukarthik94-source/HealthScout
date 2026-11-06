@@ -1,0 +1,41 @@
+HealthScout nationwide distance audit — 3 November 2026
+USB application: /Volumes/HP USB/health scout/HealthScout App
+
+RESULT
+No nationwide arithmetic error was found. Distances are straight-line spherical estimates from the selected origin; they are not driving distances. City/district reference points are not the user's device location. Device positioning can also be imprecise.
+
+CATALOGUE-WIDE CHECKS
+55,760 public hospital coordinates and 557,976 city/place coordinates checked: none null or outside the application's India bounding rectangle. This check does not validate state boundaries, real hospital identity or physical entrance position.
+2,007,360 distance comparisons: every public hospital measured from 36 synthetic origins, one in each state/union territory, versus independent 3D-vector central-angle mathematics. Maximum difference: 2.274e-12 km.
+7,396 curated hospital-pair comparisons across backend engines: differences below 0.005 km, explained by two-decimal rounding.
+7,396 offline JavaScript comparisons also matched independent vector geometry.
+108 radius bounding-box checks (2, 10 and 50 km from each of 36 origins): no in-radius points omitted by the prefilter.
+Found three groups of identical-name, identical-coordinate public records; exact duplicates now collapse to one result. Ten coordinate-sharing groups were observed overall; different-name records were retained because shared campuses are not automatically errors.
+
+FIXES SAVED
+The public emergency API now returns 422 with an instruction to choose an origin instead of silently defaulting to Hyderabad when coordinates/district are omitted or blank. Valid GPS and explicit district searches remain available.
+Offline positioning now requests fresh high-accuracy readings with a 30-second timeout. It shows reported accuracy, warns when it exceeds 1 km, and explicitly identifies unavailable accuracy. High-accuracy mode is a request to the device, not a guarantee.
+Public catalogue searches suppress exact repeated name/coordinate entries without deleting source records.
+Offline cache advanced to v13 so browsers obtain the changed script.
+Earlier fixes retained: the emergency page requires an origin; rough travel times are removed from the page; map cards identify straight-line distances from the selected city centre; two official-source listings added for GGH Guntur and Manipal Tadepalli.
+
+VALIDATION
+Full Python run: 458 passed, with two launcher checks initially blocked by localhost socket permissions and one old UI test assuming an implicit location. Localhost permission was granted, the test now chooses Hyderabad explicitly, and all 18 launcher/UI checks passed on rerun. All 461 unique Python tests now passed across the full run and rerun. One existing Starlette/httpx deprecation warning remains.
+19 actual JavaScript suites passed, including new offline GPS-accuracy and nationwide distance checks. macOS AppleDouble resource files were excluded from test totals.
+Live USB server: all 86 curated coordinate-origin API searches returned the correct hospital at zero distance; all 59 district pages returned HTTP 200; omitted-origin API returned HTTP 422. These checks used synthetic/public coordinates, not the user's GPS.
+Browser: initial emergency page displayed no origin or distance; New Delhi search displayed labelled district-reference distances and unknown bed availability.
+App restarted from USB at http://127.0.0.1:8000.
+
+WHAT IS NOT VERIFIED
+This is a complete structural scan of the bundled coordinates and a cross-India computation audit, not on-site verification of 55,760 hospitals or every entrance. No hospital coordinate was changed without a verified replacement. Optional unreviewed public listings may still be outdated, duplicated in less exact ways, or misplaced. Reviewed identity does not establish entrance accuracy, clinical quality, live beds or real booking integration.
+Manual district searches still use approximate reference points (a configured city reference for five districts, otherwise the mean of listed hospital coordinates). Those distances are labelled as reference-point distances. For a distance from the user, device location must be chosen and its accuracy checked. For road distance, use Directions.
+The internal triage service retains a configured fallback for legacy/internal callers; the public web page and public API now prevent missing-origin calls. The legacy API eta_minutes value remains a modelled estimate for compatibility, not road/traffic data, and is not displayed on the emergency page.
+
+SOURCE CONTEXT
+GeoNames documents its location coordinates as WGS84 and combines multiple sources with community corrections:
+https://www.geonames.org/about.html
+OpenStreetMap hospital features may represent hospital grounds/buildings rather than the navigable entrance:
+https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dhospital
+The bundled public snapshots are dated 25 October 2026. Each curated listing retains its own source and checking date.
+
+Evidence: HealthScout-India-distance-audit.json, HealthScout-map-data-review.csv, HealthScout-national-tests.txt, HealthScout-national-recheck.txt, HealthScout-national-js-tests.txt, HealthScout-national-live-checks.txt.

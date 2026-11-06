@@ -1,0 +1,16 @@
+{
+  "public_hospitals": 55760,
+  "city_places": 557976,
+  "curated_hospitals": 86,
+  "states_and_UT_origins": 36,
+  "independent_distance_checks": 2007360,
+  "max_math_difference_km": 2.2737367544323206e-12,
+  "curated_pair_checks": 7396,
+  "max_engine_difference_km": 0.0049964605252625915,
+  "radius_checks": 108,
+  "radius_bbox_misses": [],
+  "invalid_public_coords": 0,
+  "invalid_city_coords": 0,
+  "exact_same_name_coordinate_duplicate_groups": 3,
+  "same_coordinate_groups": 10
+}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}{{ hospital.name }} · HealthScout{% endblock %}
+{% from '_booking_progress.html' import booking_progress %}
+{% block content %}
+<div class="care-shell hospital-page">
+    <nav class="care-breadcrumb" aria-label="Breadcrumb"><a href="/routine">← Hospital directory</a><span>{{ hospital.district }}</span></nav>
+    {% if booked and app_obj %}
+    <div data-live-page="receipt-{{ app_obj.id }}">{% include "_live_updates.html" %}
+    <section class="care-notice booking-saved" data-live-region="receipt">
+        <span class="care-icon">{{ icon('check') }}</span><div><h2>Appointment request saved · Token #{{ app_id }}</h2><p>{{ app_obj.patient_name }} · {{ app_obj.appointment_date }} · {{ app_obj.time_slot }}</p><p><strong>{{ app_obj.status.value|upper }}</strong></p>{{ booking_progress(app_obj) }}<details><summary>Notification details</summary><p id="waAutoStatus">In-app update saved. No SMS or WhatsApp message was sent automatically.</p>{% if whatsapp_direct_url or whatsapp_url %}<a id="waDirectBtn" href="{{ whatsapp_direct_url or whatsapp_url }}" target="_blank" rel="noopener noreferrer">Prepare a WhatsApp message</a>{% endif %}</details></div><a href="/appointments/{{ app_id }}/slip" class="btn btn-primary">View pass &amp; QR {{ icon('arrow') }}</a>
+    </section></div>
+    {% endif %}
+    {% if error_message %}<div class="care-error" role="alert">{{ error_message }}</div>{% endif %}
+    <header class="care-hero hospital-hero">
+        <div><span class="care-kicker">HOSPITAL DETAILS</span><h1>{{ hospital.name }}</h1><p>{{ hospital.address }} · {{ hospital.district }}, {{ hospital.state }}</p>
+        <div class="care-hero-tags">{% if hospital.is_verified or (hospital.bed_status and hospital.bed_status.data_source == 'demo') %}<span>{{ 'Sample listing' if hospital.bed_status and hospital.bed_status.data_source == 'demo' else ('Official source' if hospital.directory_source else 'Directory listing') }}</span>{% endif %}<span>Clinical quality not independently assessed</span></div></div>
+        <a href="/map?hospital_id={{ hospital.id }}" class="btn care-hero-link">{{ icon('map') }} View on map</a>
+    </header>
+    {% include "_hospital_source.html" %}
+    <div class="hospital-action-bar"><nav aria-label="Hospital sections"><a href="#hospitalBeds">Bed report</a><a href="#hospitalDoctors">Doctors &amp; booking {{ icon('arrow') }}</a></nav><div class="hospital-contact">{% if hospital.phone %}<a href="tel:{{ hospital.phone }}">Hospital contact <strong>{{ hospital.phone }}</strong></a>{% endif %}{% if hospital.emergency_phone %}<a href="tel:{{ hospital.emergency_phone }}">Emergency / ambulance <strong>{{ hospital.emergency_phone }}</strong></a>{% endif %}</div></div>
+    <p class="live-public-status" data-public-sync role="status">Bed reports checked every 30 seconds · hospital report time shown below</p>
+    <section id="hospitalBeds" class="care-section" aria-labelledby="bedTitle" data-availability-region="beds">
+        <div class="care-section-heading"><div><span class="care-eyebrow">01 / BED REPORT</span><h2 id="bedTitle">Latest reported availability</h2></div><span class="care-meta">Refreshes every 30 seconds</span></div>
+        {% set sample = hospital.bed_status and hospital.bed_status.data_source == 'demo' %}
+        {% set usable = hospital.bed_status and hospital.bed_status.is_usable and (not sample or show_sample) %}
+        {% if sample %}<div class="report-provenance"><strong>{{ 'SAMPLE DATA — not hospital-confirmed availability.' if show_sample else 'Availability unknown — this hospital has sample records only.' }}</strong><p>These records were not received from this hospital. {% if not show_sample %}<a href="/hospitals/{{ hospital.id }}?show_sample=true#hospitalBeds">Show sample bed counts</a>{% else %}<a href="/hospitals/{{ hospital.id }}#hospitalBeds">Hide sample bed counts</a>{% endif %}</p></div>{% endif %}
+        {% with bed=hospital.bed_status %}{% include "_bed_source.html" %}{% endwith %}
+        <div class="hospital-bed-grid">
+            {% for ward, label, available, total, occupancy in [('icu','Intensive care (ICU)',hospital.bed_status.available_icu_beds if usable else none,hospital.bed_status.total_icu_beds if usable else none,hospital.bed_status.icu_occupancy_rate if usable else none),('general','General ward',hospital.bed_status.available_general_beds if usable else none,hospital.bed_status.total_general_beds if usable else none,hospital.bed_status.general_occupancy_rate if usable else none)] %}
+            <article class="care-card bed-metric {{ 'is-unknown' if not usable }}"><span class="care-eyebrow">{{ label }}</span><div class="bed-metric-value"><strong>{{ available if usable else 'Unknown' }}</strong>{% if usable %}<span>/ {{ total }} total beds</span>{% endif %}</div>
+            {% if usable %}<div class="bed-occupancy-caption"><span>Last Reported {{ 'ICU' if ward=='icu' else 'Ward' }} Occupancy</span><strong>{{ occupancy }}%</strong></div><div class="bed-occupancy-track" role="img" aria-label="{{ label }} occupancy: {{ occupancy }} percent"><span style="width:{{ occupancy }}%"></span></div>{% else %}<p class="occupancy-unknown">Current occupancy unknown</p>{% endif %}</article>
+            {% endfor %}
+            <article class="care-card hospital-support"><span class="care-eyebrow">Critical support</span><div data-support="oxygen"><span>Oxygen pipeline</span><strong>{% if not usable %}Unknown{% elif hospital.bed_status.oxygen_available %}Reported available{% else %}Reported unavailable{% endif %}</strong></div><div data-support="ventilator"><span>Ventilators</span><strong>{% if not usable %}Unknown{% elif hospital.bed_status.ventilator_available %}Reported available{% else %}Reported unavailable{% endif %}</strong></div><p>Contact the hospital before travelling.</p></article>
+        </div>
+    </section>
+    <section id="hospitalDoctors" class="care-section" aria-labelledby="doctorsTitle">
+        <div class="care-section-heading"><div><span class="care-eyebrow">02 / DOCTORS &amp; BOOKING</span><h2 id="doctorsTitle">Choose a specialist</h2></div><span class="care-meta">{{ hospital.doctors|length }} listed</span></div>
+        <p class="care-intro">Choose a doctor to request a visit. Confirm fees and accepted schemes with the hospital.</p>
+        {% if hospital.doctors %}<div id="docSpecialtyFilters" class="doctor-specialties" data-selected="all" aria-label="Filter doctors by specialty"><button type="button" data-filter-specialty="all" aria-pressed="true" class="btn btn-primary btn-sm">All specialists</button>{% set seen_specs=[] %}{% for doc in hospital.doctors %}{% if doc.specialty not in seen_specs %}{% set _=seen_specs.append(doc.specialty) %}<button type="button" data-filter-specialty="{{ doc.specialty }}" aria-pressed="false" class="btn btn-secondary btn-sm">{{ doc.specialty }}</button>{% endif %}{% endfor %}</div>{% endif %}
+        <div id="doctorTableBody" class="doctor-card-grid">
+            {% for doc in hospital.doctors %}<article id="doctor-{{ doc.id }}" class="doctor-row doctor-card care-card" data-specialty="{{ doc.specialty }}"><div class="doctor-card-top"><span class="care-icon">{{ icon('hospital') }}</span><span class="care-pill">{{ doc.specialty }}</span></div><h3>{{ doc.name }}</h3><p class="doctor-qualification">{{ doc.qualification }} · {{ doc.experience_years }} years' experience</p><dl class="doctor-facts"><div><dt>Duty days</dt><dd>{{ doc.available_days }}</dd></div><div><dt>Listed consultation fee</dt><dd>₹ {{ "%.0f"|format(doc.consultation_fee) }}</dd></div></dl><button data-book-appointment="true" data-hospital-id="{{ hospital.id }}" data-hospital-name="{{ hospital.name }}" data-doctor-id="{{ doc.id }}" data-doctor-name="{{ doc.name }}" data-specialty="{{ doc.specialty }}" data-fee="{{ doc.consultation_fee }}" class="btn btn-primary">{{ 'Request Visit' if current_user else 'Sign In to Book' }} {{ icon('arrow') }}</button></article>
+            {% else %}<div class="care-empty"><span class="care-icon">{{ icon('calendar') }}</span><h3>HealthScout booking is not enabled</h3><p>Hospital staff must publish doctor schedules before appointments can be requested here. Use the official source for the hospital’s own booking options.</p></div>{% endfor %}
+        </div>
+        <p class="care-footnote">An outpatient request does not reserve a hospital bed. This app does not collect payments.</p>
+    </section>
+</div>
+<script>
+function filterDoctorsBySpec(spec, btn) {
+    document.getElementById('docSpecialtyFilters').dataset.selected = spec;
+    const buttons = document.querySelectorAll('#docSpecialtyFilters button');
+    buttons.forEach(b => {
+        const selected = b === btn;
+        b.setAttribute('aria-pressed', String(selected));
+        b.classList.toggle('btn-primary', selected);
+        b.classList.toggle('btn-secondary', !selected);
+    });
+
+    const rows = document.querySelectorAll('.doctor-row');
+    rows.forEach(r => {
+        if (spec === 'all' || r.getAttribute('data-specialty') === spec) {
+            r.style.display = '';
+        } else {
+            r.style.display = 'none';
+        }
+    });
+}
+</script>
+
+
+<div id="appointmentModal" class="modal-overlay care-booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingDialogTitle">
+    <div class="modal-dialog">
+        <header class="booking-dialog-header"><span class="care-kicker">PLAN YOUR VISIT</span><h2 id="bookingDialogTitle" data-i18n="requestConsultation">Request Outpatient Consultation</h2><p id="modalHospName"></p><p id="modalDocName"></p></header>
+        <form method="POST" action="/appointments" class="booking-request-form">
+            <input type="hidden" id="modalHospitalId" name="hospital_id"><input type="hidden" id="modalDoctorId" name="doctor_id">
+            <fieldset><legend><span>01</span> Choose a time</legend><label for="modalDate" data-i18n="visitDate">Date of visit</label><input type="date" id="modalDate" name="appointment_date" required class="search-input"><p id="slotState" class="ops-slot-state" role="status" aria-live="polite" data-i18n="chooseDate">Choose a date to see available times.</p><div id="slotOptions" class="ops-slot-grid"></div></fieldset>
+            <fieldset><legend><span>02</span> Patient details</legend><div class="booking-field-grid"><div><label for="bookingPatientName" data-i18n="patientName">Patient full name</label><input type="text" id="bookingPatientName" data-validate="name" autocomplete="name" name="patient_name" minlength="2" maxlength="100" required class="search-input" placeholder="Full name"></div><div><label for="bookingPhone" data-i18n="patientPhone">Mobile phone (10 digits)</label><input type="tel" id="bookingPhone" data-validate="mobile" autocomplete="tel" maxlength="24" name="patient_phone" required placeholder="e.g. 9876543210" class="search-input"></div></div><label for="bookingEmail" data-i18n="bookingEmailOptional">Email address (optional)</label><input type="email" id="bookingEmail" name="patient_email" data-validate="email" autocomplete="email" maxlength="254" placeholder="name@example.com" class="search-input"><label for="bookingReason" data-i18n="reasonForVisit">Reason for visit / symptoms</label><textarea id="bookingReason" name="reason" rows="2" maxlength="500" required placeholder="Briefly describe the reason for your visit" class="search-input"></textarea></fieldset>
+            <div class="booking-request-note"><p><strong>No payment is collected here.</strong> Pay the hospital after confirming the fee.</p><p class="ops-form-note"><span data-i18n="bookingHoldHint">The hospital must confirm your request within</span> {{ config.PENDING_BOOKING_MINUTES }} <span data-i18n="minutes">minutes</span>. <span data-i18n="noBedReservation">An outpatient request does not reserve a hospital bed.</span></p></div>
+            <div class="booking-dialog-actions"><button type="button" onclick="closeAppointmentModal()" class="btn btn-secondary" data-i18n="cancel">Cancel</button><button type="submit" class="btn btn-primary" disabled data-i18n="submitRequest">Submit appointment request</button></div>
+        </form>
+    </div>
+</div>
+{% endblock %}

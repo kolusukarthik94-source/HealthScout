@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}Home · HealthScout{% endblock %}
+{% block content %}
+<div class="gateway-container home-page">
+    {% include "_emergency_entry.html" %}
+    <section class="premium-discovery" aria-labelledby="homeTitle">
+        <div class="hero-box discovery-hero home-hero">
+            <span class="home-eyebrow" data-i18n="homeEyebrow">YOUR CARE, ONE PLACE</span>
+            <h1 id="homeTitle" data-i18n="homeHeadline">Find care.<br>Plan a visit.</h1>
+            <p data-i18n="homeIntro">Search a hospital, doctor or city. Choose a hospital to view its reports.</p>
+            {% include "_site_search.html" %}
+            <div class="home-hero-foot"><span class="home-report-note">{{ icon('clock') }}{% include "_home_summary.html" %}</span><a href="/routine" class="home-directory-link"><span data-i18n="browseDirectory">Browse directory</span>{{ icon('arrow') }}</a></div>
+        </div>
+        <aside class="premium-map-card" aria-labelledby="exploreTitle">
+            <div class="premium-map-top"><span class="premium-caption" data-i18n="premiumMapEyebrow">A LITTLE CLOSER TO CARE</span>{{ icon('pin') }}</div>
+            <div class="care-orbit" aria-hidden="true"><div class="orbit-ring orbit-one"></div><div class="orbit-ring orbit-two"></div><div class="orbit-ring orbit-three"></div><span class="orbit-cross">+</span><span class="orbit-point point-one">{{ icon('hospital') }}</span><span class="orbit-point point-two">{{ icon('pulse') }}</span><span class="orbit-dot"></span></div>
+            <div class="premium-map-copy"><h2 id="exploreTitle" data-i18n="homeMap">Explore India Map</h2><p data-i18n="homeMapHint">Find hospital locations near a city.</p><a href="/map" class="premium-map-link"><span data-i18n="navMap">India Map</span>{{ icon('arrow') }}</a></div>
+            <span class="premium-map-note" data-i18n="premiumMapNote">Public locations · Bed availability must be confirmed</span>
+        </aside>
+    </section>
+    <section class="home-shortcuts-section" aria-labelledby="shortcutTitle">
+        <div class="home-section-heading"><h2 id="shortcutTitle" data-i18n="homeShortcuts">What would you like to do?</h2><span data-i18n="homeShortcutsHint">Choose your next step</span></div>
+        <div class="home-shortcuts">
+            {% for href, glyph, key, title, hintkey, hint in [
+                ('/routine','hospital','homeDirectory','Find a hospital','homeDirectoryHint','Explore hospitals and their listed doctors.'),
+                ('/map','map','homeMap','Explore India Map','homeMapHint','Find hospital locations near a city.'),
+                ('/my-bookings','calendar','homeBookings','My bookings','homeBookingsHint','Check your appointment requests.'),
+                ('/analytics','chart','homeReports','Hospital reports','homeReportsHint','Select a hospital to view its data.')
+            ] %}
+            <a class="home-shortcut" href="{{ href }}"><span class="shortcut-index" aria-hidden="true">0{{ loop.index }}</span><span class="home-shortcut-icon">{{ icon(glyph) }}</span><h3 data-i18n="{{ key }}">{{ title }}</h3><p data-i18n="{{ hintkey }}">{{ hint }}</p><span class="home-shortcut-arrow">{{ icon('arrow') }}</span></a>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

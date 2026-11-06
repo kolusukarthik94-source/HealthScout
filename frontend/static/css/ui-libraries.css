@@ -1,0 +1,40 @@
+/* Source adaptations and licences: docs/UI_LIBRARIES.md */
+:root {
+    --hs-uigradient: linear-gradient(120deg, #FF512F, #DD2476);
+    --brand-gradient: linear-gradient(#170b19a6, #170b19a6), var(--hs-uigradient);
+}
+.hs-refined .home-hero { background: var(--brand-gradient); }
+/* Dracula surfaces use the existing theme toggle; crimson actions remain familiar. */
+[data-theme="dark"], [data-theme="dark"] .hs-refined {
+    --bg-page: #282a36;
+    --bg-card: #303341;
+    --bg-subtle: #44475a;
+    --border-color: #62677f;
+    --border-dark: #bd93f9;
+    --text-main: #f8f8f2;
+    --text-muted: #d8d9e5;
+    --text-subtle: #c4c6da;
+    --focus-ring: #bd93f9;
+}
+[data-theme="dark"] .hs-refined .navbar { background: #282a36f5; }
+[data-theme="dark"] .auth-screen { background: #282a36; }
+/* Hover.css is restricted to portal choices, separate from GSAP's reveal targets. */
+.hs-refined .auth-role-switch .hvr-shadow { display: flex; transform: none; }
+.hs-refined .auth-role-switch .hvr-shadow:focus-visible {
+    outline: 3px solid var(--focus-ring); outline-offset: 3px;
+}
+/* Native HTML adaptation of shadcn/ui Alert spacing and border treatment.
+   Keep existing semantic status colours and untruncated message text. */
+.hs-refined .ops-feedback {
+    position: relative; width: 100%; box-sizing: border-box;
+    border-width: 1px; border-style: solid; border-radius: .5rem;
+    padding: .75rem 1rem; font-size: .875rem; line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-role-switch .hvr-shadow { transition: none !important; transform: none !important; }
+}
+/* Keep errors readable against Dracula surfaces. */
+[data-theme="dark"] .hs-refined .ops-feedback.error {
+    background: #442832; color: #ffd6df; border-color: #b9657b;
+}

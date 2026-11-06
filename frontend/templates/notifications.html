@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Notifications · HealthScout{% endblock %}
+{% block content %}
+<section class="ops-shell ops-narrow" data-live-page="notifications"><header class="ops-section-title"><div><p class="ops-kicker" data-i18n="stayUpdated">STAY UPDATED</p><h1 data-i18n="notifications">Notifications</h1><p data-i18n="inAppOnly">Your booking updates appear here. Email and SMS delivery is not connected.</p></div><form method="post" action="/notifications/read"><button class="btn btn-secondary" data-i18n="markAllRead">Mark all as read</button></form></header>
+{% include '_live_updates.html' %}
+<div data-live-region="notifications">
+{% for n in notifications %}<article class="ops-card ops-notice {{ 'unread' if not n.read_at }}"><div><span class="ops-pill" data-i18n="status_{{ n.event }}">{{ n.event|capitalize }}</span><h3><span data-i18n="booking">Booking</span> #{{ n.appointment_id }}</h3><p data-i18n="notice_{{ n.event }}">{{ {'pending':'Request received. The hospital still needs to confirm it.','confirmed':'The hospital confirmed this appointment.','cancelled':'This appointment was cancelled.','completed':'This visit was marked completed.','expired':'The hospital did not confirm the request in time. The slot has been released.'}.get(n.event,n.event) }}</p><small>{{ n.created_at }} UTC</small></div><a href="/appointments/{{ n.appointment_id }}/slip" class="btn btn-secondary" data-i18n="viewBooking">View booking</a></article>{% else %}<div class="ops-empty"><div class="ops-empty-icon">✓</div><h2 data-i18n="allCaughtUp">You’re all caught up</h2><p data-i18n="notificationsAppear">Booking requests and status changes will appear here.</p><a class="btn btn-primary" href="/routine" data-i18n="findDoctors">Find doctors</a></div>{% endfor %}
+</div>
+</section>
+{% endblock %}

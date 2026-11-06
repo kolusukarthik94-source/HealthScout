@@ -1,0 +1,19 @@
+<form role="search" aria-label="Search hospitals across India" id="india-search" class="india-search main-map-search" data-autosearch="{{ 'true' if initial_city else 'false' }}">
+    <div><label for="india-city">City or town</label>
+        <input id="india-city" name="city" value="{{ initial_city or '' }}" class="search-input" placeholder="For example, Chennai or Jaipur" minlength="2" maxlength="100" autocomplete="off" required>
+    </div>
+    <div><label for="india-state">State / union territory</label>
+        <select id="india-state" name="state" class="select-sm">
+            <option value="all">All India</option>
+            <optgroup label="States">{% for state in states %}<option {% if state == initial_state %}selected{% endif %}>{{ state }}</option>{% endfor %}</optgroup>
+            <optgroup label="Union territories">{% for state in union_territories %}<option {% if state == initial_state %}selected{% endif %}>{{ state }}</option>{% endfor %}</optgroup>
+        </select>
+    </div>
+    <div><label for="india-radius">Around the city centre</label>
+        <select id="india-radius" name="radius" class="select-sm">{% for km in [2,5,10,15,20,25,30,35,40,45,50] %}<option value="{{ km }}" {{ 'selected' if km==10 }}>Within {{ km }} km</option>{% endfor %}</select>
+    </div>
+    <label class="search-check"><input type="checkbox" id="india-verified" checked> Identity-reviewed hospitals only</label>
+    <button id="india-search-button" type="submit" class="btn btn-primary">Search hospitals</button>
+</form>
+<p class="care-meta">Official sources verify identity, not live availability or clinical quality. Uncheck the filter to browse unverified public locations.</p>
+<a href="/emergency?locate=1" class="btn btn-secondary">Use my live location · 2–50 km</a>

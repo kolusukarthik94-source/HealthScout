@@ -1,0 +1,16 @@
+{% extends "auth_layout.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}Admin & Staff Sign In — HealthScout{% endblock %}
+{% block auth_form %}
+<span class="auth-form-kicker" data-i18n="adminStaff">Admin / Staff</span>
+<h2 data-i18n="workspaceSignIn">Sign in to your workspace</h2>
+{% if request.query_params.get("verified") == "1" %}<p class="ops-feedback" role="status">Email verification completed. Sign in with your existing username and password to open your staff workspace.</p>{% endif %}
+{% if error %}<p class="ops-feedback error" role="alert" id="authError" tabindex="-1">{{ error }}</p>{% endif %}
+<form method="post" action="/admin/login" class="auth-form">
+    <label for="staffUsername" >Username or email</label><div class="auth-input"><input id="staffUsername" type="text" name="username" autocomplete="username" maxlength="254" required placeholder="Your staff username or email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+    <label for="staffPassword" data-i18n="accountPassword">Password</label><div class="auth-input auth-password"><input id="staffPassword" type="password" name="password" autocomplete="current-password" maxlength="128" required placeholder="Enter your password"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></svg><button type="button" class="auth-password-toggle" data-password-toggle aria-controls="staffPassword" aria-pressed="false" hidden>Show password</button></div>
+    <a href="/recover-account" class="auth-switch-note">Forgot password?</a>
+    <button type="submit" class="btn btn-primary" data-i18n="enterWorkspace">Sign in to workspace</button>
+</form>
+<p class="auth-switch-note">Need access? <a href="/hospital-registration">Register your hospital or request staff approval.</a></p>
+{% endblock %}

@@ -1,0 +1,8 @@
+<header class="auth-header">
+    <a href="/" class="nav-brand" aria-label="HealthScout"><span class="logo-badge">+</span><span class="brand-text">HealthScout</span></a>
+    <div class="auth-header-tools">
+        <select id="languageSelect" class="lang-selector" aria-label="Select Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">🌙</button>
+        {% if current_user %}<form method="post" action="/logout"><button type="submit" class="btn btn-secondary" data-i18n="logout">Logout</button></form>{% endif %}
+    </div>
+</header>

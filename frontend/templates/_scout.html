@@ -1,0 +1,27 @@
+{% macro scout_mark() %}<svg class="mitra-mascot" viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false">
+<ellipse cx="40" cy="71" rx="21" ry="4" fill="#411525" opacity=".14"/>
+<path class="mitra-wave" d="M60 51c9 1 11-4 9-10" stroke="#fff4f7" stroke-width="7" stroke-linecap="round"/>
+<path d="M20 52c-7 2-9 5-7 9" stroke="#fff4f7" stroke-width="7" stroke-linecap="round"/>
+<rect x="18" y="22" width="44" height="44" rx="18" fill="#fff9fb" stroke="#6f263c" stroke-width="2"/>
+<path d="M17 28V18c0-8 11-12 23-12s23 4 23 12v10c-14-4-32-4-46 0Z" fill="#b32848" stroke="#fff6f9" stroke-width="2"/>
+<path d="M38 10h4v5h5v4h-5v5h-4v-5h-5v-4h5z" fill="white"/>
+<g class="mitra-eyes" fill="#4a2332"><circle cx="31" cy="42" r="3"/><circle cx="49" cy="42" r="3"/></g>
+<ellipse cx="25" cy="49" rx="4" ry="2.5" fill="#f4bbc9"/><ellipse cx="55" cy="49" rx="4" ry="2.5" fill="#f4bbc9"/>
+<path d="M34 51q6 7 12 0" stroke="#9b2948" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M32 66v4M48 66v4" stroke="#fff6f9" stroke-width="5" stroke-linecap="round"/>
+</svg>{% endmacro %}
+<button type="button" id="scout-launcher" class="scout-launcher" aria-label="Chat with MediMitra" aria-haspopup="dialog" aria-controls="scout-dialog" aria-expanded="false" hidden>{{ scout_mark() }}<span>MediMitra<small>Here to help</small></span></button>
+<dialog id="scout-dialog" class="scout-dialog" aria-labelledby="scout-title" aria-describedby="scout-description">
+<div class="scout-shell">
+<header class="scout-header"><span class="scout-avatar">{{ scout_mark() }}</span><div><h2 id="scout-title">MediMitra</h2><p id="scout-description">Your HealthScout guide</p></div><button type="button" id="scout-close" class="scout-icon-button" aria-label="Close MediMitra">×</button></header>
+<div class="scout-settings"><label for="scout-language">Language<select id="scout-language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></label><label class="scout-read-toggle"><input id="scout-auto-read" type="checkbox" checked>Speak replies</label></div>
+<div id="scout-conversation" class="scout-conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="MediMitra conversation"></div>
+<div class="scout-location-row"><button type="button" id="scout-location">⌖ Use my live location</button><span>Fresh location · India</span></div>
+<div class="scout-quick" aria-label="Suggested questions"><button type="button" data-scout-topic="context">Show me around</button><button type="button" data-scout-topic="search">Find a hospital</button><button type="button" data-scout-topic="booking">Book a visit</button></div>
+<form id="scout-form" class="scout-compose" autocomplete="off"><label for="scout-question">Ask about using HealthScout</label><div><input id="scout-question" type="text" maxlength="240" placeholder="Ask MediMitra…" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" required><button type="submit" id="scout-send" aria-label="Send question"><span aria-hidden="true">↑</span></button></div></form>
+<div id="scout-transcript-review" class="scout-review" hidden><span id="scout-review-note">Check the words above, then tap Send.</span><button type="button" id="scout-discard">Discard</button></div>
+<div id="scout-voice-consent" class="scout-consent" hidden><p id="scout-consent-notice">Your browser may send microphone audio to its speech provider. Avoid personal or medical details.</p><div><button type="button" id="scout-allow-voice">Allow voice this chat</button><button type="button" id="scout-keep-typing">Keep typing</button></div></div>
+<div class="scout-voice-tools"><button type="button" id="scout-mic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span>Talk</span></button><button type="button" id="scout-read">Listen</button><button type="button" id="scout-stop" hidden>Stop audio</button><button type="button" id="scout-clear" aria-label="Clear MediMitra conversation">Clear</button></div>
+<p id="scout-status" class="scout-status" role="status" aria-live="polite">Ready when you are.</p>
+<footer class="scout-privacy"><p id="scout-privacy-note">App guide · No saved chats · Review before Send.</p><details><summary id="scout-privacy-title">Voice & privacy</summary><p id="scout-privacy-detail">Typed questions stay here; only a city search or requested location goes to HealthScout. The same soft female voice is kept. Online voices receive only fixed app guidance, never your messages or hospital results. Optional microphone recognition may send audio to your browser’s provider after you allow it. Review before Send. Keep personal and medical details out. Closing or clearing erases the chat and stops audio.</p></details></footer>
+</div></dialog>

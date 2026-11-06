@@ -1,0 +1,19 @@
+services:
+  healthscout:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DEMO_MODE: "${DEMO_MODE:-true}"
+      SECRET_KEY: "${SECRET_KEY:?Set a random SECRET_KEY in .env.deploy}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-http://127.0.0.1:8000}"
+      DB_FILENAME: "/app/state/healthscout.db"
+      PENDING_BOOKING_MINUTES: "30"
+    volumes:
+      - healthscout-state:/app/state
+      - healthscout-logs:/app/logs
+    restart: unless-stopped
+volumes:
+  healthscout-state:
+  healthscout-logs:
