@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -13,9 +13,48 @@ authors = [{ name = "kolusukarthik94-source" }]
 keywords = ["health", "wellness", "tracking", "monitoring"]
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Health :: Medical Practice",
 ]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.27.0",
+    "sqlalchemy>=2.0.0",
+    "pydantic>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "beautifulsoup4>=4.12.0",
+    "requests>=2.31.0",
+    "aiofiles>=23.2.0",
+]
+optional-dependencies = {
+    dev = [
+        "pytest>=7.0.0",
+        "pytest-cov>=4.0.0",
+        "black>=23.0.0",
+        "mypy>=1.0.0",
+        "isort>=5.12.0",
+        "flake8>=6.0.0",
+        "coverage>=7.0.0",
+        "python-dotenv",
+    ],
+    docs = [
+        "sphinx>=7.0.0",
+        "sphinx-rtd-theme>=1.0.0",
+    ],
+}
+project-urls = {
+    "Bug Tracker": "https://github.com/kolusukarthik94-source/health-scout/issues",
+    "Documentation": "https://health-scout.readthedocs.io/",
+    "Source": "https://github.com/kolusukarthik94-source/health-scout",
+    "Changelog": "https://github.com/kolusukarthik94-source/health-scout/blob/main/CHANGELOG.md",
+}
 
 [project.scripts]
 healthscout = "healthscout.cli:main"
@@ -23,13 +62,44 @@ healthscout = "healthscout.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+healthscout = [
+    "data/*.json",
+    "logs/*.log",
+]
+
 [tool.black]
 line-length = 100
-target-version = ["py310"]
+target-version = ["py310", "py311", "py312"]
 
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
+disallow_untyped_definitions = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+deepcopy = "from copy import deepcopy"
+test_fixtures = ["conftest.py"]
+verbose = true
+python_files = ["**/test_*.py", "**/*_test.py"]
+python_classes = ["*Test"]
+python_functions = ["*test*"]
+cache_dir = ".pytest_cache"
+log_cli = true
+log_cli_level = "INFO"
+covereage = true
+coverage_report = "xml"
+junit_suite_name = "healthscout"
+junit_output = "junit.xml"
+
+[tool.isort]
+profile = "black"
+default_separations = ["FUTURE", "STDLIB", "THIRD-PARTY", "FIRST-PARTY", "LOCAL"]
+
+[tool.pre-commit-hooks]
+-   id: trailing-whitespace
+-   id: end-of-file-fixer
+-   id: strip-trailing-spaces
+-   id: check-yaml
+-   id: check-added-large-files
