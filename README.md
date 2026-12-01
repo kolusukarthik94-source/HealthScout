@@ -12,6 +12,18 @@ Opening the project now shows sign-in when you have no active session. Choose **
 
 Name, email and phone fields now have consistent form and server checks. Emergency location searches calculate and open distance/time results as soon as the browser supplies coordinates. See [contact and GPS fixes](docs/CONTACT_AND_GPS_FIX.txt) for rules, permissions and estimate limitations.
 
+## Screenshots
+
+Captured from the local demonstration with synthetic data.
+
+| | |
+| --- | --- |
+| **Home**<br>![HealthScout home](docs/screenshots/02-home.png) | **Doctors & bed reports**<br>![Doctors and hospital directory](docs/screenshots/03-doctors-and-beds.png) |
+| **Hospital details and booking**<br>![Hospital details and booking](docs/screenshots/04-hospital-details.png) | **India Map search**<br>![India Map search near Hyderabad](docs/screenshots/05-india-map.png) |
+| **Emergency nearby search**<br>![Emergency nearby hospital search](docs/screenshots/06-emergency.png) | **My bookings**<br>![My bookings and pending request](docs/screenshots/07-my-bookings.png) |
+| **Live hospital reports**<br>![Live hospital reports](docs/screenshots/08-live-reports.png) | **Staff workspace**<br>![Hospital staff workspace](docs/screenshots/10-staff-workspace.png) |
+| **Patient / visitor sign-in**<br>![Patient and visitor sign-in](docs/screenshots/01-sign-in.png) | **MediMitra guide**<br>![MediMitra voice and text guide](docs/screenshots/09-medimitra.png) |
+
 ## India Map and nationwide search
 
 Open **India Map** from the home page or navigation. Select any of India's 28
