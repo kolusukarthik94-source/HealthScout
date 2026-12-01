@@ -507,9 +507,9 @@ class DatabaseManager:
                     "0863-2220000", "108", "gghguntur@ap.gov.in", 4.2, "https://dme.ap.nic.in"
                 ),
                 (
-                    "NRI"
-                    "Guntur"
-                    "guntur","Andrapradesh",54.1260,26.6249,
+                    "NRI General Hospital", "NRI-GNT",
+                    "Chinakakani, Guntur",
+                    "Guntur", "Andhra Pradesh", 16.4300, 80.5500,
                     "08645-230101","230102", "gghguntur@ap.gov.in", 4.8, "https://www.nrias.ac.in/generalhospital"
                 )
             ]
@@ -569,7 +569,7 @@ class DatabaseManager:
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
             """, doctors_data)
 
-            logger.info("Successfully seeded database with 10 hospitals, 19 doctors, and full bed counts.")
+            logger.info("Successfully seeded database with 11 hospitals, 19 doctors, and full bed counts.")
 
     # =========================================================================
     # Hospital CRUD and Relational Queries
