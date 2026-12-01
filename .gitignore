@@ -48,8 +48,9 @@ backups/
 # macOS application bundles
 *.app/
 
-# Accidental temporary file
-/t-Path .graphify-outgraph.html
+# Type checker / linter caches
+.mypy_cache/
+.ruff_cache/
 
-# Accidental temporary file
-/t-Path .graphify-outgraph.html
+# Node
+node_modules/

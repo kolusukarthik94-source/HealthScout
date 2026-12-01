@@ -1,5 +1,9 @@
 # HealthScout — Python academic project
 
+[![CI](https://github.com/kolusukarthik94-source/HealthScout/actions/workflows/ci.yml/badge.svg)](https://github.com/kolusukarthik94-source/HealthScout/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
+
 HealthScout demonstrates hospital discovery, reported bed availability, appointment requests and reporting with FastAPI, SQLite and a browser interface. This version fixes patient-record access, staff permissions and bed-data handling, plus the booking and interface defects documented in [repair notes](docs/REPAIR_NOTES.md).
 
 **The default mode is a local demonstration.** Hospital records, doctors, fees and counts are samples. Use synthetic patient details only. No booking reserves a place in a real hospital, and no SMS or WhatsApp provider sends notifications.
@@ -231,3 +235,7 @@ MediMitra uses one gentle female default, preferring Google UK English Female
 in Chrome. The voice picker is removed. This is not Apple Siri’s voice. “Show more hospitals” expands current results, and explicit
 “Open reports” / “Open my bookings” commands open the requested page. Live GPS
 was verified in Chrome; coordinates are not stored.
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
