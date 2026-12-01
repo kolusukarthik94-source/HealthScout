@@ -1,0 +1,8 @@
+# HealthScout dependencies
+# This project requires no external dependencies for core functionality
+# Optional: matplotlib for visualization, pandas for data analysis
+
+# Development dependencies
+# pytest>=7.0.0
+# black>=22.0.0
+# mypy>=1.0.0
