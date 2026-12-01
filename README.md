@@ -31,8 +31,8 @@ git clone https://github.com/kolusukarthik94-source/health-scout.git
 # Navigate to the project
 cd health-scout
 
-# Install dependencies
-pip install -r requirements.txt
+# Install the package (provides the `healthscout` command)
+pip install -e .
 ```
 
 ### Basic Usage
@@ -54,12 +54,22 @@ healthscout history blood_pressure
 ### As a Python package
 
 ```python
+from datetime import datetime
+
 from healthscout import HealthTracker
 
-tracker = HealthTracker()
-tracker.add_metric("blood_pressure", 120, "mmHg")
+tracker = HealthTracker(path="my_health_data.json")
 tracker.record(datetime.now(), blood_pressure=120, heart_rate=75)
 latest = tracker.get_latest("blood_pressure")
+```
+
+### Data Storage
+
+By default the CLI stores readings in `~/.healthscout.json`. Set the
+`HEALTHSCOUT_DATA` environment variable to use a different file:
+
+```bash
+HEALTHSCOUT_DATA=./my_data.json healthscout get heart_rate
 ```
 
 ## Repository Structure
@@ -73,9 +83,10 @@ health-scout/
 ├── src/healthscout/      # Python package
 │   ├── __init__.py       # Package initialization
 │   ├── __main__.py       # CLI entry point
-│   ├── tracker.py        # Core tracking logic
-│   ├── cli.py            # Command-line interface
-│   └── _version.py       # Version string
+│   ├── tracker.py        # Core tracking logic + JSON persistence
+│   └── cli.py            # Command-line interface
+├── tests/                # Test suite (pytest)
+├── pyproject.toml        # Packaging and tool configuration
 ├── requirements.txt      # Project dependencies
 ├── .gitignore            # Git ignore rules
 ├── LICENSE               # MIT License

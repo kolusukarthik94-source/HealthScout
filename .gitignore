@@ -20,5 +20,10 @@ dist/
 # OS
 .DS_Store
 
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
 # Project specific
-src/healthscout/__pycache__/
+.healthscout.json
