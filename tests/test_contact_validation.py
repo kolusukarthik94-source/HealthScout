@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from backend.utils.contact_validation import validate_name, validate_email, normalize_phone
 from backend.app.models.database import db
 
-CASES=json.loads(Path(__file__).with_name('contact_cases.json').read_text())
+CASES=json.loads(Path(__file__).with_name('contact_cases.json').read_text(encoding='utf-8'))
 
 @pytest.mark.parametrize('case',CASES)
 def test_contact_rules(case):
