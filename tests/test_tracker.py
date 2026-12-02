@@ -2,6 +2,8 @@
 
 from datetime import datetime
 
+import pytest
+
 from healthscout.cli import main
 from healthscout.tracker import HealthTracker
 
@@ -47,6 +49,20 @@ def test_persistence(tmp_path) -> None:
 
     reloaded = HealthTracker(path=path)
     assert reloaded.get_latest("heart_rate") == 70
+
+
+def test_load_corrupt_json_raises(tmp_path) -> None:
+    path = tmp_path / "data.json"
+    path.write_text("{not valid json", encoding="utf-8")
+    with pytest.raises(ValueError):
+        HealthTracker(path=path)
+
+
+def test_load_wrong_shape_raises(tmp_path) -> None:
+    path = tmp_path / "data.json"
+    path.write_text('{"date": "2024-01-01"}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        HealthTracker(path=path)
 
 
 def test_cli_add_and_get(monkeypatch, tmp_path, capsys) -> None:

@@ -75,8 +75,18 @@ class HealthTracker:
     def _load(self) -> None:
         if self._path is None or not self._path.exists():
             return
-        payload = json.loads(self._path.read_text(encoding="utf-8"))
+        try:
+            payload = json.loads(self._path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(
+                f"Could not read health data file '{self._path}'. "
+                "It may be corrupted, unreadable or not valid JSON."
+            ) from exc
+        if not isinstance(payload, list):
+            raise ValueError(f"Health data file '{self._path}' has an unexpected format.")
         for entry in payload:
+            if not isinstance(entry, dict) or "date" not in entry:
+                raise ValueError(f"Health data file '{self._path}' contains an invalid record.")
             date = datetime.fromisoformat(entry["date"])
             metrics = {
                 name: HealthMetric(

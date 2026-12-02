@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "healthscout"
 version = "0.1.0"
-description = "A health monitoring and tracking tool for personal wellness and medical data management."
+description = "A privacy-first health monitoring and tracking tool for personal wellness and medical data management."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "kolusukarthik94-source" }]
-keywords = ["health", "wellness", "tracking", "monitoring"]
+keywords = ["health", "wellness", "tracking", "monitoring", "privacy"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -19,54 +19,35 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Development Status :: 4 - Beta",
-    "Intended Audience :: Healthcare Industry",
+    "Environment :: Console",
     "Intended Audience :: End Users/Desktop",
     "Topic :: Health :: Medical Practice",
+    "Typing :: Typed",
 ]
-dependencies = [
-    "fastapi>=0.100.0",
-    "uvicorn>=0.27.0",
-    "sqlalchemy>=2.0.0",
-    "pydantic>=2.5.0",
-    "python-dotenv>=1.0.0",
-    "beautifulsoup4>=4.12.0",
-    "requests>=2.31.0",
-    "aiofiles>=23.2.0",
+# The core package uses only the Python standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
 ]
-optional-dependencies = {
-    dev = [
-        "pytest>=7.0.0",
-        "pytest-cov>=4.0.0",
-        "black>=23.0.0",
-        "mypy>=1.0.0",
-        "isort>=5.12.0",
-        "flake8>=6.0.0",
-        "coverage>=7.0.0",
-        "python-dotenv",
-    ],
-    docs = [
-        "sphinx>=7.0.0",
-        "sphinx-rtd-theme>=1.0.0",
-    ],
-}
-project-urls = {
-    "Bug Tracker": "https://github.com/kolusukarthik94-source/health-scout/issues",
-    "Documentation": "https://health-scout.readthedocs.io/",
-    "Source": "https://github.com/kolusukarthik94-source/health-scout",
-    "Changelog": "https://github.com/kolusukarthik94-source/health-scout/blob/main/CHANGELOG.md",
-}
+
+[project.urls]
+Homepage = "https://github.com/kolusukarthik94-source/HealthScout"
+Repository = "https://github.com/kolusukarthik94-source/HealthScout"
+Issues = "https://github.com/kolusukarthik94-source/HealthScout/issues"
+Changelog = "https://github.com/kolusukarthik94-source/HealthScout/blob/main/CHANGELOG.md"
 
 [project.scripts]
 healthscout = "healthscout.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-healthscout = [
-    "data/*.json",
-    "logs/*.log",
-]
 
 [tool.black]
 line-length = 100
@@ -75,31 +56,17 @@ target-version = ["py310", "py311", "py312"]
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
-disallow_untyped_definitions = false
+disallow_untyped_defs = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-deepcopy = "from copy import deepcopy"
-test_fixtures = ["conftest.py"]
-verbose = true
-python_files = ["**/test_*.py", "**/*_test.py"]
-python_classes = ["*Test"]
-python_functions = ["*test*"]
-cache_dir = ".pytest_cache"
-log_cli = true
-log_cli_level = "INFO"
-covereage = true
-coverage_report = "xml"
-junit_suite_name = "healthscout"
-junit_output = "junit.xml"
+python_files = ["test_*.py", "*_test.py"]
+addopts = "--strict-markers"
 
 [tool.isort]
 profile = "black"
-default_separations = ["FUTURE", "STDLIB", "THIRD-PARTY", "FIRST-PARTY", "LOCAL"]
+line_length = 100
 
-[tool.pre-commit-hooks]
--   id: trailing-whitespace
--   id: end-of-file-fixer
--   id: strip-trailing-spaces
--   id: check-yaml
--   id: check-added-large-files
+[tool.flake8]
+max-line-length = 100
+extend-ignore = ["E203", "W503"]

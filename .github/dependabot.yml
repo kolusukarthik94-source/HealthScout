@@ -7,15 +7,8 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
-    reviewers:
-      - "kolusukarthik94-source"
     commit-message:
       prefix: "chore(deps)"
-      include: "scope"
-    allow:
-      - dependency-type: "direct"
-      - dependency-type: "indirect"
-    review-dismissals allowed: true
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -24,5 +17,5 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - "actions"
-    allow:
-      - dependency-type: "security"
+    commit-message:
+      prefix: "chore(ci)"

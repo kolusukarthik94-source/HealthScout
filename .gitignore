@@ -1,17 +1,46 @@
 # HealthScout gitignore
+
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
+*.py[cod]
+*.so
 build/
 dist/
 *.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
 
-# IDE
+# Environment and secrets (never commit these)
+.env
+.env.*
+!.env.example
+
+# Local health data (private by design)
+.healthscout.json
+*.healthscout.json
+
+# Test, coverage and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+junit.xml
+.tox/
+
+# Logs and databases
+*.log
+logs/
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and editors
 .vscode/
 .idea/
 *.swp
@@ -19,11 +48,4 @@ dist/
 
 # OS
 .DS_Store
-
-# Tool caches
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Project specific
-.healthscout.json
+Thumbs.db

@@ -2,13 +2,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
-[![GitHub repo size](https://img.shields.io/github/repo-size/kolusukarthik94-source/health-scout)](https://github.com/kolusukarthik94-source/health-scout)
-[![GitHub stars](https://img.shields.io/github/stars/kolusukarthik94-source/health-scout?style=social)](https://github.com/kolusukarthik94-source/health-scout)
-[![GitHub forks](https://img.shields.io/github/forks/kolusukarthik94-source/health-scout?style=social)](https://github.com/kolusukarthik94-source/health-scout)
-[![CI](https://github.com/kolusukarthik94-source/health-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/kolusukarthik94-source/health-scout/actions/workflows/ci.yml)
+[![GitHub repo size](https://img.shields.io/github/repo-size/kolusukarthik94-source/HealthScout)](https://github.com/kolusukarthik94-source/HealthScout)
+[![GitHub stars](https://img.shields.io/github/stars/kolusukarthik94-source/HealthScout?style=social)](https://github.com/kolusukarthik94-source/HealthScout)
+[![GitHub forks](https://img.shields.io/github/forks/kolusukarthik94-source/HealthScout?style=social)](https://github.com/kolusukarthik94-source/HealthScout)
+[![CI](https://github.com/kolusukarthik94-source/HealthScout/actions/workflows/ci.yml/badge.svg)](https://github.com/kolusukarthik94-source/HealthScout/actions/workflows/ci.yml)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-black.svg)](https://github.com/psf/black)
 [![Type checking: mypy](https://img.shields.io/badge/type%20checking-mypy-blue.svg)](http://mypy-lang.org/)
-[Coverage](https://codecov.io/gh/kolusukarthik94-source/health-scout)
+[Coverage](https://codecov.io/gh/kolusukarthik94-source/HealthScout)
 
 A health monitoring and tracking tool for personal wellness and medical data management.
 
@@ -33,10 +33,10 @@ HealthScout is a Python-based tool designed to help individuals track their heal
 
 ```bash
 # Clone the repository
-git clone https://github.com/kolusukarthik94-source/health-scout.git
+git clone https://github.com/kolusukarthik94-source/HealthScout.git
 
 # Navigate to the project
-cd health-scout
+cd HealthScout
 
 # Install the package (provides the `healthscout` command)
 pip install -e .
@@ -82,23 +82,23 @@ HEALTHSCOUT_DATA=./my_data.json healthscout get heart_rate
 ## Repository Structure
 
 ```text
-health-scout/
-├ .github/              # GitHub workflows and settings
+HealthScout/
+├── .github/            # GitHub workflows and settings
 │   ├── workflows/      # CI/CD pipelines
 │   ├── ISSUE_TEMPLATE/ # Issue templates
 │   ├── pull_request_template.md
-│   ├── CONTRIBUTING.md
 │   └── CODE_OF_CONDUCT.md
-├── docs/               # Documentation
-├── scripts/            # Utility scripts
 ├── src/healthscout/    # Python package
 │   ├── __init__.py     # Package initialization
 │   ├── __main__.py     # CLI entry point
 │   ├── tracker.py      # Core tracking logic + JSON persistence
 │   └── cli.py          # Command-line interface
 ├── tests/              # Test suite (pytest)
+├── CHANGELOG.md        # Release history
+├── CONTRIBUTING.md     # Contribution guide
 ├── pyproject.toml      # Packaging and tool configuration
 ├── requirements.txt    # Project dependencies
+├── .pre-commit-config.yaml
 ├── .gitignore          # Git ignore rules
 ├── LICENSE             # MIT License
 └── README.md           # Project overview
@@ -112,7 +112,7 @@ health-scout/
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-Please read the [Contributing Guide](.github/CONTRIBUTING.md) for details, including:
+Please read the [Contributing Guide](CONTRIBUTING.md) for details, including:
 - Code of Conduct
 - Branch naming conventions
 - Commit message format (Conventional Commits)
@@ -125,4 +125,4 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## Contact
 
-Project Link: [https://github.com/kolusukarthik94-source/health-scout](https://github.com/kolusukarthik94-source/health-scout)
+Project Link: [https://github.com/kolusukarthik94-source/HealthScout](https://github.com/kolusukarthik94-source/HealthScout)
