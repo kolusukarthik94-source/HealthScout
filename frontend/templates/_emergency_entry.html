@@ -1,0 +1,6 @@
+{% from "_ui_icons.html" import icon %}
+<div class="home-emergency-bar {{ 'auth-emergency-bar' if auth_screen }}">
+    <a href="/emergency?locate=1" class="btn btn-emergency home-emergency-action">{{ icon('pulse') }}<span data-i18n="homeUrgentAction">Emergency hospital search</span>{{ icon('arrow') }}</a>
+    {% if auth_screen %}<span class="emergency-entry-hint" data-i18n="emergencyNoSignIn">Use live location · No sign-in needed</span>
+    {% else %}<a href="/emergency?locate=1" class="btn btn-secondary home-location-action">{{ icon('pin') }}<span data-i18n="homeLiveLocation">Use my live location</span></a>{% endif %}
+</div>

@@ -1,45 +1,31 @@
----
-name: Pull Request Template
-about: Template for contributing to HealthScout
-title: "[PR] "
-labels: ['good first issue', 'triage']
-assignees: ''
+## Summary
 
----
+Describe the change and why it is needed.
 
-## Pull Request Template
+## Type of change
 
-**What does this PR do?**
-Describe the changes you've made and why.
-
-**Type of change:**
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] Bug fix (non-breaking change that fixes an issue)
+- [ ] New feature (non-breaking change that adds functionality)
+- [ ] Breaking change (fix or feature that changes existing behaviour)
 - [ ] Documentation update
-- [ ] Refactoring
+- [ ] Refactoring or maintenance
 - [ ] Other
 
-**Checklist:**
-- [ ] I have read the [Contributing Guide](.github/CONTRIBUTING.md)
-- [ ] My code follows the project's style guidelines (black, mypy, pylint)
-- [ ] I have added or updated tests as appropriate
-- [ ] All new and existing tests pass (`pytest`)
-- [ ] I have updated the documentation if needed
-- [ ] I have added appropriate labels
+## Testing
 
-**How has this been tested?**
-Describe the tests you ran to verify your changes.
+Describe the tests you ran and how to reproduce them.
 
-**Screenshots (if applicable):**
-Include screenshots to show the changes.
+- [ ] `python -m pytest tests -q` passes locally
+- [ ] `python -m compileall -q backend frontend scripts main.py run_desktop.py` passes
+- [ ] UI changes were checked manually in a browser
 
-**Additional notes:**
-Any other information about the PR.
----
+## Checklist
 
-### Checklist for maintainers:
-- [ ] Code review completed
-- [ ] Tests passing
-- [ ] Documentation updated
-- [ ] Changelog updated (if applicable)
+- [ ] I have read the [Contributing Guide](../CONTRIBUTING.md)
+- [ ] Existing and new tests pass
+- [ ] I updated documentation or the changelog where needed
+- [ ] No secrets, credentials or real patient data are included
+
+## Screenshots (if applicable)
+
+## Additional notes

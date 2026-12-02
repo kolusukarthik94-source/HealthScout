@@ -1,22 +1,23 @@
 ---
 name: Feature Request
-about: Suggest a new feature or improvement
+about: Suggest an idea or improvement for HealthScout
 title: "[FEATURE] "
 labels: ['enhancement', 'triage']
 assignees: ''
 
 ---
 
-**Feature Request**
+## Feature request
 
-**Is your feature request related to a problem? Please describe.**
-A clear description of what the problem is. Are there workarounds?
+### Is your feature request related to a problem?
+A clear description of the problem or limitation. Are there workarounds?
 
-**Describe the solution**
+### Describe the solution you would like
 A clear description of what you want to happen.
 
-**Describe alternatives you've considered**
-Any alternative solutions or features you've thought of.
+### Describe alternatives you have considered
+Any alternative solutions or features you have thought about.
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+### Additional context
+Add any other context, mockups or screenshots about the feature request here.
+Please describe any privacy, security or deployment implications.

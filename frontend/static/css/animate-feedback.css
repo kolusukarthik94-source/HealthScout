@@ -1,0 +1,9 @@
+/* Animate.css owns only feedback entrances; cards remain with GSAP. */
+@media (prefers-reduced-motion: no-preference) {
+    .ops-feedback {
+        animation: fadeIn 180ms ease-out 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ops-feedback { animation: none !important; }
+}

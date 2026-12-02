@@ -1,0 +1,1 @@
+"""HealthScout frontend desktop package."""

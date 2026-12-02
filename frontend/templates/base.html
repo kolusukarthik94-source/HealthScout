@@ -1,0 +1,263 @@
+{% from "_ui_icons.html" import icon %}
+{% set is_staff = current_user and current_user.role in ['hospital_admin', 'superadmin', 'bed_operator', 'receptionist'] %}
+{% set staff_workspace = request.url.path.startswith('/admin') or request.url.path=='/settings' or (is_staff and request.url.path=='/notifications') %}
+{% set auth_screen = request.url.path in ['/login', '/admin/login', '/register', '/recover-account'] %}
+{% set verification_page = request.url.path.startswith('/admin/verification') or request.url.path.startswith('/staff-verification') or request.url.path=='/admin/registrations' %}
+{% set care_page = verification_page or request.url.path.startswith('/hospitals/') or request.url.path.startswith('/appointments/') or request.url.path in ['/my-bookings','/analytics','/map','/emergency','/hospital-registration','/account'] %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#B91C38">
+    <meta name="description" content="Search hospital locations across India, explore the map and view HealthScout bed reports.">
+    <title>{% block title %}HealthScout - Free Hospital Bed & Doctor Finder{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/css/style.css?v=search-20261026">
+    <link rel="stylesheet" href="/static/css/operations.css?v=royal-20261026">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%2032%2032%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23B91C38%22/><path d=%22M13%206h6v7h7v6h-7v7h-6v-7H6v-6h7z%22 fill=%22white%22/></svg>">
+    {% block head %}{% endblock %}
+    <link rel="stylesheet" href="/static/css/polish.css?v=royal-20261026">
+    <link rel="stylesheet" href="/static/css/refined.css?v=royal-20261026">
+    <link rel="stylesheet" href="/static/css/theme.css?v=native-navigation-20261103">
+    {% if care_page %}<link rel="stylesheet" href="/static/css/care-pages.css?v=ppt-workflows-20261103">{% endif %}
+    {% if request.url.path in ['/map','/emergency'] %}<link rel="stylesheet" href="/static/css/map-emergency.css?v=emergency-gps-20261027">{% endif %}
+    {% if verification_page or request.url.path in ['/hospital-registration','/admin/login'] %}<link rel="stylesheet" href="/static/css/access-pages.css?v=staff-verification-20261105">{% endif %}
+    <link rel="stylesheet" href="/static/css/scout.css?v=assistant-privacy-20261027">
+    <link rel="stylesheet" href="/static/css/live-updates.css?v=offline-local-20261028">
+    <!-- Interaction layer: hover, motion and design effects. Loads last. -->
+    <link rel="stylesheet" href="/static/css/interactions.css?v=uiux-pro-20261029-v2">
+    <script defer src="/static/js/vendor/fontfaceobserver-2.3.0.js"></script>
+    <script defer src="/static/js/font-loading.js?v=1"></script>
+    <link rel="stylesheet" href="/static/css/typography.css?v=1">
+    <link rel="stylesheet" href="/static/css/vendor/animate-4.1.1.min.css">
+    <link rel="stylesheet" href="/static/css/animate-feedback.css?v=1">
+    <link rel="stylesheet" href="/static/css/vendor/hover-shadow-2.3.2.css">
+    <link rel="stylesheet" href="/static/css/ui-libraries.css?v=1">
+    <link rel="stylesheet" href="/static/css/design-libraries.css?v=2">
+    <link rel="stylesheet" href="/static/css/design-tokens.css?v=20261103-gradient">
+    <link rel="stylesheet" href="/static/css/premium.css?v=recovery-20261103-20261103-2">
+    <link rel="stylesheet" href="/static/css/gradient-theme.css?v=20261103-3">
+</head>
+<body class="hs-polished hs-refined hs-premium {% if auth_screen %}auth-screen{% endif %} {{ 'care-page' if care_page }} {{ 'workspace-page' if staff_workspace and not auth_screen }} page-{{ active_page|default('other') }}" data-live-viewer="{{ live_viewer }}" data-authenticated="{{ 'true' if current_user else 'false' }}">
+    <a href="#mainContent" class="skip-to-content">Skip to main content</a>
+    {% if auth_screen %}
+    {% include "_auth_header.html" %}
+    {% else %}
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{{ '/admin' if staff_workspace and is_staff else '/' }}" class="nav-brand" title="HealthScout Home">
+                <span class="logo-badge">+</span>
+                <div>
+                    <span data-i18n="appName" class="brand-text">HealthScout</span>
+                    <span class="nav-tagline-mobile">{{ 'Admin & Staff Portal' if staff_workspace else 'CARE, WITH CLARITY' }}</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+{% if staff_workspace %}
+            <ul class="nav-menu">
+                {% if is_staff %}<li><a href="/admin" class="nav-link {{ 'active' if request.url.path in ['/admin','/admin/workspace'] }}">Workspace</a></li>{% endif %}
+                {% if current_user and current_user.role=='superadmin' %}<li><a href="/admin/registrations" class="nav-link {{ 'active' if request.url.path=='/admin/registrations' }}">Applications</a></li><li><a href="/settings" class="nav-link {{ 'active' if request.url.path=='/settings' }}">Backups &amp; setup</a></li>{% endif %}
+                <li><a href="/" class="nav-link">Public website</a></li>
+            </ul>
+{% else %}
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link {% if active_page == 'home' %}active{% endif %}" data-i18n="navHome">Home</a></li>
+                <li><a href="/map" class="nav-link {% if active_page == 'map' %}active{% endif %}" data-i18n="navMap">India Map</a></li>
+                <li><a href="/emergency?locate=1" class="btn btn-emergency btn-sm" style="min-height: 40px; padding: 0.4rem 0.95rem;" data-i18n="navEmergencyShort">Emergency</a></li>
+                <li><a href="/routine" class="nav-link {% if active_page == 'routine' %}active{% endif %}" data-i18n="navDirectoryShort">Directory</a></li>
+                <li><a href="/my-bookings" class="nav-link {% if active_page == 'my_bookings' %}active{% endif %}" style="color: var(--primary); font-weight: 700;" data-i18n="navBookingsShort">My bookings</a></li>
+                <li><a href="/analytics" class="nav-link {% if active_page == 'analytics' %}active{% endif %}" data-i18n="navReports">Reports</a></li>
+                {% if is_staff %}<li><a href="/admin" class="nav-link {% if active_page == 'admin' %}active{% endif %}" data-i18n="navStaff">Staff Portal</a></li>{% endif %}
+                {% if not is_staff %}<li><a href="/admin/login" class="nav-link">Admin / Staff</a></li>{% endif %}
+            </ul>
+{% endif %}
+
+            <!-- Navigation Tools -->
+            <div class="nav-tools">
+                <!-- Language Selector -->
+                <select id="languageSelect" class="lang-selector" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+
+                <!-- Modern Theme Toggle -->
+                <button id="themeToggleBtn" class="btn btn-secondary select-sm theme-toggle-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">🌙</button>
+
+                {% if current_user %}<a href="/account" class="btn btn-secondary account-security-link">Account</a><a href="/notifications" class="btn btn-secondary" aria-label="Notifications"><span data-i18n="updates">Updates</span><span data-notification-count hidden></span></a>{% endif %}
+                <!-- Auth Status -->
+                {% if current_user %}
+                    <span style="font-size: 0.85rem; font-weight: 700; display: none;" class="desktop-only">👤 {{ current_user.username }}</span>
+                    <form method="POST" action="/logout" style="margin: 0;"><button type="submit" class="btn btn-secondary" style="min-height: 40px; padding: 0.4rem 0.75rem;" data-i18n="logout">Logout</button></form>
+                {% else %}
+                    <a href="{{ '/admin/login' if staff_workspace else '/login' }}" class="btn btn-primary" style="min-height: 40px; padding: 0.4rem 0.9rem;" data-i18n="signIn">Sign In</a>
+                {% endif %}
+
+                <!-- Mobile Hamburger Toggle -->
+                <button id="menuToggleBtn" aria-controls="mobileDrawer" class="menu-toggle-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+                    {{ icon('menu') }}
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation drawer for smaller screens -->
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+{% if staff_workspace %}
+        {% if is_staff %}<a href="/admin">Workspace</a>{% endif %}
+        {% if current_user and current_user.role=='superadmin' %}<a href="/admin/registrations">Applications</a><a href="/settings">Backups &amp; setup</a>{% endif %}
+        <a href="/">Public website</a>
+{% else %}
+        <a href="/" class="{% if active_page == 'home' %}active-mobile{% endif %}" data-i18n="navHome">Home</a>
+        <a href="/map" class="{% if active_page == 'map' %}active-mobile{% endif %}" data-i18n="navMap">India Map</a>
+        <a href="/emergency?locate=1" style="background: var(--emergency-light); color: var(--emergency); border: 1px solid var(--emergency-border);" class="{% if active_page == 'emergency' %}active-mobile{% endif %}" data-i18n="navEmergencyShort">Emergency</a>
+        <a href="/routine" class="{% if active_page == 'routine' %}active-mobile{% endif %}" data-i18n="navDirectoryShort">Directory</a>
+        <a href="/my-bookings" style="font-weight: 700; color: var(--primary);" class="{% if active_page == 'my_bookings' %}active-mobile{% endif %}" data-i18n="navBookingsShort">My bookings</a>
+        <a href="/analytics" class="{% if active_page == 'analytics' %}active-mobile{% endif %}" data-i18n="navReports">Reports</a>
+        {% if is_staff %}<a href="/admin" class="{% if active_page == 'admin' %}active-mobile{% endif %}" data-i18n="navStaff">Staff Portal</a>{% endif %}
+        {% if not is_staff %}<a href="/admin/login">Admin / Staff</a>{% endif %}
+{% endif %}
+        {% if current_user %}<a href="/account" class="btn btn-secondary account-security-link">Account</a><a href="/notifications" data-i18n="updates">Updates</a><form method="post" action="/logout" class="mobile-logout"><button type="submit" class="btn btn-secondary" data-i18n="logout">Logout</button></form>{% endif %}
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+            <button id="themeToggleMobileBtn" class="btn btn-secondary" style="flex: 1; min-height: 44px; font-size: 0.9rem;">🌙 Toggle Theme</button>
+        </div>
+    </nav>
+
+    {% endif %}
+
+    <aside class="offline-access" aria-label="Offline access"><span id="offlineConnectionHint" role="status"></span><a href="/static/offline.html" target="_self" id="offlineReadyLabel">Offline directory</a><span> · Public hospital details for offline use</span></aside>
+    <!-- Booking shortcut is on general discovery pages; care pages already expose visit actions. -->
+    {% if not staff_workspace and not auth_screen and not care_page %}
+    <aside id="activeBookingBar" class="active-booking-bar" style="display: none;" aria-label="Active Consultation Booking">
+        <div class="active-booking-container">
+            <div class="active-booking-info">
+                <span class="active-booking-pill">🎫 ACTIVE BOOKING</span>
+                <strong id="activeBarToken" class="active-bar-token">Token #--</strong>
+                <span class="active-bar-dot">•</span>
+                <span id="activeBarDoctor" class="active-bar-doc">Doctor Consultation</span>
+                <span class="active-bar-dot">•</span>
+                <span id="activeBarHospital" class="active-bar-hosp">Hospital</span>
+                <span class="active-bar-dot">•</span>
+                <span id="activeBarSchedule" class="active-bar-time">Schedule</span>
+            </div>
+            <div class="active-booking-actions">
+                <a id="activeBarSlipLink" href="#" class="btn btn-sm btn-primary active-bar-btn" title="View Digital Pass & QR Code">
+                    📱 View Pass & QR
+                </a>
+                <a id="activeBarWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-whatsapp active-bar-btn" title="WhatsApp Pass">
+                    💬 WhatsApp
+                </a>
+                <button type="button" id="activeBarDismissBtn" class="active-bar-dismiss" title="Dismiss notification bar" aria-label="Dismiss">✕</button>
+            </div>
+        </div>
+    </aside>
+
+    {% endif %}
+    <!-- Main Content Area -->
+    <main class="main-wrapper" id="mainContent" tabindex="-1">
+        {% if not auth_screen and not verification_page and request.url.path != '/hospital-registration' and active_page not in ['home','analytics','my_bookings','map','emergency','account'] and not request.url.path.startswith('/appointments/') and (not staff_workspace or tab|default('') == 'appointments') %}{% include "_site_search.html" %}{% endif %}
+        {% if config.DEMO_MODE and not auth_screen and request.url.path not in ['/', '/routine', '/account'] and not (active_page == "emergency" and request.query_params.get("locate") == "1") %}
+        {% if not config.SHOW_DEMO_DIRECTORY and not staff_workspace %}<div class="demo-banner" role="status"><strong>Demo project.</strong> Sample hospitals are hidden from patient searches. Use synthetic patient details.</div>{% else %}
+        {% if staff_workspace %}<div class="demo-banner" role="status" data-i18n="staffDemo">Demonstration mode · Sample hospital data. Use synthetic patient details only.</div>{% else %}
+        {% if active_page == 'home' or care_page %}<div class="demo-banner" role="status"><strong>Demo project.</strong> Hospital records are samples. India Map provides locations only. Use synthetic patient details.</div>{% else %}
+        <div class="demo-banner" role="status"><strong>Demonstration mode.</strong> HealthScout's booking directory, fees and bed counts are samples. India Map's nationwide results are public location listings with no verified bed availability. Use synthetic patient details only.</div>{% endif %}{% endif %}
+        {% endif %}
+        {% endif %}
+        {% if auth_screen %}{% include "_emergency_entry.html" %}{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Sticky Mobile Bottom Bar (Thumb-friendly on Budget Phones) -->
+    {% if not staff_workspace and not auth_screen %}
+    <aside class="mobile-bottom-bar" aria-label="Quick Emergency Actions">
+        <a href="tel:108" class="btn-call" title="Dial 108 Free Ambulance">
+            108 Ambulance
+        </a>
+        <a href="/emergency?locate=1" class="btn-emergency" title="Find nearby hospitals using your location">
+            Emergency
+        </a>
+        <a href="/my-bookings" class="btn-whatsapp">My bookings</a>
+    </aside>
+
+
+    {% endif %}
+    <!-- Trustworthy Public Healthcare Footer -->
+    {% if auth_screen %}
+    <footer class="auth-footer"><span>HealthScout · Hospital discovery and care coordination</span><a href="/emergency?locate=1">Emergency hospital search</a></footer>
+    {% elif staff_workspace %}
+    <footer class="staff-footer"><strong>HealthScout · Admin &amp; Staff Portal</strong><span>Access is limited to your assigned role and hospital.</span><a href="/">Return to public website</a></footer>
+    {% elif active_page == 'home' or care_page %}
+    <footer class="home-footer"><div><strong>HealthScout</strong><span>Hospital discovery and appointment requests.</span></div><a href="/hospital-registration">Hospital registration &amp; staff access →</a></footer>
+    {% else %}
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🏥 HealthScout Public Healthcare Aggregator</h4>
+                <p><a href="/hospital-registration">Hospital registration & staff access</a></p>
+                <p style="margin-bottom: 0.5rem;">
+                    Hospital discovery across India, with a separate directory for reported beds and appointment requests. Contact hospitals to confirm availability and fees.
+                </p>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    ✓ 100% Free Public Service • No commissions • No hidden charges.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>🚨 Free Emergency Helplines</h4>
+                <div class="footer-helpline">
+                    <a href="tel:108" class="helpline-chip" style="color: var(--emergency);">🚑 Ambulance: 108</a>
+                    <a href="tel:104" class="helpline-chip">🩺 Medical Advice: 104</a>
+                    <a href="tel:102" class="helpline-chip">👶 Pregnant / Child: 102</a>
+                    <a href="tel:181" class="helpline-chip">🛡️ Women Helpline: 181</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>💳 Healthcare Schemes</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+                    Check charges, eligibility and accepted schemes directly with your hospital. Listings do not confirm coverage.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                    <span class="scheme-tag">Coverage and payment options need hospital confirmation</span>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted);">
+            © 2026 HealthScout • India Hospital Discovery
+        </div>
+    </footer>
+    {% endif %}
+
+    <script src="/static/js/app.js?v=premium-20261103"></script>
+    <script src="/static/js/contact-validation.js?v=chromium-select-20261026" defer></script>
+    <script src="/static/js/translations.js?v=staff-verification-20261105"></script>
+    <script src="/static/js/operations.js?v=offline-local-20261028" defer></script>
+    <script src="/static/js/offline-status.js?v=offline-local-20261028" defer></script>
+    <script src="/static/js/availability.js?v=offline-local-20261028" defer></script>
+    <script src="/static/js/polish.js?v=royal-20261026" defer></script>
+    <script src="/static/js/search.js?v=royal-20261026" defer></script>
+    <script src="/static/js/vendor/gsap-3.15.0.min.js" defer></script>
+    <script src="/static/js/gsap-motion.js?v=1" defer></script>
+    <script src="/static/js/lenis.min.js?v=20261029-v2" defer></script>
+    <script src="/static/js/lenis-init.js?v=20261029-v2" defer></script>
+    <script src="/static/js/interactions.js?v=gsap-1" defer></script>
+    <script src="/static/js/motion.js?v=gsap-1" defer></script>
+    {% include "_scout.html" %}
+    <dialog id="directory-voice-notice" class="directory-voice-notice" aria-labelledby="directory-voice-title" aria-describedby="directory-voice-copy">
+        <h2 id="directory-voice-title">Search by voice</h2>
+        <p id="directory-voice-copy">Your browser may send microphone audio to its speech provider. Avoid personal or medical details. Check the words before pressing Search.</p>
+        <div><button type="button" id="directory-voice-allow">Allow this search</button><button type="button" id="directory-voice-cancel" autofocus>Keep typing</button></div>
+    </dialog>
+    <script src="/static/js/scout-guide.js?v=assistant-privacy-20261027" defer></script>
+    <script src="/static/js/scout-speech.js?v=assistant-privacy-20261027" defer></script>
+    <script src="/static/js/scout-discovery.js?v=road-routing-1" defer></script>
+    <script src="/static/js/road-routing.js?v=1" defer></script>
+    <script src="/static/js/scout.js?v=road-routing-1" defer></script>
+    <script src="/static/js/live-updates.js?v=offline-local-20261028" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

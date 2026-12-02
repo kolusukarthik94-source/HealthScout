@@ -1,51 +1,72 @@
-# HealthScout gitignore
-
-# Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.so
-build/
-dist/
-*.egg-info/
-.eggs/
-.venv/
-venv/
-env/
-ENV/
 
-# Environment and secrets (never commit these)
+# Secrets and local configuration (never commit)
 .env
 .env.*
 !.env.example
+!.env.deploy.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.aws/
+.npmrc
+.pypirc
+credentials*
 
-# Local health data (private by design)
-.healthscout.json
-*.healthscout.json
-
-# Test, coverage and tool caches
+.venv/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
 .coverage
-.coverage.*
-coverage.xml
 htmlcov/
-junit.xml
-.tox/
-
-# Logs and databases
 *.log
-logs/
-*.db
-*.sqlite
-*.sqlite3
-
-# IDE and editors
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
+logs/*.log*
+data/*.db
+data/*.sqlite3
 .DS_Store
 Thumbs.db
+.healthscout-python
+.env.deploy
+data/backups/
+._*
+# Graphify generated output
+graphify-out/
+
+# Root and nested backup folders
+backups/
+**/backups/
+
+# Archives
+*.zip
+
+# macOS application bundles
+*.app/
+
+# Type checker / linter caches
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/

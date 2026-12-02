@@ -1,0 +1,83 @@
+MEDIMITRA — VOICE, LANGUAGE AND PRIVACY
+27 October 2026
+
+USE
+Open MediMitra for a short greeting. Type a question, or tap Talk and review the
+microphone notice. Allow voice for this chat only when you want to speak.
+Wait for Listening. Recognized words become an editable draft. Correct them,
+then press Send; Discard removes them. Speech never submits itself automatically.
+The main search bar's microphone also requires permission and review before Search.
+
+LANGUAGES
+The page and assistant language selectors stay in sync. English, Telugu and Hindi
+select en-IN, te-IN and hi-IN respectively for recognition and spoken replies.
+Changing language stops old audio and speaks the new greeting when Speak replies
+is enabled. Quiet mode stays quiet; Listen still reads the selected-language reply.
+Replies never silently fall back to an unrelated language or a male voice.
+
+English preserves the existing Google UK English Female preference, with the
+existing known-female fallback order. English rate 0.94, pitch 1.10, volume 0.75.
+There is no voice picker. Apple Siri is not exposed to this Chrome website.
+Telugu prefers an installed Enhanced/Premium Geeta voice. Native Telugu wording
+avoids English brand spellings in speech; rate 0.86 and natural pitch 1.0 improve
+pacing. Hindi uses a matching known female voice, such as Lekha on this Mac.
+Voice availability and quality depend on the device. Enhanced voices are system
+components and are not redistributed in the project ZIP. On another Mac, install
+Geeta (Enhanced) under Accessibility > Read & Speak > Voice > Telugu. If no
+matching female voice is available, MediMitra explains that text is still usable.
+
+ANSWERS AND ACTIONS
+MediMitra is a rule-based application guide with reviewed replies, not a general
+medical AI. It does not diagnose, prescribe, invent bed availability, confirm a
+booking, change hospital records, grant staff permissions or contact anyone.
+Unknown requests receive a fallback rather than a fabricated answer.
+
+"Find hospitals near Chennai" searches HealthScout's bundled public catalogue.
+Results show OpenStreetMap/Healthsites provenance, snapshot date and source links.
+Community listings can be incomplete, incorrect or outdated; they are not verified
+live hospital reports. Contact hospitals to confirm services and availability.
+Sample directory data is explicitly separate from hospital-supplied bed reports.
+Show more expands existing results. Open reports/map/bookings navigates only after
+a typed submission or reviewed voice draft. Navigation destinations are allowlisted.
+Live location is requested only on an explicit location action. GPS coordinates go
+in a POST body to HealthScout's server; no coordinates are put in the request URL.
+Distances are straight-line; emergency travel times are rough estimates, not routing.
+
+PRIVACY BOUNDARIES
+- Typed messages are handled within the page. The assistant does not read patient,
+  booking, account or form data, and sends no chat to a language model.
+- Only an extracted city query or requested coordinates are sent to HealthScout's
+  local public-catalogue endpoints. Assistant fetches omit account cookies.
+- Messages stay in page memory (up to ten messages), not local/session storage.
+  Clear, close and page navigation clear them and cancel pending work/audio.
+- Common personal identifiers and sensitive phrases are blocked before echoing,
+  speaking or searching. This filter is best-effort; do not enter private details.
+- TTS accepts only an exact allowlist of reviewed phrases in the selected language.
+  User messages, transcripts, city names, hospital details and server errors never
+  enter TTS. Public result summaries use fixed, short phrases instead.
+- The requested English voice may use a browser-provided online speech service.
+  That service receives only those fixed guidance phrases. Telugu/Hindi local
+  voices do not need to send reply text to a remote synthesis service.
+- Optional browser speech recognition can send microphone audio to its provider.
+  A clear notice and explicit per-chat consent precede capture. HealthScout cannot
+  control that provider's processing/retention or guarantee offline recognition.
+- Microphone capture stops on cancellation, timeout, close, navigation or hiding
+  the page. Clear/close/language changes revoke the assistant's chat consent.
+- Directions/source links contact third-party sites only after an explicit click.
+  A browser, extension or operating system is outside this application's controls.
+These are tested application safeguards, not a promise of zero risk or perfect STT.
+
+VERIFICATION
+See INTERACTION_AUDIT.txt for this update's exact automated and browser coverage.
+The user confirmed a live Chrome check: words, Chennai results and unchanged
+English voice were correct after transcript review was added.
+The original basic Telugu voice was rejected as unclear, including after a pacing
+adjustment. Apple Geeta Enhanced was then installed locally. Chrome was restarted
+and visibly listed the enhanced voice. MediMitra preferred it; after hearing its
+greeting, the user confirmed: "Yes, this is clear." Do not treat a playback-complete
+event alone as proof of intelligible audio.
+
+REFERENCES
+Speech recognition may use a server: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition
+Voice locale: https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/lang
+Local versus remote TTS: https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService

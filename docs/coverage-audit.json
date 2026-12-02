@@ -1,0 +1,162 @@
+{
+  "reviewed_hospitals": 84,
+  "reviewed_cities": 58,
+  "stored_places": 557976,
+  "invalid_place_coordinates": 0,
+  "places_with_reviewed_hospital_within_km": {
+    "2": 427,
+    "10": 4818,
+    "40": 48052,
+    "50": 71036
+  },
+  "public_hospital_locations": 55760,
+  "public_invalid_coordinates": 0,
+  "public_duplicate_ids": 0,
+  "by_state": {
+    "Jammu and Kashmir": [
+      11565,
+      3457
+    ],
+    "Ladakh": [
+      481,
+      183
+    ],
+    "Punjab": [
+      11496,
+      2482
+    ],
+    "West Bengal": [
+      4264,
+      722
+    ],
+    "Tamil Nadu": [
+      40444,
+      5902
+    ],
+    "Andhra Pradesh": [
+      26802,
+      2777
+    ],
+    "Nagaland": [
+      221,
+      54
+    ],
+    "Mizoram": [
+      231,
+      76
+    ],
+    "Arunachal Pradesh": [
+      451,
+      35
+    ],
+    "Madhya Pradesh": [
+      49510,
+      210
+    ],
+    "Maharashtra": [
+      23973,
+      359
+    ],
+    "Rajasthan": [
+      20157,
+      896
+    ],
+    "Goa": [
+      452,
+      336
+    ],
+    "Uttar Pradesh": [
+      155793,
+      5283
+    ],
+    "Sikkim": [
+      335,
+      280
+    ],
+    "Gujarat": [
+      4508,
+      142
+    ],
+    "Telangana": [
+      13224,
+      1866
+    ],
+    "Himachal Pradesh": [
+      21150,
+      6128
+    ],
+    "Assam": [
+      1356,
+      209
+    ],
+    "Karnataka": [
+      33084,
+      2146
+    ],
+    "Andaman and Nicobar Islands": [
+      155,
+      52
+    ],
+    "Haryana": [
+      7215,
+      1883
+    ],
+    "Uttarakhand": [
+      11607,
+      1907
+    ],
+    "Manipur": [
+      237,
+      90
+    ],
+    "Bihar": [
+      43272,
+      4393
+    ],
+    "Odisha": [
+      21947,
+      145
+    ],
+    "Kerala": [
+      6383,
+      1206
+    ],
+    "Meghalaya": [
+      223,
+      77
+    ],
+    "Puducherry": [
+      220,
+      148
+    ],
+    "Dadra and Nagar Haveli and Daman and Diu": [
+      62,
+      46
+    ],
+    "Tripura": [
+      118,
+      41
+    ],
+    "Chhattisgarh": [
+      18185,
+      1080
+    ],
+    "Jharkhand": [
+      28181,
+      2776
+    ],
+    "Delhi": [
+      616,
+      616
+    ],
+    "Lakshadweep": [
+      10,
+      3
+    ],
+    "Chandigarh": [
+      48,
+      46
+    ]
+  },
+  "note": "Coverage calculation over catalogue coordinates; not proof that every real hospital is listed or clinically verified."
+}

@@ -1,0 +1,44 @@
+HealthScout: MAIN HEALTHSCOUT PPT versus website
+Checked 3 November 2026
+Source: /Volumes/HP USB/health scout/HealthScout App/MAIN HEALTHSCOUT PPT.pptx (16 slides)
+Application: /Volumes/HP USB/health scout/HealthScout App
+
+RESULT
+The functional features described in slides 2–14 are implemented in the project. One browser-form gap was found and fixed: the optional patient email on slide 7 was supported by the API but absent from the appointment dialog. The dialog now includes it, validates it, and saves it correctly. Leaving it empty also works.
+The deck's deployment and external-integration items are future steps, not completed production capabilities. Hospital booking and bed reporting require approved staff, doctors, schedules and current reports; a public directory listing alone does not enable them.
+
+SLIDE-BY-SLIDE COMPARISON
+1 — Opening: no text-based feature claims in the slide XML. Decorative background inspected; no website requirement inferred.
+2 — Discover, check freshness, track requests, staff updates: IMPLEMENTED. Directory, India Map, emergency search, hospital report, My bookings and hospital workspace routes are present.
+3 — Patient ownership and role/hospital scope: IMPLEMENTED. access.py enforces receptionist appointments, bed-operator beds, hospital-manager operations and platform-admin approval. Permission and cross-role workflow tests pass.
+4 — Browser + optional Tkinter, FastAPI/Pydantic, services and SQLite: IMPLEMENTED. Tkinter is a separate desktop interface, not a page inside the website. Native desktop window operation was not tested in this review.
+5 — Models/OOP/database: IMPLEMENTED. Hospital/User/Appointment/BedStatus models, transaction-aware DatabaseManager and analytics/visualizer services exist. Presentation wording should describe AppointmentStatus as the status vocabulary; appointment fields belong to Appointment.
+6 — Public search, 2–50 km, consented GPS, sources, unknown beds, schedule-gated booking: IMPLEMENTED. Previously audited location calculations and origins are preserved. GPS is device-dependent; map campus coordinates are approximate. Source checking dates are not live bed-update timestamps.
+7 — Booking and validation: IMPLEMENTED, WITH GAP FIXED. Added optional email to the browser dialog; English/Telugu/Hindi label translations. Existing client and server validators are used. An entered email does not verify ownership or send email.
+8 — Pending/confirmed/completed/cancelled/expired, hold and conflict rules, in-app notifications: IMPLEMENTED. Default pending hold is 30 minutes. Existing live workflow tests cover confirmation, cancellation, expiry and conflicts. Outpatient booking does not allocate beds.
+9 — Bed actions and freshness: IMPLEMENTED. Ready/occupied/cleaning/maintenance rules exist. Config defaults: 60-minute report freshness, 30-second public availability checks, 15-second booking/report refresh. Checks do not guarantee new hospital data every interval; hidden/disconnected pages suspend or invalidate updates.
+10 — Data sources and coverage: IMPLEMENTED; PPT COUNTS ARE OUTDATED. PPT says 83 hospitals / 57 cities. Current source register: 86 hospitals / 59 cities / 28 states / 8 union territories. Government/hospital identity sources, approximate OSM/Healthsites pins and GeoNames places remain distinct from staff reports. Update the PPT figures before presenting.
+11 — MediMitra, voice and reports: IMPLEMENTED WITH DEVICE/DATA DEPENDENCIES. Reviewed intents, actual search, safe fallback, microphone consent, editable transcripts, speech synthesis, scoped analytics and exports are present. Browser/OS speech support and installed language voices determine availability; live microphone/audio-provider behavior was not exercised. The assistant is an application guide, not a diagnostic AI. Charts can be empty when no eligible data exists.
+12 — Concurrency, build sequence and Python syllabus: IMPLEMENTED IN SOURCE. Thread pools/GUI queue, plotting lock, asynchronous import/expiry and browser timers are present. Build roadmap and syllabus descriptions are implementation/documentation, not extra patient-facing pages.
+13 — Privacy and test expectations: IMPLEMENTED AND TESTED. Patient ownership, staff role scope, slot conflicts, report freshness and assistant safeguards have automated coverage. This is not an external security certification.
+14 — Demo and team split: SUPPORTED. Synthetic browser booking with email saved pending in an isolated database. Existing automated workflow checks verify staff confirmation and bed actions. Team assignments are presentation planning, not application features. No real hospital booking was created.
+15 — Deployment and next steps: PARTIAL BY DESIGN. Local app is runnable. Shared HTTPS deployment, operational hospital partnerships/feeds and external SMS/email providers still require setup. Do not present these as completed integrations.
+16 — Closing: no text-based feature claims in the slide XML. No additional website requirement inferred.
+
+UI IMPROVEMENTS SAVED DIRECTLY ON USB
+Added the optional email field to the appointment dialog using existing validation and submission logic.
+Refined dialog spacing and headings while preserving existing gradient buttons.
+Reworked appointment progress into three readable stages, with numbered future stages and checkmarked completed stages. Progress panels now use active-theme colours instead of a fixed pale background that reduced dark-mode contrast.
+Mobile layout stacks the stages; no horizontal overflow was observed at 390 CSS pixels.
+Earlier removals from login/home/emergency pages and the compact map attribution remain unchanged.
+The PPT file itself was inspected but not edited.
+
+VERIFICATION THIS REVIEW
+126 targeted Python tests passed, including two new browser-form integration tests for empty/populated optional email, existing contact validation, cross-role workflows, operations, permissions, reporting, assistant access and UI regressions.
+4 JavaScript suites passed: contact/GPS validation, live updates, assistant privacy and assistant/speech lifecycle. Their reported checks: 46 shared contact/GPS cases, 35 consent/privacy checks and 120 conversation/speech checks, plus live-refresh scenarios.
+Browser: patient login -> hospital -> doctor/date/slot -> optional email -> request submission -> My bookings. SQLite confirmed the synthetic email and pending state. Desktop dark/light and 390px mobile progress layout checked; no horizontal overflow.
+All mutations used work/ppt-audit/test.db, not the USB's normal booking database. No patient/staff records in the normal database were changed.
+Existing Starlette/httpx deprecation warning remains; it did not fail tests.
+
+LIMITS
+No real-world hospital acceptance, live bed feed, SMS/email delivery, physical GPS accuracy, native Tkinter window or live microphone/provider test was performed. No production deployment was made. The public directory must not be described as complete nationwide coverage or a list of HealthScout partner hospitals.

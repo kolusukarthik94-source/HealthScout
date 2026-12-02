@@ -1,72 +1,21 @@
-[build-system]
-requires = ["setuptools>=61", "wheel"]
-build-backend = "setuptools.build_meta"
-
-[project]
-name = "healthscout"
-version = "0.1.0"
-description = "A privacy-first health monitoring and tracking tool for personal wellness and medical data management."
-readme = "README.md"
-requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "kolusukarthik94-source" }]
-keywords = ["health", "wellness", "tracking", "monitoring", "privacy"]
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Intended Audience :: End Users/Desktop",
-    "Topic :: Health :: Medical Practice",
-    "Typing :: Typed",
-]
-# The core package uses only the Python standard library.
-dependencies = []
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "black>=23.0.0",
-    "mypy>=1.0.0",
-    "isort>=5.12.0",
-    "flake8>=6.0.0",
-]
-
-[project.urls]
-Homepage = "https://github.com/kolusukarthik94-source/HealthScout"
-Repository = "https://github.com/kolusukarthik94-source/HealthScout"
-Issues = "https://github.com/kolusukarthik94-source/HealthScout/issues"
-Changelog = "https://github.com/kolusukarthik94-source/HealthScout/blob/main/CHANGELOG.md"
-
-[project.scripts]
-healthscout = "healthscout.cli:main"
-
-[tool.setuptools.packages.find]
-where = ["src"]
+# Tooling configuration only. HealthScout is an application, not an installable
+# Python package; runtime dependencies are pinned in requirements.txt.
 
 [tool.black]
 line-length = 100
-target-version = ["py310", "py311", "py312"]
-
-[tool.mypy]
-python_version = "3.10"
-ignore_missing_imports = true
-disallow_untyped_defs = false
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-python_files = ["test_*.py", "*_test.py"]
-addopts = "--strict-markers"
+target-version = ["py312"]
 
 [tool.isort]
 profile = "black"
-line_length = 100
+line-length = 100
 
-[tool.flake8]
-max-line-length = 100
-extend-ignore = ["E203", "W503"]
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+disallow_untyped_defs = false
+exclude = "(^|/)(data|backups|logs|\\.venv)/"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"

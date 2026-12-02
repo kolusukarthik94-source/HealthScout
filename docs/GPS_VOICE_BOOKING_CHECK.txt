@@ -1,0 +1,15 @@
+HealthScout GPS, voice and appointment verification — 29 October 2026
+
+Real GPS and microphone: user performed the requested Chrome test and replied “everythings fine” after being asked to check nearby hospitals, correct Chennai transcript and the unchanged audible voice. These results are user-confirmed, not independently observed by the agent: native Chrome control was interrupted. No precise location, audio or transcript was stored. This was not an offline/disconnected test.
+
+Appointment flow: independently exercised through the browser on isolated localhost:8897 with a fresh synthetic database. Patient demo account selected seeded hospital #3, doctor #8, 30 October 2026 10:00–11:00 IST, synthetic name/phone/reason, fee 750. Request #1 was Pending. A synthetic receptionist scoped only to hospital #3 saw the request and confirmed it. Patient My bookings and the QR pass both displayed Confirmed with matching doctor/date/time/fee. The slots API no longer offered 10:00–11:00. No real hospital, booking or patient record was modified. No WhatsApp/SMS/email was sent and no phone call made.
+
+Found and fixed: My bookings previously sliced the UTC timestamp, showing Requested 28 October for an Indian request made on 29 October. backend/main.py now converts naive UTC and offset-aware timestamps to the configured app timezone before formatting the date. frontend/templates/my_bookings.html uses the converted value. Invalid dates fail safely. Browser verified Requested 29 Oct 2026.
+
+52 targeted Python tests passed (booking validation, slot/concurrency/expiry/authorization operations and date boundary regression); one existing Starlette test-client deprecation warning. Test source saved in tests/test_booking_date_display.py.
+
+MediMitra voice file unchanged, SHA-256: b75d301d74ed2c496944c57711e8dd4b8e71fbb49d0a088b38f9196925fb6a8b.
+
+Evidence: docs/live-flow-checks/staff-confirmed.png and patient-confirmed.png contain only synthetic test data. The test copy and its database remain on the Mac, separate from the real HP-drive database.
+
+Limits: QR rendering verified, not scanned with a physical camera. No real visit completion, payments, external notifications or new offline hardware test. A browser automation timing retry was required on the demo sign-in page; no reproducible login defect remained.

@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+*.zip
+*.app
+.venv
+logs
+__pycache__
+**/__pycache__
+.pytest_cache
+data/*.db*
+data/backups
+submission
+outputs
+work
+.healthscout-python

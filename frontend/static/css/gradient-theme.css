@@ -1,0 +1,143 @@
+/* Adapted from the supplied styles.css; scoped to HealthScout components. */
+body.hs-premium,
+[data-theme="dark"] body.hs-premium,
+body.hs-offline {
+    background: var(--hs-page-gradient);
+    background-color: var(--hs-page);
+    min-height: 100vh;
+}
+body.hs-premium,
+[data-theme="dark"] body.hs-premium {
+    --primary-text: var(--hs-action);
+    --primary-border: var(--hs-control-border);
+    --bg-subtle: var(--hs-tint);
+}
+.hs-premium :is(.navbar,.auth-header) {
+    background: var(--hs-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 24px #1e3a5f08;
+}
+.hs-premium :is(.auth-shell,.home-shortcut,.hosp-card,.ops-card,.ops-metrics article),
+.hs-offline :is(.search-form,.hospital) {
+    box-shadow: 0 12px 36px var(--hs-shadow);
+}
+.hs-premium :is(.premium-map-card,.auth-story,.ops-hero),
+.hs-offline :is(.connection,.guide) {
+    background: var(--hs-panel-gradient);
+    color: #fff;
+}
+.hs-premium :is(.auth-story h1,.auth-story > p,.auth-kicker,.premium-auth-guide .premium-caption,.premium-map-top .premium-caption,.premium-map-copy p,.premium-map-note,.premium-map-link,.ops-hero p,.ops-identity div > span),
+.hs-offline :is(.hero>.connection>p:not(.eyebrow),.guide p) { color: #fff4e4; }
+.hs-premium :is(.logo-badge,.btn-primary,.specialty-icon-btn.active),
+.hs-offline :is(.brand span,.button:not(.secondary)) {
+    background: var(--hs-button-gradient);
+    color: #fff;
+    border-color: #1e3a5f;
+    box-shadow: 0 6px 18px var(--hs-shadow);
+}
+.hs-premium .btn-primary:hover,
+.hs-offline .button:not(.secondary):hover {
+    background: var(--hs-button-hover);
+    color: #fff;
+    border-color: #1e3a5f;
+}
+.hs-premium .btn-emergency { background: #a62939; border-color: #a62939; color: #fff; }
+.hs-premium .orbit-point { background: #1e3a5f; border-color: #b8cedc; }
+.hs-premium .ops-metrics article::before {
+    width: 54px;
+    background: var(--hs-gradient-spectrum);
+}
+.hs-premium .home-shortcut-icon { background: var(--hs-tint); }
+.hs-premium .home-shortcut,
+.hs-offline .hospital { border-top: 3px solid var(--hs-control-border); }
+.hs-premium .auth-role-switch a.is-selected,
+.hs-premium .ops-tabs a.selected {
+    background: var(--hs-tint);
+    color: var(--hs-action);
+    border-color: var(--hs-control-border);
+}
+/* Brighter source colors remain decorative; text uses theme-specific contrast. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .hs-premium .home-hero h1,
+    .hs-offline .hero h1 {
+        background: var(--hs-heading-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+}
+.hs-premium .auth-shell { border-top: 4px solid var(--hs-control-border); }
+.hs-offline .connection .button.secondary { color: #fff4e4; border-color: #d4c891; background: #10233880; }
+.hs-offline .guide .button { color: #fff; }
+@media (hover: hover) {
+    .hs-premium :is(.home-shortcut,.hosp-card):hover,
+    .hs-offline .hospital:hover {
+        background: var(--hs-surface);
+        border-color: var(--hs-action);
+        box-shadow: 0 16px 36px var(--hs-shadow);
+    }
+    .hs-premium .btn-secondary:hover,
+    .hs-offline .button.secondary:hover { background: var(--hs-tint); color: var(--hs-action); }
+    .hs-offline .connection .button.secondary:hover { color: #fff; background: #102338; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hs-premium :is(.home-shortcut,.btn-primary),
+    .hs-offline .button { transition: transform 180ms var(--hs-ease), box-shadow 180ms var(--hs-ease); }
+    @media (hover: hover) {
+        .hs-premium .home-shortcut:hover { transform: translateY(-4px); }
+        .hs-premium .btn-primary:hover:not(:disabled),
+        .hs-offline .button:hover:not(:disabled) { transform: translateY(-2px); }
+    }
+}
+@media (forced-colors: active) {
+    .hs-premium .home-hero h1,.hs-offline .hero h1 { background: none; color: CanvasText; }
+}
+@media print {
+    body.hs-premium,body.hs-offline { background: #fff; }
+    .hs-premium .home-hero h1,.hs-offline .hero h1 { background: none; color: #000; }
+}
+
+/* Button palettes inspired by the two supplied gradient image references. */
+.hs-premium :is(.btn-primary,.btn-secondary):not(.btn-emergency),
+.hs-premium :is(.btn-primary,.btn-secondary):not(.btn-emergency):hover,
+.hs-offline .connection .button.secondary,
+.hs-offline .connection .button.secondary:hover,
+.hs-offline .guide .button,
+.hs-offline .button,
+.hs-offline .button:not(.secondary):hover,
+.hs-offline .button:hover {
+    background-image: linear-gradient(115deg,#c7e8f2 0%,#e6d4f5 25%,#f5d1dd 50%,#fff0cf 75%,#c5e9df 100%);
+    background-color: #e6d4f5;
+    background-size: 250% 250%;
+    background-position: 0% 50%;
+    color: #182b40 !important;
+    border-color: #7b8999;
+    text-shadow: none;
+}
+.hs-premium .btn-emergency,
+.hs-premium .btn-emergency:hover {
+    background-image: linear-gradient(125deg,#080609 0%,#601a15 35%,#751e25 55%,#361025 75%,#080609 100%);
+    background-color: #601a15;
+    background-size: 250% 250%;
+    background-position: 0% 50%;
+    color: #fff;
+    border-color: #b45b63;
+    text-shadow: none;
+}
+.hs-premium :is(.btn-primary,.btn-secondary,.btn-emergency):focus-visible,
+.hs-offline .button:focus-visible { background-position: 100% 50%; }
+@media (hover:hover) {
+    .hs-premium :is(.btn-primary,.btn-secondary,.btn-emergency):hover:not(:disabled):not([aria-disabled="true"]),
+    .hs-offline .button:hover:not(:disabled) { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .hs-premium :is(.btn-primary,.btn-secondary,.btn-emergency),
+    .hs-offline .button {
+        transition: background-position 650ms var(--hs-ease),box-shadow 180ms var(--hs-ease),transform 180ms var(--hs-ease) !important;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .hs-premium :is(.btn-primary,.btn-secondary,.btn-emergency),
+    .hs-offline .button { transition:none!important; transform:none!important; }
+}

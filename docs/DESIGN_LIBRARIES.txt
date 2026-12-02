@@ -1,0 +1,25 @@
+HealthScout design-library integration — 29 October 2026
+
+All four requested libraries are pinned in frontend/build/package.json and package-lock.json:
+Ant Design (antd) 6.6.8 — actual getDesignToken() output for panel radii, search-menu shadows and brand token. React components are not mounted; the application remains Python/Jinja/native HTML.
+Chroma.js 3.2.0 — build-time colour mixing, shadow alpha and seven asserted text/focus contrast checks.
+Catppuccin palette 1.8.0 — Latte and Mocha surfaces/text for driving-route panels, selected by the existing light/dark toggle. Existing Dracula styling elsewhere is retained.
+Radix Colors 3.0.0 — light/dark Crimson scales for route-card borders, links and keyboard-focus outlines. Existing crimson action buttons are retained.
+
+These are project dependencies, not Codex plugins. They produce frontend/static/css/design-libraries.css, loaded after the existing styles in base.html. All patient pages use this local generated CSS; no runtime React, Chroma, npm, CDN, account, telemetry or network download is needed for these styles. The node_modules build workspace stays on the Mac; package manifests and generated assets are saved on the HP drive.
+
+Rebuild on a machine with Node/npm:
+cd frontend/build
+npm ci --ignore-scripts
+npm run build:design
+The existing npm run build command still builds Tailwind Typography independently.
+
+Scope: route cards in Emergency and MediMitra; search-suggestion shadow/radius; keyboard focus outlines. No hospital data, GPS, route logic, booking behavior or voice configuration changed. Existing backend/private data are untouched.
+
+Licences are retained in frontend/static/css/vendor/*-LICENSE.txt.
+Upstream:
+https://github.com/ant-design/ant-design
+https://github.com/gka/chroma.js
+https://github.com/catppuccin/catppuccin
+https://github.com/catppuccin/palette
+https://github.com/radix-ui/colors

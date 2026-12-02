@@ -1,0 +1,16 @@
+<form method="post" action="/admin/workspace/doctors" data-enhanced>
+<input type="hidden" name="hospital_id" value="{{ hospital.id }}">{% if doc %}<input type="hidden" name="doctor_id" value="{{ doc.id }}">{% endif %}
+<div class="ops-form-grid">
+<label><span data-i18n="doctorName">Doctor name</span><input name="name" data-validate="name" value="{{ doc.name if doc else '' }}" required minlength="2" maxlength="120" placeholder="Dr. …"></label>
+<label><span data-i18n="specialty">Specialty</span><input name="specialty" value="{{ doc.specialty if doc else '' }}" required minlength="2" maxlength="80"></label>
+<label><span data-i18n="qualification">Qualification</span><input name="qualification" value="{{ doc.qualification if doc else '' }}" required minlength="2" maxlength="160"></label>
+<label><span data-i18n="experienceYears">Experience (years)</span><input type="number" name="experience_years" value="{{ doc.experience_years if doc else 0 }}" min="0" max="80" required></label>
+<label><span data-i18n="consultationFee">Consultation fee (₹)</span><input type="number" name="consultation_fee" value="{{ doc.consultation_fee if doc else 0 }}" min="0" max="100000" step="0.01" required></label>
+<label><span data-i18n="onlineBooking">Online booking</span><select name="is_active"><option value="1" {{ 'selected' if not doc or doc.is_active }} data-i18n="active">Active</option><option value="0" {{ 'selected' if doc and not doc.is_active }} data-i18n="inactive">Inactive</option></select></label>
+</div>
+<fieldset class="ops-schedule"><legend data-i18n="clinicSchedule">Clinic schedule</legend>
+{% if doc %}<label class="ops-check"><input type="checkbox" name="update_schedule" value="1"><span data-i18n="replaceSchedule">Replace the current schedule with the days and hours below</span></label><p class="ops-muted" data-i18n="scheduleProtection">Keep unchecked to preserve the current schedule. Resolve active future bookings before changing hours or disabling a doctor.</p>{% else %}<input type="hidden" name="update_schedule" value="1">{% endif %}
+<div class="ops-days">{% for day in days %}<label><input type="checkbox" name="days" value="{{ loop.index0 }}" {{ 'checked' if (doc and loop.index0 in doc.editor.days) or (not doc and loop.index0<5) }}><span data-i18n="day_{{ loop.index0 }}">{{ day }}</span></label>{% endfor %}</div>
+<div class="ops-form-grid"><label><span data-i18n="clinicStart">Clinic opens</span><input type="time" name="start_time" value="{{ doc.editor.start if doc else '09:00' }}" required></label><label><span data-i18n="clinicEnd">Clinic closes</span><input type="time" name="end_time" value="{{ doc.editor.end if doc else '17:00' }}" required></label><label><span data-i18n="slotLength">Slot length</span><select name="slot_minutes">{% for minutes in [15,20,30,45,60] %}<option value="{{ minutes }}" {{ 'selected' if minutes==(doc.editor.minutes if doc else 30) }}>{{ minutes }} min</option>{% endfor %}</select></label></div><p class="ops-muted">{{ config.APP_TIMEZONE }} · <span data-i18n="slotRemainder">Only complete slots are published.</span></p>
+</fieldset><button class="btn btn-primary" data-i18n="saveDoctor">Save doctor</button>
+</form>

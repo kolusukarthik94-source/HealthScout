@@ -1,0 +1,779 @@
+/* ==========================================================================
+   HealthScout · Redesigned Component Layer
+   File: frontend/static/css/components.css
+   --------------------------------------------------------------------------
+   Production Component Styles for HealthScout.
+   Loads AFTER design-system.css and BEFORE interactions.css.
+   Pure CSS. Zero build step. Strictly respects existing class names.
+
+   CONTENTS:
+     1. Buttons & Touch Targets (48px Min Accessibility)
+     2. Cards & Bed Availability Micro-Grid (.hosp-card, .hs-bed-grid)
+     3. Filter Bar & Interactive Chips (.hs-filter-bar, .hs-filter-chip)
+     4. Navigation & Mobile Shell (.navbar, .mobile-bottom-bar)
+     5. Hero Sections & Discovery Banners (.discovery-hero, .home-hero)
+     6. Accessible Data Tables with Sticky Headers (.hs-table-container)
+     7. Stat Cards & Operational KPIs (.stat-card, .ops-card)
+     8. Structured Empty States (.hs-empty-state)
+     9. Skeleton Shimmer & Loading States (.hs-skeleton)
+    10. Floating Toast Notification Stack (.hs-toast-container, .hs-toast)
+    11. Mobile Bottom Sheet Modal (.hs-bottom-sheet)
+    12. Print Stylesheet Hardening (@media print)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BUTTONS & INTERACTIVE TOUCH TARGETS (48px MIN ACCESSIBILITY)
+   ========================================================================== */
+.btn,
+button.btn,
+a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--min-tap-target);
+    min-width: var(--min-tap-target);
+    padding: var(--space-2) var(--space-5);
+    font-family: var(--font-heading);
+    font-size: var(--type-small);
+    font-weight: 600;
+    line-height: 1;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    /* Motion primitive: Pop (press feedback) */
+    transition: transform var(--hs-dur-1) var(--hs-ease),
+                background-color var(--hs-dur-1) var(--hs-ease),
+                border-color var(--hs-dur-1) var(--hs-ease),
+                box-shadow var(--hs-dur-2) var(--hs-ease);
+}
+
+.btn:active {
+    transform: scale(0.975); /* Motion: Pop */
+}
+
+/* Primary Chromium-Red Button */
+.btn-primary {
+    background: var(--hs-grad-btn-primary);
+    color: #ffffff !important;
+    border-color: #8c1228;
+    box-shadow: 0 2px 4px rgba(185, 28, 56, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        background: var(--hs-grad-btn-hover);
+        box-shadow: 0 6px 16px rgba(185, 28, 56, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transform: var(--hs-lift-1); /* Motion: Lift */
+    }
+}
+
+/* Secondary Neutral Button */
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border-interactive);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover {
+        background-color: var(--bg-subtle);
+        border-color: var(--text-muted);
+        transform: var(--hs-lift-1);
+    }
+}
+
+/* Emergency Urgent SOS Button */
+.btn-emergency {
+    background: var(--hs-grad-emergency);
+    color: #ffffff !important;
+    font-weight: 700;
+    border-color: #7f1d1d;
+    box-shadow: 0 4px 14px rgba(185, 28, 56, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-emergency:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 8px 22px rgba(185, 28, 56, 0.50);
+        transform: var(--hs-lift-1);
+    }
+}
+
+/* Outline & Small Compact Variants */
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border-color: var(--primary-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary);
+    }
+}
+
+.btn-sm {
+    min-height: 38px;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--type-caption);
+    border-radius: var(--radius-sm);
+}
+
+/* Call & WhatsApp Action Buttons */
+.btn-call {
+    background-color: #0284c7;
+    color: #ffffff !important;
+}
+
+.btn-whatsapp {
+    background-color: #16a34a;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   2. CARDS & BED AVAILABILITY MICRO-GRID (.hosp-card, .hs-bed-grid)
+   ========================================================================== */
+.hosp-card,
+.care-card,
+.access-card,
+.gateway-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    /* Motion primitive: Lift (hover surface elevation) */
+    transition: transform var(--hs-dur-2) var(--hs-ease),
+                box-shadow var(--hs-dur-2) var(--hs-ease),
+                border-color var(--hs-dur-2) var(--hs-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hosp-card:hover,
+    .care-card:hover,
+    .access-card:hover {
+        transform: var(--hs-lift-2);
+        box-shadow: var(--shadow-md), var(--shadow-glow);
+        border-color: var(--primary-border);
+    }
+}
+
+/* Hospital Card Top Specular Highlight Edge */
+.hosp-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: var(--space-4);
+    right: var(--space-4);
+    height: 2px;
+    background: var(--hs-grad-card-edge);
+    opacity: 0;
+    transition: opacity var(--hs-dur-2) var(--hs-ease);
+    border-radius: var(--radius-full);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hosp-card:hover::before {
+        opacity: 1;
+    }
+}
+
+/* Bed Availability 4-Column Micro-Grid */
+.hs-bed-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-color);
+}
+
+@container card (max-width: 440px) {
+    .hs-bed-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Individual Ward Metric Cell */
+.hs-bed-cell {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 54px;
+}
+
+.hs-bed-label {
+    font-size: 0.70rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.hs-bed-num {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Verified Positive Availability */
+.hs-bed-cell.is-available .hs-bed-num {
+    color: var(--success);
+}
+
+/* Explicit 0 (Verified Full / Exhausted) */
+.hs-bed-cell.is-zero .hs-bed-num {
+    color: var(--danger);
+    font-weight: 800;
+}
+
+/* NULL / Unverified (Unknown status) */
+.hs-bed-cell.is-unknown .hs-bed-num {
+    color: var(--text-subtle);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-style: italic;
+}
+
+/* Status Badges */
+.badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background-color: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: var(--success-text);
+    font-size: var(--type-caption);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+}
+
+.badge-stale {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--warning-text);
+    font-size: var(--type-caption);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   3. FILTER BAR & CHIPS (.hs-filter-bar, .hs-filter-chip)
+   ========================================================================== */
+.hs-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding: var(--space-2) 0;
+    margin-bottom: var(--space-4);
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+    -webkit-overflow-scrolling: touch;
+}
+
+.hs-filter-bar::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+}
+
+/* Filter Chip Pill */
+.hs-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-interactive);
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: var(--type-small);
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--hs-dur-1) var(--hs-ease);
+}
+
+.hs-filter-chip:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--primary);
+}
+
+.hs-filter-chip.is-active {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-text);
+}
+
+.hs-filter-chip-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 0.70rem;
+    font-weight: 700;
+    background-color: var(--primary);
+    color: #ffffff;
+    border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   4. NAVIGATION & MOBILE SHELL (.navbar, .mobile-bottom-bar)
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: transform var(--hs-dur-2) var(--hs-ease);
+}
+
+[data-theme="dark"] .navbar {
+    background-color: rgba(37, 31, 37, 0.92);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Accessible Skip Link */
+.skip-to-content {
+    position: absolute;
+    top: -100px;
+    left: var(--space-4);
+    z-index: 1000;
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--primary);
+    color: #ffffff !important;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    transition: top var(--hs-dur-1) ease;
+}
+
+.skip-to-content:focus {
+    top: var(--space-4);
+}
+
+/* Mobile Sticky Bottom Action Bar */
+.mobile-bottom-bar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 95;
+        height: calc(56px + var(--safe-bottom));
+        padding-bottom: var(--safe-bottom);
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border-color);
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    [data-theme="dark"] .mobile-bottom-bar {
+        background-color: rgba(37, 31, 37, 0.96);
+    }
+
+    body {
+        padding-bottom: calc(64px + var(--safe-bottom));
+    }
+}
+
+/* ==========================================================================
+   5. HERO SECTIONS & DISCOVERY BANNERS
+   ========================================================================== */
+.discovery-hero,
+.home-hero {
+    background: var(--hs-grad-hero);
+    color: #ffffff;
+    border-radius: var(--radius-xl);
+    padding: var(--space-8) var(--space-6);
+    margin-bottom: var(--space-6);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.discovery-hero h1,
+.home-hero h1 {
+    color: #ffffff !important;
+    font-size: var(--type-display);
+    line-height: var(--lh-display);
+    margin-bottom: var(--space-3);
+}
+
+.discovery-hero p,
+.home-hero p {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: var(--type-h3);
+    max-width: 58ch;
+}
+
+.home-eyebrow {
+    font-family: var(--font-heading);
+    font-size: var(--type-caption);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffb8c7;
+    margin-bottom: var(--space-2);
+    display: inline-block;
+}
+
+/* ==========================================================================
+   6. ACCESSIBLE DATA TABLES WITH STICKY HEADERS (.hs-table-container)
+   ========================================================================== */
+.hs-table-container,
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    -webkit-overflow-scrolling: touch;
+}
+
+.hs-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--type-small);
+}
+
+.hs-table-container th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--hs-grad-table-header);
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 2px solid var(--border-dark);
+    white-space: nowrap;
+}
+
+.hs-table-container td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+.hs-table-container tbody tr:nth-child(even) {
+    background-color: var(--bg-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hs-table-container tbody tr:hover {
+        background-color: var(--primary-light);
+    }
+}
+
+/* ==========================================================================
+   7. STAT CARDS & OPERATIONAL KPIS (.stat-card, .ops-card)
+   ========================================================================== */
+.stat-card,
+.ops-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-label {
+    font-size: var(--type-small);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: var(--type-display);
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   8. STRUCTURED EMPTY STATES (.hs-empty-state)
+   ========================================================================== */
+.hs-empty-state,
+.india-empty {
+    text-align: center;
+    padding: var(--space-10) var(--space-6);
+    background-color: var(--bg-card);
+    border: 1px dashed var(--border-dark);
+    border-radius: var(--radius-lg);
+    margin: var(--space-6) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hs-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+    box-shadow: 0 0 0 8px rgba(185, 28, 56, 0.06);
+}
+
+.hs-empty-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-h3);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: var(--space-2);
+}
+
+.hs-empty-desc {
+    color: var(--text-muted);
+    font-size: var(--type-body);
+    max-width: 44ch;
+    margin-bottom: var(--space-5);
+}
+
+/* ==========================================================================
+   9. SKELETON SHIMMER & LOADING STATES (.hs-skeleton)
+   ========================================================================== */
+.hs-skeleton {
+    background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-muted) 50%, var(--bg-subtle) 75%);
+    background-size: 200% 100%;
+    /* Motion: Shimmer (loading pulse) */
+    animation: hs-shimmer 1.5s infinite linear;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes hs-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   10. FLOATING TOAST NOTIFICATION STACK (.hs-toast-container, .hs-toast)
+   ========================================================================== */
+.hs-toast-container {
+    position: fixed;
+    bottom: calc(var(--space-6) + var(--safe-bottom));
+    right: var(--space-6);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 380px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .hs-toast-container {
+        right: 16px;
+        left: 16px;
+        bottom: calc(64px + var(--safe-bottom) + 12px);
+    }
+}
+
+.hs-toast {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    position: relative;
+    overflow: hidden;
+    /* Motion primitive: Rise (slide in forward) */
+    animation: hs-toast-slide-in var(--hs-dur-3) var(--hs-ease) forwards;
+}
+
+@keyframes hs-toast-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hs-toast.is-leaving {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all var(--hs-dur-2) var(--hs-ease);
+}
+
+.hs-toast-title {
+    font-family: var(--font-heading);
+    font-size: var(--type-small);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.hs-toast-msg {
+    font-size: var(--type-caption);
+    color: var(--text-muted);
+}
+
+.hs-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: var(--primary);
+    width: 100%;
+    transform-origin: left;
+}
+
+.hs-toast.hs-toast-success { border-left: 4px solid var(--success); }
+.hs-toast.hs-toast-warning { border-left: 4px solid var(--warning); }
+.hs-toast.hs-toast-danger  { border-left: 4px solid var(--danger); }
+.hs-toast.hs-toast-info    { border-left: 4px solid var(--info); }
+
+/* ==========================================================================
+   11. MOBILE BOTTOM SHEET MODAL (.hs-bottom-sheet)
+   ========================================================================== */
+.hs-bottom-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background-color: var(--bg-overlay);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--hs-dur-2) ease, visibility var(--hs-dur-2);
+}
+
+.hs-bottom-sheet-backdrop.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hs-bottom-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 210;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding: var(--space-4) var(--space-5) calc(var(--space-6) + var(--safe-bottom));
+    box-shadow: var(--shadow-lg);
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    /* Motion primitive: Rise (sheet slide up) */
+    transition: transform var(--hs-dur-3) var(--hs-ease);
+}
+
+.hs-bottom-sheet.is-active {
+    transform: translateY(0);
+}
+
+.hs-bottom-sheet-handle {
+    width: 38px;
+    height: 5px;
+    background-color: var(--border-dark);
+    border-radius: var(--radius-full);
+    margin: 0 auto var(--space-4);
+}
+
+/* ==========================================================================
+   12. PRINT STYLESHEET HARDENING (@media print)
+   ========================================================================== */
+@media print {
+    /* Hide decorative chrome, assistants & navigation bars */
+    .navbar,
+    .mobile-bottom-bar,
+    .footer,
+    .scout-launcher,
+    #scout-dialog,
+    .hs-toast-container,
+    .btn,
+    .skip-to-content,
+    .home-shortcuts-section {
+        display: none !important;
+    }
+
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Appointment Slip Print Enhancement */
+    .appointment-slip,
+    .care-card,
+    .hosp-card {
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+    }
+
+    a {
+        text-decoration: underline;
+        color: #000000 !important;
+    }
+}

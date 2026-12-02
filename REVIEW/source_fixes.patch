@@ -1,0 +1,465 @@
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -8,6 +8,8 @@
+ COPY scripts ./scripts
+ COPY main.py ./
+ COPY data/india_catalog.sqlite ./data/india_catalog.sqlite
++COPY data/official_hospitals.json ./data/official_hospitals.json
++COPY data/mock_portals ./data/mock_portals
+ COPY data/licenses ./data/licenses
+ RUN mkdir -p /app/state /app/logs && chown -R healthscout:healthscout /app
+ USER healthscout
+--- a/backend/app/models/database.py
++++ b/backend/app/models/database.py
+@@ -788,6 +788,8 @@
+             row = conn.execute("SELECT * FROM bed_status WHERE hospital_id=?", (hospital_id,)).fetchone()
+             if row is None:
+                 return False
++            if data_source == "demo" and row["data_source"] != "demo":
++                raise ValueError("Sample portals can only update existing demo hospital records.")
+             if expected_revision is not None:
+                 revision=conn.execute('SELECT COALESCE(MAX(id),0) FROM bed_update_audit WHERE hospital_id=?',(hospital_id,)).fetchone()[0]
+                 if revision!=expected_revision:
+--- a/backend/app/services/export_service.py
++++ b/backend/app/services/export_service.py
+@@ -41,7 +41,7 @@
+ 
+         for h in hospitals:
+             b = h.bed_status if h.bed_status and h.bed_status.is_usable else None
+-            writer.writerow([
++            writer.writerow([self._safe_csv_cell(value) for value in [
+                 h.id, h.name, h.code, h.district, h.state,
+                 h.phone, h.emergency_phone, h.rating,
+                 b.total_icu_beds if b else None,
+@@ -51,7 +51,7 @@
+                 "Unknown" if b is None else ("Yes" if b.oxygen_available else "No"),
+                 "Unknown" if b is None else ("Yes" if b.ventilator_available else "No"),
+                 b.last_updated if b else "",
+-            ])
++            ]])
+ 
+         return output.getvalue()
+ 
+@@ -170,7 +170,7 @@
+                 "Unknown" if b is None else ("Yes" if b.oxygen_available else "No"),
+                 "Unknown" if b is None else ("Yes" if b.ventilator_available else "No"),
+             ]
+-            ws1.append(row)
++            ws1.append([self._safe_csv_cell(value) for value in row])
+ 
+         for row in ws1.iter_rows(min_row=2, max_row=len(hospitals)+1, min_col=1, max_col=len(headers)):
+             for cell in row:
+--- a/backend/app/services/haversine.py
++++ b/backend/app/services/haversine.py
+@@ -109,8 +109,18 @@
+             coords_valid = False
+ 
+     if not coords_valid:
+-        key = (district_fallback or config.DEFAULT_DISTRICT).strip().lower()
+-        coords = DISTRICT_CENTERS.get(key, (config.DEFAULT_LATITUDE, config.DEFAULT_LONGITUDE))
++        key = (district_fallback or config.DEFAULT_DISTRICT).strip().casefold()
++        coords = ((config.DEFAULT_LATITUDE, config.DEFAULT_LONGITUDE)
++                  if district_fallback is None else DISTRICT_CENTERS.get(key))
++        if coords is None:
++            hospitals = [h for h in public_hospitals() if h.district.strip().casefold() == key
++                         and math.isfinite(h.latitude) and math.isfinite(h.longitude)
++                         and -90 <= h.latitude <= 90 and -180 <= h.longitude <= 180]
++            if not hospitals:
++                raise GeolocationError('Location is unavailable for the selected district. Use your device location or choose a listed district.')
++            # The UI labels this as an approximate reference, not the user's location.
++            coords = (sum(h.latitude for h in hospitals) / len(hospitals),
++                      sum(h.longitude for h in hospitals) / len(hospitals))
+         user_lat, user_lon = coords
+         logger.info("Using district fallback coordinates for '%s': (%s, %s)", key, user_lat, user_lon)
+     else:
+@@ -129,7 +139,7 @@
+ ) -> List[TriageResult]:
+     """
+     Core Emergency SOS Triage:
+-    1. Uses GPS coordinates if provided; otherwise falls back to district center coordinates.
++    1. Uses GPS coordinates if provided; otherwise uses a district reference point.
+     2. Filters active hospitals with ICU beds > 0, and optional oxygen/ventilator criteria.
+     3. Runs vectorized Haversine sorting.
+     4. Formats 1-tap call and Google Maps directions links.
+--- a/backend/app/services/scraper.py
++++ b/backend/app/services/scraper.py
+@@ -165,11 +165,16 @@
+                 raise ScrapingError("No production scraping targets are configured. Sample portals are disabled.")
+             # Default target registry using local mock portals for offline/viva guarantees
+             mock_dir = config.DATA_DIR / "mock_portals"
+-            targets = [
+-                ScrapeTarget(1, "Apollo Hospitals Jubilee Hills", str(mock_dir / "apollo_hyd.html"), is_local_file=True),
+-                ScrapeTarget(2, "Care Hospitals Banjara Hills", str(mock_dir / "care_vijayawada.html"), is_local_file=True),
+-                ScrapeTarget(6, "AIIMS Mangalagiri", str(mock_dir / "aiims_guntur.html"), is_local_file=True),
+-            ]
++            portals = {"APOLLO-JH": "apollo_hyd.html", "CARE-BH": "care_vijayawada.html",
++                       "AIIMS-MG": "aiims_guntur.html"}
++            with db.get_connection() as conn:
++                rows = conn.execute("""SELECT h.id,h.name,h.code FROM hospitals h
++                    JOIN bed_status b ON b.hospital_id=h.id
++                    WHERE b.data_source='demo' AND h.code IN (?,?,?)""", tuple(portals)).fetchall()
++            targets = [ScrapeTarget(row["id"], row["name"], str(mock_dir / portals[row["code"]]),
++                                   is_local_file=True) for row in rows]
++            if not targets:
++                raise ScrapingError("No matching demo hospitals are available for the sample portals.")
+ 
+         logger.info("Initiating concurrent scraping across %d targets with %d worker threads...", len(targets), self.max_workers)
+         results: List[Dict[str, Any]] = []
+--- a/backend/main.py
++++ b/backend/main.py
+@@ -13,7 +13,7 @@
+ from starlette.exceptions import HTTPException as StarletteHTTPException
+ from backend.config import config
+ from backend.utils.logger import logger
+-from backend.utils.exceptions import AuthenticationError, DatabaseError, ScrapingError
++from backend.utils.exceptions import AuthenticationError, DatabaseError, ScrapingError, GeolocationError
+ from backend.app.models.database import db
+ from backend.app.api.routes import api_router
+ from backend.app.services.access import (current_user, require_user, require_staff, require_superadmin,
+@@ -103,6 +103,11 @@
+     return JSONResponse({'detail':'The database operation could not be completed.'}, status_code=500)
+ 
+ 
++@app.exception_handler(GeolocationError)
++async def geolocation_error(request, exc):
++    return JSONResponse({'detail':str(exc)}, status_code=422)
++
++
+ @app.middleware('http')
+ async def privacy_headers_and_origin_check(request:Request, call_next):
+     # Browsers attach Origin/Referer to cross-origin form writes. Keep CLI clients
+@@ -155,8 +160,8 @@
+     if (lat is None) != (lon is None):
+         raise HTTPException(422, 'Provide both latitude and longitude.')
+     selected = district or config.DEFAULT_DISTRICT
+-    results = emergency_triage(lat,lon,selected,4,oxygen_only,ventilator_only)
+-    contacts = nearby_hospital_contacts(lat,lon,selected) if not results else []
++    results = emergency_triage(lat,lon,district,4,oxygen_only,ventilator_only)
++    contacts = nearby_hospital_contacts(lat,lon,district) if not results else []
+     return render(request,'emergency.html',districts=db.get_all_districts(),
+         current_lat=lat,current_lon=lon,location_accuracy=accuracy if lat is not None else None,selected_district=selected,
+         triage_results=results,nearby_contacts=contacts,
+--- a/frontend/static/js/emergency-location.js
++++ b/frontend/static/js/emergency-location.js
+@@ -17,7 +17,7 @@
+             3: 'Location is taking too long. Retry or choose a district below.'
+         };
+         message((reasons[code] || 'Location is unavailable in this browser. Retry or choose a district.') +
+-            ' Current results still use ' + (status()?.dataset.origin || 'the selected district centre') + '.');
++            ' Current results still use ' + (status()?.dataset.origin || 'the approximate district reference point') + '.');
+         idle();
+     }
+     window.detectEmergencyLocation = function () {
+--- a/frontend/static/js/emergency-nearby.js
++++ b/frontend/static/js/emergency-nearby.js
+@@ -16,6 +16,7 @@
+         let rows = [], shown = 0, busy = false, searchOrigin = null;
+         function idle() {
+             busy = false; retry.disabled = false; radius.disabled = false;
++            if (verified) verified.disabled = false;
+             retry.removeAttribute('aria-busy'); cancel.hidden = true;
+             retry.textContent = 'Refresh my location';
+         }
+@@ -90,6 +91,7 @@
+         function locate() {
+             if (busy) return;
+             clear(); busy = true; retry.disabled = true; radius.disabled = true;
++            if (verified) verified.disabled = true;
+             retry.setAttribute('aria-busy', 'true'); retry.textContent = 'Locating…'; cancel.hidden = false;
+             discovery.locate(Number(radius.value), verified ? verified.checked : true);
+         }
+--- a/frontend/static/js/lenis-init.js
++++ b/frontend/static/js/lenis-init.js
+@@ -28,6 +28,7 @@
+         orientation: 'vertical',
+         gestureOrientation: 'vertical',
+         smoothWheel: true,
++        allowNestedScroll: true,
+         wheelMultiplier: 0.95,
+         touchMultiplier: 1.5,
+         infinite: false
+--- a/frontend/templates/emergency.html
++++ b/frontend/templates/emergency.html
+@@ -21,18 +21,18 @@
+     <section class="emergency-filter-panel" aria-label="Search location and equipment">
+         <form method="GET" action="/emergency" id="emergencyFilterForm">
+             {% if current_lat is not none and current_lon is not none %}<input type="hidden" name="lat" value="{{ current_lat }}"><input type="hidden" name="lon" value="{{ current_lon }}">{% if location_accuracy is not none %}<input type="hidden" name="accuracy" value="{{ location_accuracy }}">{% endif %}{% endif %}
+-            <div class="emergency-location-row"><div class="emergency-location-info"><span class="care-icon">{{ icon('pin') }}</span><div><span class="care-eyebrow">SEARCHING NEAR</span><div id="geoStatus" role="status" aria-live="polite" aria-atomic="true" data-origin="{{ 'the previously acquired device location' if current_lat is not none else 'the centre of ' ~ selected_district }}">{% if current_lat is not none and current_lon is not none %}Device location: <strong>{{ "%.4f"|format(current_lat) }}, {{ "%.4f"|format(current_lon) }}</strong>{% if location_accuracy is not none %}<span> · Accuracy about {{ location_accuracy|round|int }} m{{ ' (approximate location)' if location_accuracy > 1000 else '' }}</span>{% endif %}{% else %}<strong>{{ selected_district }}</strong> district centre{% endif %}</div></div></div><label class="emergency-district" for="districtSelect">Or choose a district<select id="districtSelect" name="district" onchange="clearEmergencyCoordinates(this.form); this.form.requestSubmit()">{% for d in districts %}<option value="{{ d }}" {% if d|lower==selected_district|lower %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label></div>
++            <div class="emergency-location-row"><div class="emergency-location-info"><span class="care-icon">{{ icon('pin') }}</span><div><span class="care-eyebrow">SEARCHING NEAR</span><div id="geoStatus" role="status" aria-live="polite" aria-atomic="true" data-origin="{{ 'the previously acquired device location' if current_lat is not none else 'an approximate reference point in ' ~ selected_district }}">{% if current_lat is not none and current_lon is not none %}Device location: <strong>{{ "%.4f"|format(current_lat) }}, {{ "%.4f"|format(current_lon) }}</strong>{% if location_accuracy is not none %}<span> · Accuracy about {{ location_accuracy|round|int }} m{{ ' (approximate location)' if location_accuracy > 1000 else '' }}</span>{% endif %}{% else %}<strong>{{ selected_district }}</strong> · approximate district reference point{% endif %}</div></div></div><label class="emergency-district" for="districtSelect">Or choose a district<select id="districtSelect" name="district" onchange="clearEmergencyCoordinates(this.form); this.form.requestSubmit()">{% for d in districts %}<option value="{{ d }}" {% if d|lower==selected_district|lower %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></label></div>
+             <fieldset class="emergency-needs"><legend>Equipment needed</legend><label><input type="checkbox" name="oxygen_only" value="1" {% if oxygen_only %}checked{% endif %} onchange="this.form.requestSubmit()"><span>Oxygen</span></label><label><input type="checkbox" name="ventilator_only" value="1" {% if ventilator_only %}checked{% endif %} onchange="this.form.requestSubmit()"><span>Ventilator</span></label>{% if oxygen_only or ventilator_only %}<a href="/emergency?district={{ selected_district|urlencode }}{% if current_lat is not none %}&amp;lat={{ current_lat }}&amp;lon={{ current_lon }}{% if location_accuracy is not none %}&amp;accuracy={{ location_accuracy }}{% endif %}{% endif %}" class="emergency-reset">Reset Filters</a>{% endif %}</fieldset>
+         </form>
+     </section>
+-    <div class="emergency-search-note"><p>Distances are straight-line estimates from {{ 'your device location' if current_lat is not none else 'the district centre' }}. Times are rough estimates, not live traffic or ambulance arrival times.</p><a href="/map">Need another city? Explore India Map {{ icon('arrow') }}</a></div>
++    <div class="emergency-search-note"><p>Distances are straight-line estimates from {{ 'your device location' if current_lat is not none else 'the approximate district reference point' }}. Times are rough estimates, not live traffic or ambulance arrival times.</p><a href="/map">Need another city? Explore India Map {{ icon('arrow') }}</a></div>
+     <noscript><p>Enable JavaScript to use your device location. Choose a district and <button type="submit" form="emergencyFilterForm" class="btn btn-secondary">Apply filters</button>.</p></noscript>
+     <div id="emergency-results" data-availability-region="triage">
+         {% if triage_results %}<div class="care-section-heading"><div><span class="care-eyebrow">NEAR YOUR SELECTED LOCATION</span><h2>Matching ICU reports</h2></div><span class="care-meta">{{ triage_results|length }} {{ 'result' if triage_results|length==1 else 'results' }} · Call to confirm</span></div><div class="emergency-card-list">{% for item in triage_results %}{{ hospital_card(item) }}{% endfor %}</div>
+         {% else %}<div class="emergency-no-match"><span class="care-icon">{{ icon('clock') }}</span><div><h2>No recent matching bed reports</h2><p>This does not mean every hospital is full. Contact a hospital to check beds and equipment.</p></div></div>
+         {% if nearby_contacts %}<section class="nearby-contact-results" aria-label="Closest listed hospitals to contact"><div class="care-section-heading"><div><span class="care-eyebrow">CONTACT OPTIONS</span><h2>Closest listed hospitals to contact</h2></div></div><p class="care-intro">Distances use your selected location. These are contact options, not confirmed ICU matches.</p><div class="emergency-card-list">{% for item in nearby_contacts %}{{ hospital_card(item, true) }}{% endfor %}</div></section>{% endif %}{% endif %}
+     </div>
+-    <details class="emergency-help"><summary>How these results work</summary><p>This page searches HealthScout's reported-bed directory. Sample records are labelled, and missing or expired reports do not confirm availability. India Map provides a separate public location directory.</p><p>Location is requested only when you press Use my location. District search uses the district centre. Directions open an external map only when you choose them.</p></details>
++    <details class="emergency-help"><summary>How these results work</summary><p>This page searches HealthScout's reported-bed directory. Sample records are labelled, and missing or expired reports do not confirm availability. India Map provides a separate public location directory.</p><p>Location is requested only when you press Use my location. District search uses an approximate reference point, which may differ from your location. Directions open an external map only when you choose them.</p></details>
+ </div>
+ {% endif %}
+ {% endblock %}
+--- a/tests/emergency_nearby_test.cjs
++++ b/tests/emergency_nearby_test.cjs
+@@ -13,10 +13,11 @@
+     focus() { this.focused = true; }
+     scrollIntoView() { this.scrolled = true; }
+ }
+-const ids = ['emergency-live-search','emergencyLiveStatus','emergencyLiveRetry','emergencyLiveRadius','emergencyLiveCancel','emergencyLiveResults','emergencyLiveCards','emergencyLiveMore','emergencyLiveCount','emergencyLiveEmpty','emergencyLiveSource','emergencyLiveHeading'];
++const ids = ['emergency-live-search','emergencyLiveStatus','emergencyLiveRetry','emergencyLiveRadius','emergencyVerifiedOnly','emergencyLiveCancel','emergencyLiveResults','emergencyLiveCards','emergencyLiveMore','emergencyLiveCount','emergencyLiveEmpty','emergencyLiveSource','emergencyLiveHeading'];
+ const fixture = {hospitals: Array.from({length:8}, (_,i) => ({id:'node/'+(i+1),name:'Hospital '+i,distance_km:8-i,latitude:13,longitude:80,phone:'+914412345678'})),snapshot_date:'2026-10-25'};
+ function harness({response = fixture, denied = false, failed = false} = {}) {
+     const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
++    elements.emergencyVerifiedOnly.checked = true;
+     const positions = [], requests = [], stopped = [], events = {}, timers = new Map(); let nextTimer = 0;
+     const document = {getElementById:id => elements[id],createElement:tag => new Element(tag)};
+     const window = {isSecureContext:true, navigator:{geolocation:{watchPosition(ok, error, options) {positions.push({ok,error,options});return positions.length;}, clearWatch:id => stopped.push(id)}},
+@@ -27,13 +28,14 @@
+     return {elements,positions,requests,stopped,events,timers,position:async(index=0)=>{await positions[index].ok({coords:{latitude:13.0827,longitude:80.2707,accuracy:30}});await tick();}};
+ }
+ (async()=>{
+-    let h=harness();assert.equal(h.positions.length,1);assert.equal(h.positions[0].options.maximumAge,0);assert.ok(h.elements.emergencyLiveRetry.disabled);h.elements.emergencyLiveRetry.handlers.click();assert.equal(h.positions.length,1);checks++;
++    let h=harness();assert.equal(h.positions.length,1);assert.equal(h.positions[0].options.maximumAge,0);assert.ok(h.elements.emergencyLiveRetry.disabled);assert.ok(h.elements.emergencyVerifiedOnly.disabled);h.elements.emergencyLiveRetry.handlers.click();assert.equal(h.positions.length,1);checks++;
+     await h.position();assert.equal(h.requests[0].path,'/api/v1/india/nearby');assert.equal(h.requests[0].options.method,'POST');assert.equal(h.requests[0].options.credentials,'omit');assert.equal(h.requests[0].options.cache,'no-store');assert.deepEqual(JSON.parse(h.requests[0].options.body),{latitude:13.0827,longitude:80.2707,radius_km:10,verified_only:true});checks++;
+     const first=h.elements.emergencyLiveCards.children[0];assert.equal(first.children[0].children[1].children[0].textContent,'1.0 km');assert.equal(first.children[0].children[1].children[1].textContent,'Straight-line distance');assert.equal(first.children[0].children[1].children[2].textContent,'Calculate driving route below');const route=new URL(first.children[2].children[1].href);assert.equal(route.searchParams.get('travelmode'),'driving');assert.equal(route.searchParams.get('destination'),'13,80');assert.equal(route.searchParams.has('origin'),false);assert.match(first.children[1].textContent,/confirm beds/);assert.equal(h.elements.emergencyLiveCards.children.length,6);assert.ok(h.elements.emergencyLiveHeading.focused);assert.match(h.elements.emergencyLiveStatus.textContent,/30 m/);checks++;
+     h.elements.emergencyLiveMore.handlers.click();assert.equal(h.elements.emergencyLiveCards.children.length,8);assert.ok(h.elements.emergencyLiveMore.hidden);checks++;
+     h.elements.emergencyLiveRadius.value='20';h.elements.emergencyLiveRadius.handlers.change();assert.equal(h.elements.emergencyLiveCards.children.length,0);await h.position(1);assert.equal(JSON.parse(h.requests[1].options.body).radius_km,20);checks++;
++    assert.equal(h.elements.emergencyVerifiedOnly.disabled,false);h.elements.emergencyVerifiedOnly.checked=false;h.elements.emergencyVerifiedOnly.handlers.change();assert.ok(h.elements.emergencyVerifiedOnly.disabled);assert.equal(h.elements.emergencyLiveCards.children.length,0);await h.position(2);assert.equal(JSON.parse(h.requests[2].options.body).verified_only,false);assert.equal(h.elements.emergencyVerifiedOnly.disabled,false);checks++;
+     h=harness();h.positions[0].error({code:1});assert.match(h.elements.emergencyLiveStatus.textContent,/blocked/);assert.ok(h.elements.emergencyLiveResults.hidden);assert.ok(!h.elements.emergencyLiveRetry.disabled);assert.equal(h.requests.length,0);checks++;
+-    h=harness();h.elements.emergencyLiveCancel.handlers.click();await h.position();assert.equal(h.requests.length,0);assert.match(h.elements.emergencyLiveStatus.textContent,/cancelled/);checks++;
++    h=harness();h.elements.emergencyLiveCancel.handlers.click();await h.position();assert.equal(h.requests.length,0);assert.match(h.elements.emergencyLiveStatus.textContent,/cancelled/);assert.equal(h.elements.emergencyVerifiedOnly.disabled,false);checks++;
+     h=harness();h.events.pagehide();await h.position();assert.equal(h.requests.length,0);assert.ok(h.stopped.length);checks++;
+     h=harness();[...h.timers.values()][0]();await h.position();assert.equal(h.requests.length,0);assert.match(h.elements.emergencyLiveStatus.textContent,/timed out/);checks++;
+     h=harness({response:{hospitals:[],snapshot_date:'2026-10-25'}});await h.position();assert.ok(!h.elements.emergencyLiveEmpty.hidden);assert.ok(!h.elements.emergencyLiveResults.hidden);assert.equal(h.elements.emergencyLiveCards.children.length,0);checks++;
+--- /dev/null
++++ b/tests/nested_scroll_test.cjs
+@@ -0,0 +1,41 @@
++const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
++
++class Element {
++    constructor(overflowY='visible',height=200) {
++        const classes=new Set();
++        this.classList={add:x=>classes.add(x),remove:x=>classes.delete(x),[Symbol.iterator]:()=>classes[Symbol.iterator]()};
++        this.style={overflowY,overflowX:'visible',overscrollBehaviorY:'contain',overscrollBehaviorX:'auto'};
++        this.scrollHeight=height;this.clientHeight=200;this.scrollWidth=this.clientWidth=300;
++        this.scrollTop=this.scrollLeft=0;
++    }
++    addEventListener() {} removeEventListener() {} hasAttribute() {return false;}
++}
++class Window {addEventListener() {} removeEventListener() {}}
++const window=new Window();
++Object.assign(window,{scrollX:0,scrollY:0,innerWidth:800,innerHeight:600,
++    matchMedia:()=>({matches:false}),getComputedStyle:el=>el.style});
++const root=new Element('visible',4000);root.clientHeight=600;
++const document={documentElement:root,body:root,addEventListener(){}};
++const context={window,document,navigator:{userAgent:'test'},HTMLElement:Element,Window,
++    ResizeObserver:class{observe(){}disconnect(){}},requestAnimationFrame:()=>1,cancelAnimationFrame(){},setTimeout,clearTimeout,URL,Date};
++vm.createContext(context);
++for(const file of ['lenis.min.js','lenis-init.js']) {
++    vm.runInContext(fs.readFileSync(path.join(__dirname,'../frontend/static/js',file),'utf8'),context);
++}
++// Execute the shipped scroll handler, with the same overflow properties as dialogs and result panes.
++const content=new Element(),pane=new Element('auto',1800);
++function wheel(elements,deltaY) {
++    let prevented=false,scroll=null;
++    window.lenis.scrollTo=to=>{scroll=to;};
++    window.lenis.onVirtualScroll({deltaX:0,deltaY,event:{type:'wheel',cancelable:true,
++        composedPath:()=>elements,preventDefault(){prevented=true;}}});
++    return {prevented,scroll};
++}
++assert.deepEqual(wheel([content,pane,root],100),{prevented:false,scroll:null},
++    'Wheel input must remain native inside a scrollable dialog or result pane.');
++pane.scrollTop=pane.scrollHeight-pane.clientHeight;
++assert.deepEqual(wheel([content,pane,root],100),{prevented:false,scroll:null},
++    'A pane with overscroll containment must not scroll the page at its bottom edge.');
++assert.deepEqual(wheel([content,root],100),{prevented:true,scroll:100},
++    'Ordinary page scrolling should still use the smooth-scroll handler.');
++console.log('3 nested-scroll checks passed using the shipped Lenis bundle and initializer.');
+--- /dev/null
++++ b/tests/test_deployment_payload.py
+@@ -0,0 +1,44 @@
++"""Exercise the application with the files selected by the Dockerfile."""
++import os
++from pathlib import Path
++import shlex
++import shutil
++import subprocess
++import sys
++
++
++def test_docker_payload_starts_and_supports_local_demo_scraping(tmp_path):
++    root = Path(__file__).resolve().parents[1]
++    image = tmp_path / 'image'
++    image.mkdir()
++    for line in (root / 'Dockerfile').read_text().splitlines():
++        fields = shlex.split(line)
++        if not fields or fields[0] != 'COPY':
++            continue
++        source, destination = fields[1:]
++        source = root / source
++        target = image / destination
++        if source.is_dir():
++            shutil.copytree(source, target, ignore=shutil.ignore_patterns('__pycache__', '._*'))
++        else:
++            if destination.endswith('/'):
++                target /= source.name
++            target.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(source, target)
++    env = dict(os.environ, DB_FILENAME=str(tmp_path / 'runtime.db'),
++               DEMO_MODE='true', LOAD_OFFICIAL_HOSPITALS='true')
++    env.pop('PYTHONPATH', None)
++    result = subprocess.run([sys.executable, '-c', '''
++from fastapi.testclient import TestClient
++from backend.main import app
++from backend.app.models.database import db
++from backend.app.services.india_discovery import india_discovery
++from backend.app.services.scraper import scraper_service
++with TestClient(app) as client:
++    assert client.get('/health').status_code == 200
++    assert any(h.code.startswith('OFF-') for h in db.get_all_hospitals())
++    assert int(india_discovery.catalog_info()['hospital_count']) > 0
++    results = scraper_service.run_concurrent_scraping()
++    assert len(results) == 3 and all(r['status'] == 'SUCCESS' for r in results), results
++'''], cwd=image, env=env, capture_output=True, text=True, timeout=45)
++    assert result.returncode == 0, result.stderr
+--- a/tests/test_emergency_location.py
++++ b/tests/test_emergency_location.py
+@@ -33,3 +33,55 @@
+     assert soup.select_one('#emergencyGpsButton')
+     assert soup.select_one('#geoStatus')['role']=='status'
+     assert 'not live traffic' in soup.text
++
++
++def test_other_listed_district_uses_its_own_location(client):
++    with db.get_connection() as conn:
++        conn.execute("UPDATE hospitals SET district='Chennai', state='Tamil Nadu', latitude=13.0827, longitude=80.2707 WHERE id=1")
++    response = client.get('/api/v1/emergency?district=Chennai')
++    assert response.status_code == 200
++    rows = response.json()
++    assert rows[0]['hospital']['id'] == 1
++    assert rows[0]['distance_km'] == 0
++    origin = parse_qs(urlsplit(rows[0]['google_maps_url']).query)['origin'][0]
++    assert tuple(map(float, origin.split(','))) == pytest.approx((13.0827, 80.2707))
++    page = BeautifulSoup(client.get('/emergency?district=Chennai').text, 'html.parser')
++    assert 'approximate district reference point' in page.select_one('#geoStatus').text
++
++
++def test_other_district_contact_fallback_keeps_same_origin(client):
++    with db.get_connection() as conn:
++        conn.execute("UPDATE hospitals SET district='Chennai', state='Tamil Nadu', latitude=13.0827, longitude=80.2707 WHERE id=1")
++        conn.execute("UPDATE bed_status SET last_updated='2000-01-01T00:00:00+00:00'")
++    page = BeautifulSoup(client.get('/emergency?district=Chennai').text, 'html.parser')
++    card = page.select_one('.nearby-contact-card')
++    assert 'Chennai' in card.text and '0.0 km' in card.text
++    directions = card.select_one('a[href^="https://www.google.com/maps/dir/"]')['href']
++    assert parse_qs(urlsplit(directions).query)['origin'] == ['13.0827,80.2707']
++
++
++@pytest.mark.parametrize('path', ['/emergency', '/api/v1/emergency'])
++def test_unknown_district_does_not_silently_search_default_city(client, path):
++    response = client.get(path, params={'district': 'Unlisted district'})
++    assert response.status_code == 422
++    assert 'location' in response.json()['detail'].lower()
++    assert client.get(path, params={'district': 'Unlisted district', 'lat': 13.0827, 'lon': 80.2707}).status_code == 200
++
++
++@pytest.mark.parametrize('path', ['/emergency', '/api/v1/emergency'])
++def test_configured_default_coordinates_remain_available(client, monkeypatch, path):
++    from dataclasses import replace
++    from backend import main
++    from backend.app.services import haversine as geo
++    settings = replace(geo.config, DEFAULT_DISTRICT='Configured home region',
++                       DEFAULT_LATITUDE=13.0827, DEFAULT_LONGITUDE=80.2707)
++    monkeypatch.setattr(geo, 'config', settings)
++    monkeypatch.setattr(main, 'config', settings)
++    response = client.get(path)
++    assert response.status_code == 200
++    if path.startswith('/api/'):
++        directions = response.json()[0]['google_maps_url']
++    else:
++        page = BeautifulSoup(response.text, 'html.parser')
++        directions = page.select_one('a[href^="https://www.google.com/maps/dir/"]')['href']
++    assert parse_qs(urlsplit(directions).query)['origin'] == ['13.0827,80.2707']
+--- /dev/null
++++ b/tests/test_export_safety.py
+@@ -0,0 +1,26 @@
++"""Hospital export text must stay text when opened in a spreadsheet."""
++import csv
++import io
++
++import openpyxl
++
++from backend.app.models.database import db
++
++
++def test_public_hospital_exports_neutralize_formula_text(client):
++    with db.get_connection() as conn:
++        conn.execute("UPDATE hospitals SET name='=1+1',district='@SUM(1,2)' WHERE id=1")
++
++    response = client.get('/api/v1/export/csv')
++    assert response.status_code == 200
++    row = next(row for row in csv.DictReader(io.StringIO(response.text)) if row['Hospital ID'] == '1')
++    assert row['Name'] == "'=1+1"
++    assert row['District'] == "'@SUM(1,2)"
++
++    response = client.get('/api/v1/export/excel')
++    assert response.status_code == 200
++    workbook = openpyxl.load_workbook(io.BytesIO(response.content), data_only=False)
++    cells = next(row for row in workbook['Bed Census'].iter_rows(min_row=2) if row[0].value == 1)
++    assert cells[1].value == "'=1+1" and cells[1].data_type == 's'
++    assert cells[2].value == "'@SUM(1,2)" and cells[2].data_type == 's'
++    assert cells[0].data_type == 'n'
+--- /dev/null
++++ b/tests/test_scraper_identity.py
+@@ -0,0 +1,48 @@
++"""Local samples must never overwrite a registered hospital's census."""
++import pytest
++
++from backend.app.models.database import db
++from backend.app.services.scraper import HospitalScraper, ScrapeTarget
++from backend.config import config
++from backend.utils.exceptions import ScrapingError
++
++
++def test_default_scraper_resolves_demo_codes_instead_of_numeric_ids():
++    with db.get_connection() as conn:
++        conn.execute("UPDATE hospitals SET code='SYN-REGISTERED',name='Synthetic Registered Clinic' WHERE id=1")
++        conn.execute("UPDATE bed_status SET data_source='staff',available_icu_beds=1,available_general_beds=2 WHERE hospital_id=1")
++        demo_id = conn.execute("""INSERT INTO hospitals
++            (name,code,address,district,state,latitude,longitude,phone,emergency_phone,is_verified)
++            SELECT 'Synthetic Apollo Demo','APOLLO-JH',address,district,state,latitude,longitude,phone,emergency_phone,0
++            FROM hospitals WHERE id=1""").lastrowid
++        conn.execute("""INSERT INTO bed_status
++            (hospital_id,total_icu_beds,total_general_beds,data_source)
++            VALUES (?,45,350,'demo')""", (demo_id,))
++
++    results = HospitalScraper().run_concurrent_scraping()
++    assert {result['hospital_id'] for result in results} == {demo_id, 2, 6}
++    assert all(result['status'] == 'SUCCESS' for result in results)
++    with db.get_connection() as conn:
++        staff = conn.execute('SELECT data_source,available_icu_beds,available_general_beds FROM bed_status WHERE hospital_id=1').fetchone()
++        demo = conn.execute('SELECT available_icu_beds,available_general_beds FROM bed_status WHERE hospital_id=?', (demo_id,)).fetchone()
++    assert tuple(staff) == ('staff', 1, 2)
++    assert tuple(demo) == (15, 92)
++
++
++def test_custom_sample_target_cannot_replace_staff_report():
++    with db.get_connection() as conn:
++        conn.execute("UPDATE bed_status SET data_source='staff',available_icu_beds=1,available_general_beds=2 WHERE hospital_id=1")
++    target = ScrapeTarget(1, 'Synthetic Staff Clinic', str(config.DATA_DIR / 'mock_portals/apollo_hyd.html'), True)
++    result = HospitalScraper().scrape_single_target(target)
++    assert result['status'] == 'FAILED'
++    assert 'existing demo hospital records' in result['error']
++    with db.get_connection() as conn:
++        row = conn.execute('SELECT data_source,available_icu_beds,available_general_beds FROM bed_status WHERE hospital_id=1').fetchone()
++    assert tuple(row) == ('staff', 1, 2)
++
++
++def test_default_scraper_reports_missing_sample_records():
++    with db.get_connection() as conn:
++        conn.execute("UPDATE bed_status SET data_source='staff'")
++    with pytest.raises(ScrapingError, match='No matching demo hospitals'):
++        HospitalScraper().run_concurrent_scraping()

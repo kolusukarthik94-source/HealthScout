@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Review Hospital & Staff Applications{% endblock %}
+{% block content %}
+<div style="max-width:1000px;margin:1rem auto;">
+<a href="/admin" class="btn btn-secondary">← Staff portal</a>
+<h1 style="margin:1rem 0;">Hospital & Staff Applications</h1>
+<p style="color:var(--text-muted);margin-bottom:1rem;">Verify the hospital registration, location and applicant’s authority against official registry records and documented management authorization before approving. New hospital owners become managers. For additional staff, choose only the access their work requires.</p>
+{% if message %}<p role="status" style="padding:1rem;border:1px solid var(--border-color);">{{ message }}</p>{% endif %}
+{% for item in applications %}
+<article style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.5rem;margin:1rem 0;">
+<h2>#{{ item.id }} · {{ item.details.name or item.hospital_name }} · {{ item.status|capitalize }}</h2>
+<p>{{ item.kind|capitalize }} application · {{ item.created_at }} UTC</p>
+<p><strong>{{ item.full_name }}</strong> ({{ item.username }}) · {{ item.email }}</p>
+<dl style="margin:1rem 0;overflow-wrap:anywhere;">{% for key,value in item.details.items() %}<dt style="font-weight:700;">{{ key|replace('_',' ')|title }}</dt><dd style="margin-bottom:.5rem;">{{ value }}</dd>{% endfor %}</dl>
+{% if item.status == 'pending' %}
+<form method="post" action="/admin/registrations/{{ item.id }}/review">
+{% if item.kind == "staff" %}<label>Approved role<select name="staff_role" class="search-input"><option value="receptionist">Receptionist · appointments</option><option value="bed_operator">Bed operator · no patient list</option><option value="hospital_admin">Manager · all hospital operations</option></select></label>{% endif %}
+{% if item.kind == "hospital" %}
+{% include "_verification_evidence.html" %}
+<p>Confirm the hospital’s map location before approval.</p>
+<label for="review-lat-{{ item.id }}">Verified latitude</label>
+<input id="review-lat-{{ item.id }}" name="latitude" type="number" min="6" max="38" step="any" class="search-input" value="{{ item.details.get('latitude','') }}">
+<label for="review-lon-{{ item.id }}">Verified longitude</label>
+<input id="review-lon-{{ item.id }}" name="longitude" type="number" min="68" max="98" step="any" class="search-input" value="{{ item.details.get('longitude','') }}">
+{% endif %}
+<label for="note-{{ item.id }}">Review note (shared with the applicant)</label>
+<textarea id="note-{{ item.id }}" name="note" class="search-input" style="width:100%;margin:.5rem 0;" required minlength="5" maxlength="500"></textarea>
+<label style="display:block;margin:.5rem 0 1rem;"><input type="checkbox" name="verified" value="true"> I verified the hospital identity and this applicant’s authority.</label>
+{% if item.kind == "hospital" %}<button name="decision" value="approved" class="btn btn-primary">Approve staff access</button>{% else %}<p>Staff must match an uploaded roster and verify their email. Reject this older request so they can use the new flow.</p>{% endif %}
+<button name="decision" value="rejected" class="btn btn-secondary">Reject application</button>
+</form>
+{% else %}<p>{{ item.review_note }} · Reviewed {{ item.reviewed_at }}</p>{% endif %}
+</article>
+{% else %}<p>No applications yet.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Hospital Administration & Scraper Portal{% endblock %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <h1 style="font-size: 1.85rem; font-weight: 800;">Hospital Administration & Operations</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+                Manage bed availability, trigger multithreaded scraping tasks, and inspect audit logs.
+            </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            {% if current_user.role == 'superadmin' %}<a href="/settings" class="btn">⚙️ System Settings & Export</a><a href="/admin/registrations" class="btn">Hospital & Staff Applications</a>{% endif %}
+        </div>
+    </div>
+
+    <!-- Feedback message if any -->
+    {% if message %}
+        <div style="background: #DCFCE7; color: #166534; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-weight: 600;">
+            ✓ {{ message }}
+        </div>
+    {% endif %}
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <!-- 1. Live Bed Update Form -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">📝 Quick Bed Census Update</h2>
+            
+            <form method="POST" action="/admin/update-beds">
+                <div style="margin-bottom: 1rem;">
+                    <label for="census-hospital" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Select Hospital:</label>
+                    <select id="census-hospital" name="hospital_id" class="select-sm" style="width: 100%; padding: 0.5rem;" required>
+                        {% for h in hospitals %}
+                            <option value="{{ h.id }}">{{ h.name }} ({{ h.district }}) · Capacity: ICU {{ h.bed_status.total_icu_beds if h.bed_status else 0 }}, General {{ h.bed_status.total_general_beds if h.bed_status else 0 }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Available ICU Beds:</label>
+                        <input aria-label="Available ICU beds" type="number" name="available_icu" min="0" required class="search-input" style="width: 100%;" placeholder="E.g. 14">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Available General Beds:</label>
+                        <input aria-label="Available general beds" type="number" name="available_general" min="0" required class="search-input" style="width: 100%;" placeholder="E.g. 85">
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+                    <div><label for="census-oxygen">Oxygen available now</label><select id="census-oxygen" name="oxygen_available" class="select-sm" style="width:100%;" required><option value="">Choose</option><option value="true">Yes</option><option value="false">No</option></select></div>
+                    <div><label for="census-ventilator">Ventilator available now</label><select id="census-ventilator" name="ventilator_available" class="select-sm" style="width:100%;" required><option value="">Choose</option><option value="true">Yes</option><option value="false">No</option></select></div>
+                </div>
+                <details style="margin-bottom:1rem;"><summary>Change total capacity (only if it has changed)</summary>
+                    <label for="total-icu">Total ICU capacity</label><input id="total-icu" name="total_icu" type="number" min="0" max="100000" class="search-input" style="width:100%;" placeholder="Leave empty to keep existing capacity">
+                    <label for="total-general">Total general capacity</label><input id="total-general" name="total_general" type="number" min="0" max="100000" class="search-input" style="width:100%;" placeholder="Leave empty to keep existing capacity">
+                </details>
+                <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Enter a complete current report, including zero when full. Public pages refresh every 30 seconds. Reports expire after {{ config.BED_MAX_AGE_MINUTES }} minutes without a new update. Counts do not change automatically after admissions or appointment bookings.</p>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.6rem;">
+                    Update Bed Counts in Database
+                </button>
+            </form>
+        </div>
+
+        {% if current_user.role == 'superadmin' %}
+        <!-- 2. Web Scraper Orchestrator Card -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">🕷️ Multithreaded Scraper Dispatcher</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                    {% if config.DEMO_MODE %}Reads the three bundled sample portals concurrently and updates demonstration counts.{% else %}No live sources are configured by default. Configure verified sources before enabling imports.{% endif %}
+                </p>
+                <div style="background: var(--bg-main); padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.8rem; margin-bottom: 1.25rem;">
+                    ⚙️ Active ThreadPool Workers: <strong>{{ config.SCRAPER_MAX_WORKERS }}</strong><br>
+                    🛡️ Exception Handling: <strong>Validated counts and audit logging</strong>
+                </div>
+            </div>
+
+            {% if config.DEMO_MODE %}
+            <form id="scraperForm" method="POST" action="/admin/trigger-scrape" onsubmit="return handleScraperSubmit(event);">
+                <button type="submit" id="scraperSubmitBtn" class="btn btn-emergency" style="width: 100%; padding: 0.75rem; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                    <span>⚡</span> <span>Import Sample Bed Reports</span>
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Scrape Audit Logs Table -->
+    {% if current_user.role == 'superadmin' %}
+    <div style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">
+            📊 Web Scraper Execution Audit Trail (Recent 15 Runs)
+        </h2>
+        
+        <div class="data-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Hospital Name</th>
+                        <th>Status</th>
+                        <th>ICU Beds Found</th>
+                        <th>Latency</th>
+                        <th>Error Diagnostic</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in scrape_logs %}
+                        <tr>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">{{ log.timestamp }}</td>
+                            <td><strong>{{ log.hospital_name }}</strong></td>
+                            <td>
+                                <span style="font-weight: 700; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; {% if log.status == 'SUCCESS' %}background: #DCFCE7; color: #166534;{% else %}background: #FEE2E2; color: #991B1B;{% endif %}">
+                                    {{ log.status }}
+                                </span>
+                            </td>
+                            <td><strong>{{ log.beds_extracted }}</strong></td>
+                            <td>{{ log.duration_ms }} ms</td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">
+                                {{ log.error_message if log.error_message else 'None (Clean Parse)' }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                No recent scraping runs recorded. Click "Dispatch Multithreaded Scraper" above to execute.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% endif %}
+    <!-- Patient Consultation Bookings Table -->
+    <div style="margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 700;">
+                🏥 Recent Patient Consultation Bookings ({{ appointments|length }})
+            </h2>
+            <a href="/api/v1/export/appointments/csv" class="btn select-sm" style="font-size: 0.8rem; text-decoration: none;">📥 Export Bookings CSV</a>
+        </div>
+        
+        <div class="data-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Token ID</th>
+                        <th>Hospital</th>
+                        <th>Patient Details</th>
+                        <th>Consulting Specialist</th>
+                        <th>Date & Time Slot</th>
+                        <th>Chief Complaint</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in appointments %}
+                        <tr>
+                            <td><strong>#{{ app.id }}</strong></td>
+                            <td>{{ app.hospital_name }}</td>
+                            <td>
+                                <strong>{{ app.patient_name }}</strong><br>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">📞 {{ app.patient_phone }}</span>
+                                {% if app.patient_email %}<br><span style="font-size: 0.75rem; color: var(--text-muted);">✉️ {{ app.patient_email }}</span>{% endif %}
+                            </td>
+                            <td>
+                                <strong>{{ app.doctor_name }}</strong><br>
+                                <span style="background: var(--primary-light); color: var(--primary); padding: 0.15rem 0.4rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;">{{ app.specialty }}</span>
+                            </td>
+                            <td>
+                                <strong>{{ app.appointment_date }}</strong><br>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">🕒 {{ app.time_slot }}</span>
+                            </td>
+                            <td style="font-size: 0.85rem; max-width: 240px;">
+                                {{ app.reason }}
+                            </td>
+                            <td>
+                                <span style="background: #DCFCE7; color: #166534; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700;">
+                                    {{ app.status.value|upper }}
+                                </span>
+                                {% if app.status.value in ['pending', 'confirmed'] %}
+                                <form method="POST" action="/admin/appointments/{{ app.id }}/status" style="margin-top: 0.5rem;">
+                                    <label class="sr-only" for="appointment-status-{{ app.id }}">New appointment status</label>
+                                    <select id="appointment-status-{{ app.id }}" name="status" class="select-sm" required>
+                                        {% if app.status.value == 'pending' %}<option value="confirmed">Confirm</option>{% endif %}
+                                        {% if app.status.value == 'confirmed' %}<option value="completed">Mark completed</option>{% endif %}
+                                        <option value="cancelled">Cancel</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                No appointments registered yet. Outpatient appointments booked by citizens will appear in this audit log.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function handleScraperSubmit(e) {
+    if (!confirm("Import the three bundled sample reports? This updates demonstration bed counts.")) {
+        e.preventDefault();
+        return false;
+    }
+    const btn = document.getElementById("scraperSubmitBtn");
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Importing sample reports...';
+        btn.style.opacity = '0.7';
+    }
+    return true;
+}
+</script>
+{% endblock %}

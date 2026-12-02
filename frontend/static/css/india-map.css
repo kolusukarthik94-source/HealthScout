@@ -1,0 +1,72 @@
+.india-intro {display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin:1.5rem 0;}
+.india-intro h1 {font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.2;margin:.3rem 0 .6rem;}
+.india-intro p {color:var(--text-muted);}
+.india-intro .india-eyebrow {font-size:.75rem;font-weight:800;letter-spacing:.13em;color:var(--primary);}
+.india-tabs {display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem;}
+.india-search {background:var(--bg-card);padding:1.2rem;border:1px solid var(--border-color);border-radius:var(--radius-md);display:grid;grid-template-columns:1.3fr 1.5fr 1fr auto;gap:1rem;align-items:end;}
+.india-search label {display:block;font-weight:700;font-size:.85rem;margin-bottom:.45rem;}
+.india-search select,.india-search input {width:100%;min-width:0;min-height:46px;}
+.india-search .btn {min-height:46px;}
+.india-search button:disabled {opacity:.65;cursor:wait;}
+.india-choices {border:1px solid var(--primary);border-radius:var(--radius-md);padding:1rem;margin-top:1rem;}
+.india-choices p {margin-bottom:.75rem;}
+.india-choices button {margin:0 .5rem .5rem 0;text-align:left;white-space:normal;}
+.india-notice {background:var(--bg-card);border-left:4px solid #ba7b19;padding:.8rem 1rem;margin-top:1rem;font-size:.85rem;line-height:1.6;}
+.india-status {margin:1rem 0;min-height:1.5rem;color:var(--text-muted);font-size:.9rem;}
+.india-status.is-error {color:var(--emergency);font-weight:700;}
+.india-workspace {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:1rem;align-items:stretch;}
+.india-map-panel,.india-results-panel {border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card);overflow:hidden;min-width:0;}
+.india-map-toolbar,.india-results-heading {display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;min-height:62px;border-bottom:1px solid var(--border-color);}
+.india-map-toolbar strong {line-height:1.3;}
+#india-map {height:490px;background:#e7efea;z-index:1;}
+.india-results-heading h2 {font-size:1.05rem;}
+#india-count {border-radius:999px;background:var(--primary-light);color:var(--primary);padding:.2rem .6rem;font-weight:800;}
+.india-results {height:530px;overflow:auto;overscroll-behavior:contain;}
+.india-result {padding:1rem;border-bottom:1px solid var(--border-color);}
+.india-result.is-selected {background:var(--primary-light);box-shadow:inset 4px 0 var(--primary);}
+.india-result-title {display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.5rem;}
+.india-result-title button {background:none;border:none;color:var(--text-main);font:inherit;font-size:1rem;font-weight:800;text-align:left;cursor:pointer;line-height:1.4;padding:0;}
+.india-number {display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;color:#fff;background:#176e93;font-weight:800;font-size:.8rem;flex-shrink:0;}
+.india-result p {font-size:.84rem;color:var(--text-muted);line-height:1.55;margin:.35rem 0;overflow-wrap:anywhere;}
+.india-result .india-bed-label {color:var(--text-main);font-weight:600;}
+.india-result-links {display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.65rem;font-size:.8rem;}
+.india-result-links a,.india-result-links button {color:var(--primary);font-weight:700;}
+.india-result-links button {background:none;border:0;cursor:pointer;font:inherit;font-weight:700;}
+.india-empty {padding:2rem 1.25rem;color:var(--text-muted);line-height:1.7;}
+.india-legend {display:flex;flex-wrap:wrap;gap:1rem;padding:.75rem 1rem;font-size:.75rem;color:var(--text-muted);}
+.india-dot {display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.3rem;}
+.public-dot {background:#176e93;}.sample-dot {background:#a16817;}
+.india-map-note {font-size:.8rem;padding:.7rem 1rem;background:var(--bg-subtle);}
+.india-coverage {margin:1.25rem 0;font-size:.85rem;color:var(--text-muted);line-height:1.7;}
+.india-coverage summary {cursor:pointer;font-weight:700;color:var(--text-main);}
+.india-coverage p {margin:.7rem 0;}
+.india-pin {border:0;background:transparent;}
+.india-pin span {display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid white;background:#176e93;color:white;font-size:12px;font-weight:800;box-shadow:0 1px 6px #0006;}
+.india-pin.sample span {background:#a16817;}
+.india-popup strong {display:block;margin-bottom:.35rem;font-size:14px;}
+.india-popup p {margin:.3rem 0;}
+.leaflet-container .leaflet-popup-content {min-width:180px;max-width:260px;}
+.leaflet-container .leaflet-control-attribution a {color:#12638a;}
+[hidden] {display:none !important;}
+@media(max-width:1000px) {.india-search {grid-template-columns:1fr 1fr;}.india-workspace {grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);}}
+@media(max-width:760px) {.india-intro {align-items:flex-start;flex-direction:column;}.india-workspace {grid-template-columns:1fr;}#india-map {height:350px;}.india-results {height:auto;max-height:650px;}.india-search {gap:.75rem;padding:1rem;}}
+@media(max-width:460px) {.india-search {grid-template-columns:1fr;}.india-tabs .btn {flex:1;font-size:.8rem;}.india-map-toolbar {font-size:.85rem;}}
+
+/* Compact attribution stays visible and keyboard accessible over map tiles. */
+#india-map .leaflet-control-attribution {
+    font-size: 10px;
+    line-height: 1.4;
+    padding: 0 4px;
+    color: var(--text-muted);
+    background: var(--bg-card);
+}
+#india-map .leaflet-control-attribution a {
+    color: inherit;
+    font-weight: 400;
+    text-decoration: none;
+}
+#india-map .leaflet-control-attribution a:hover,
+#india-map .leaflet-control-attribution a:focus-visible {
+    color: var(--text-main);
+    text-decoration: underline;
+}

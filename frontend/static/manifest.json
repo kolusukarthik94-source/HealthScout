@@ -1,0 +1,24 @@
+{
+  "name": "HealthScout - Regional Hospital & Bed Status Guide",
+  "short_name": "HealthScout",
+  "description": "Hospital directory, reported bed counts and appointment requests. Demo data is labeled in the application.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5F6",
+  "theme_color": "#B91C38",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23B91C38'/><path d='M78 36h36v42h42v36h-42v42H78v-42H36V78h42z' fill='white'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%23B91C38'/><path d='M208 96h96v112h112v96H304v112h-96V304H96v-96h112z' fill='white'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

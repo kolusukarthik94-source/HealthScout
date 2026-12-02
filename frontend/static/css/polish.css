@@ -1,0 +1,111 @@
+/* Supplemental interaction layer: keep the original layout, palette and assets. */
+:root {
+    --motion-fast: 150ms;
+    --motion-normal: 220ms;
+    --motion-ease: cubic-bezier(.2, .7, .2, 1);
+    --focus-ring: var(--primary);
+    --shadow-interactive: 0 6px 18px rgba(5, 122, 85, .12);
+    --warning: var(--accent-amber);
+    --bg-surface: var(--bg-card);
+}
+[data-theme="dark"] { --focus-ring: #6EE7B7; --shadow-interactive: 0 6px 18px #0004; }
+
+/* Focus is visible on keyboard, including links and native disclosures. */
+.hs-polished :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+.hs-polished :where(.btn, .specialty-icon-btn, .nav-link, .ops-tabs a, .mobile-drawer a, .helpline-chip, .ops-pill, .scheme-tag, .filter-active) {
+    transition: transform var(--motion-fast) var(--motion-ease), color var(--motion-fast) ease,
+        background-color var(--motion-normal) ease, border-color var(--motion-normal) ease,
+        box-shadow var(--motion-normal) ease;
+}
+.hs-polished :where(.hosp-card, .triage-card, .ops-card, .india-result) {
+    transition: transform var(--motion-normal) var(--motion-ease), border-color var(--motion-normal) ease,
+        box-shadow var(--motion-normal) ease;
+}
+.hs-polished :where(.btn, button):disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+.hs-polished .btn:active:not(:disabled) { transform: translateY(1px); }
+.hs-polished .theme-toggle-btn:hover { transform: none; } /* Keep icon size and shape. */
+.hs-polished :where(.hosp-card, .triage-card, .ops-card, .india-result):focus-within {
+    border-color: var(--primary);
+}
+.hs-polished .nav-link { position: relative; }
+.hs-polished .nav-menu { min-width: 0; flex-wrap: wrap; column-gap: .25rem; row-gap: .75rem; }
+.hs-polished .nav-tools { flex-shrink: 0; }
+.hs-polished .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto .75rem .18rem;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-normal) var(--motion-ease);
+}
+.hs-polished .nav-link:is(.active, :focus-visible)::after { transform: scaleX(1); }
+.hs-polished .mobile-drawer .active-mobile {
+    box-shadow: inset 3px 0 var(--primary);
+    background: var(--primary-light);
+}
+.hs-polished :where(.specialty-icon-btn.active, [data-filter-specialty][aria-pressed="true"]) {
+    box-shadow: inset 0 -3px var(--primary-border);
+}
+.hs-polished .data-table tbody tr { transition: background-color var(--motion-fast) ease; }
+.hs-polished .data-table tbody tr:focus-within { background: var(--primary-light); }
+.hs-polished .ops-slot-grid input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.hs-polished :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--primary); }
+.hs-polished .ops-doctor[open], .hs-polished details:focus-within { border-color: var(--primary-border); }
+.hs-polished .toast { transition: opacity var(--motion-normal) ease; }
+.hs-polished .toast-container { max-width: calc(100vw - 2rem); }
+.hs-polished .modal-dialog { overscroll-behavior: contain; }
+.hs-polished .modal-overlay.active .modal-dialog,
+.hs-polished .mobile-drawer.active { animation: hs-enter var(--motion-normal) var(--motion-ease); }
+@keyframes hs-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Functional filter helpers supplement the existing controls. */
+.filter-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: .75rem 0 1rem; }
+.filter-tools label { display: block; font-size: .9rem; font-weight: 600; min-width: 0; }
+.filter-tools label > span { display: block; margin-bottom: .4rem; }
+.filter-search { flex: 1 1 220px; }
+.filter-tools input[type="search"] { width: 100%; min-height: 48px; padding: .75rem 1rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-main); font: inherit; }
+.filter-count, .filter-note { font-size: .85rem; color: var(--text-muted); margin: .4rem 0; }
+.filter-count { align-self: center; }
+.filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: -1rem 0 1.5rem; font-size: .8rem; }
+.filter-active { background: var(--primary-light); color: var(--primary-text); border: 1px solid var(--primary-border); border-radius: var(--radius-full); padding: .3rem .7rem; overflow-wrap: anywhere; }
+.hs-polished form[aria-busy="true"] { cursor: progress; }
+.hs-polished form[aria-busy="true"] button[type="submit"] { box-shadow: inset 0 -3px var(--primary-border); }
+.hs-polished .filter-tools[hidden], .hs-polished .doctor-row[hidden] { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+    .hs-polished .btn:hover:not(:disabled):not(.theme-toggle-btn):not(.pulse-danger) { transform: translateY(-1px); box-shadow: var(--shadow-interactive); }
+    .hs-polished :where(.hosp-card, .triage-card, .india-result):hover { transform: translateY(-2px); box-shadow: var(--shadow-interactive); border-color: var(--primary-border); }
+    .hs-polished .ops-card:hover { box-shadow: var(--shadow-interactive); }
+    .hs-polished .nav-link:hover::after { transform: scaleX(1); }
+    .hs-polished :where(.ops-tabs a, .mobile-drawer a, .helpline-chip):hover { background: var(--primary-light); }
+}
+@media (max-width: 600px) {
+    .hs-polished .active-booking-actions { flex-wrap: wrap; min-width: 0; }
+    .hs-polished .filter-tools > label { flex: 1 1 100%; }
+    .hs-polished .filter-count { flex-basis: 100%; }
+    .hs-polished .modal-dialog { max-height: calc(100dvh - 2rem); padding: 1.25rem 1rem; }
+    .hs-polished .modal-dialog form > div:last-child { flex-wrap: wrap; }
+    .hs-polished .modal-dialog form > div:last-child > button { flex: 1 1 130px; }
+    .hs-polished :where(.hosp-name, .india-result-title, .ops-section-title, .ops-booking p) { overflow-wrap: anywhere; }
+    .hs-polished .data-table-container { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hs-polished *, .hs-polished *::before, .hs-polished *::after {
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}

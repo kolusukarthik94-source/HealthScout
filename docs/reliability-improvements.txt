@@ -1,0 +1,23 @@
+HealthScout reliability improvements — 3 November 2026
+
+AVAILABLE NOW
+Account security (/account): signed-in patients and staff can generate a single-use recovery code after confirming their current password. Only its SHA-256 digest is saved. A replacement invalidates the prior code. The code is shown once, never emailed or stored in browser storage. Store it in a password manager. Username plus code allows password reset; reset invalidates all account sessions. A code must be created before the password is lost.
+Forgot password links on both login pages open /recover-account. Existing accounts remain unchanged until their owner enables recovery. Email ownership is not verified by this feature.
+Emergency search has a city form beside device GPS. City results describe distance from the selected city centre. Device GPS and driving directions remain distinct.
+Patient progress explicitly distinguishes a pending request from a confirmed appointment and identifies who must act before the hold deadline.
+The hospital overview highlights missing/stale bed reports and pending appointment requests, scoped to the staff member's permissions. Reminders refresh with the existing live page and link to the relevant action.
+Mobile Account access is in the navigation drawer. Authentication controls wrap on narrow screens.
+
+DEPLOYMENT CHECK
+Run from the project folder using the project Python environment:
+python scripts/check_deployment.py --env-file .env --database data/healthscout.db
+This command is read-only, does not print secrets, and returns failure for unsafe deployment settings or failed database checks. It does not certify security, secret randomness, external TLS, or load capacity. It cannot establish hospital partnerships or data-feed reliability.
+
+BACKUPS AND UPGRADE
+The recovery_codes table is an additive migration on next startup; existing accounts and appointments are preserved. Full exports exclude sessions and recovery codes. Restore also clears recovery codes, including codes present in uploaded files. Before upgrading a real installation, keep a secure copy of its existing database. After upgrading, create a new application backup. The restore tool requires an identical application schema; older backups need the matching previous application version. Never put database backups or recovery codes in a public project submission.
+
+EXTERNAL WORK STILL REQUIRED
+Email verification, email/SMS delivery, production HTTPS, reverse-proxy rate limiting, encrypted off-device backups, real hospital onboarding, and live operational feeds need external configuration and responsible operators. No provider credentials, messages, deployment, or partnerships were created. Directory coverage remains curated and incomplete.
+
+VALIDATION
+Synthetic accounts, recovery, patient booking, staff confirmation, city search, and new reminders were exercised in the browser. Main patient/admin pages and phone-width layouts were inspected. Python security tests cover code rotation, hashing, inactive accounts, cross-account denial, concurrent redemption, session revocation and backup/restore handling. Existing records on the USB were not used as test data.

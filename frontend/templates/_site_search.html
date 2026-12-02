@@ -1,0 +1,36 @@
+{% if active_page == 'map' %}
+<section class="site-search search-map" aria-label="Search HealthScout">
+    <div class="search-heading"><span class="search-eyebrow">HEALTHSCOUT · INDIA MAP</span><h2>Search hospitals across India</h2><p>Choose a city, then explore hospital locations around it.</p></div>
+    {% include "_map_search.html" %}
+</section>
+{% elif staff_workspace and tab|default('') == 'appointments' %}
+<section class="site-search search-workspace" aria-label="Search hospital appointments">
+    <form data-local-booking-search role="search" aria-label="Find hospital bookings">
+        <label for="appointmentSearch" data-i18n="findBooking">Find a booking in this hospital</label>
+        <div class="site-search-controls"><input id="appointmentSearch" type="search" autocomplete="off" placeholder="Name, doctor or booking number" data-i18n-placeholder="bookingSearchPlaceholder"><button type="submit" class="btn btn-primary" data-i18n="search">Search</button></div>
+        <p>Private to your hospital workspace. Use status and date below to refine the list.</p>
+    </form>
+</section>
+{% else %}
+<section class="site-search main-search" aria-label="Search HealthScout">
+    <form id="{{ 'routineFilters' if request.url.path == '/routine' else 'healthscout-search-form' }}" method="get" action="/routine" role="search" aria-label="Find hospitals and doctors" data-main-search>
+        <div class="search-heading{{ ' sr-only' if active_page == 'home' or care_page }}"><span class="search-eyebrow">HOSPITALS · DOCTORS · CITIES</span><label for="healthscout-search">Search HealthScout</label></div>
+        <div class="search-input-area">
+            <div class="site-search-controls">
+                <input id="healthscout-search" type="search" name="q" class="search-input" maxlength="100" autocomplete="off"
+                    value="{{ search_query or '' }}" placeholder="Hospital, doctor, specialty, city or state"
+                    aria-describedby="healthscout-search-help" {% if request.url.path != '/routine' %}required{% endif %}>
+                <button type="button" id="voiceSearchBtn" aria-label="Search by voice" onclick="startVoiceSearch()" title="Speak in Telugu, Hindi or English (వాయిస్ సెర్చ్)">{{ icon('mic') }}</button>
+                <button type="submit" class="btn btn-primary" data-i18n="search">Search</button>
+            </div>
+            <div id="searchSuggestions" class="search-suggestions" hidden>
+                <div id="searchSuggestionList" role="listbox" aria-label="Search suggestions"></div>
+                <p id="searchSuggestionMessage"></p>
+            </div>
+        </div>
+        <p id="healthscout-search-help"{% if active_page == 'home' or care_page %} class="sr-only"{% endif %}>Find registered hospitals and doctors. Matching cities also link to <a href="/map" data-i18n="navMap">India Map</a>.</p>
+        <p id="searchLiveStatus" class="sr-only" role="status" aria-live="polite"></p>
+        {% if request.url.path == '/routine' %}{% include "_search_filters.html" %}{% endif %}
+    </form>
+</section>
+{% endif %}

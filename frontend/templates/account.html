@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Account security · HealthScout{% endblock %}
+{% block content %}
+<section class="ops-shell ops-narrow">
+<header class="ops-section-title"><div><p class="ops-eyebrow">YOUR ACCOUNT</p><h1>Account security</h1><p>Signed in as {{ current_user.username }}</p></div><a href="/" class="btn btn-secondary">Back to home</a></header>
+{% if error %}<p class="ops-feedback error" role="alert">{{ error }}</p>{% endif %}
+<article class="ops-card"><h2>Recover access to your account</h2><p>Save a recovery code now so you can reset a forgotten password. It works without email or SMS.</p>
+{% if code %}<div class="ops-feedback success" role="status">Your new recovery code is ready. Any previous code no longer works.</div><label for="savedRecoveryCode">Save this code in your password manager or another secure place</label><input id="savedRecoveryCode" value="{{ code }}" readonly autocomplete="off" spellcheck="false" aria-describedby="recoveryCodeHint"><p id="recoveryCodeHint">Shown only on this page. Anyone with this code and your username can reset your password. It can be used once. Do not share it with hospital staff.</p>
+{% elif enabled %}<p class="ops-feedback success">A recovery code is set up. If you lost it, generate a replacement below.</p>{% elif enabled is not none %}<p>No recovery code is set up yet.</p>{% endif %}
+<form method="post" action="/account/recovery-code"><label for="accountPassword">Current password</label><input id="accountPassword" type="password" name="password" autocomplete="current-password" maxlength="128" required><button type="submit" class="btn btn-primary">Generate a new recovery code</button></form>
+<p class="ops-form-note">Generating a new code invalidates the previous one. Restoring a database backup also clears recovery codes.</p></article>
+</section>
+{% endblock %}

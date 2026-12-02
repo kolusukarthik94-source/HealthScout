@@ -1,0 +1,51 @@
+/* Shared by the connected app and the independently cached offline directory. */
+:root {
+    --hs-page: #fffaf0;
+    --hs-surface: #ffffff;
+    --hs-ink: #1e293b;
+    --hs-muted: #526174;
+    --hs-line: #d7e0e7;
+    --hs-control-border: #7b8999;
+    --hs-action: #1e4b69;
+    --hs-tint: #e8f1f7;
+    --hs-focus: #236782;
+    --hs-wine: #1e3a5f;
+    --hs-wine-deep: #000033;
+    --hs-gold: #fff4c4;
+    --hs-gradient-horizon: linear-gradient(135deg,#000033 0%,#1e3a5f 20%,#6b8a9e 40%,#d4c891 60%,#f4a857 80%,#6b3410 100%);
+    --hs-gradient-spectrum: linear-gradient(90deg,#fff4c4 0%,#ffd06b 14%,#ff4d1a 30%,#8b0000 48%,#1a0000 65%,#002f2a 82%,#0d9c7e 100%);
+    --hs-page-gradient: linear-gradient(135deg,#fffaf0 0%,#fef6e7 25%,#f0f7ff 50%,#e7f3fc 75%,#fffaf0 100%);
+    --hs-panel-gradient: linear-gradient(#08162999,#08162999),var(--hs-gradient-horizon);
+    --hs-button-gradient: linear-gradient(#081629b3,#081629b3),var(--hs-gradient-spectrum);
+    --hs-button-hover: linear-gradient(#081629b3,#081629b3),var(--hs-gradient-horizon);
+    --hs-heading-gradient: linear-gradient(110deg,#1e3a5f 0%,#934515 48%,#006354 100%);
+    --hs-glass: #ffffffed;
+    --hs-shadow: #1e3a5f12;
+    --hs-space-1: 4px;
+    --hs-space-2: 8px;
+    --hs-space-3: 12px;
+    --hs-space-4: 16px;
+    --hs-space-6: 24px;
+    --hs-space-8: 32px;
+    --hs-space-12: 48px;
+    --hs-radius-control: 10px;
+    --hs-radius-card: 16px;
+    --hs-motion-fast: 140ms;
+    --hs-motion-enter: 240ms;
+    --hs-ease: cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"] {
+    --hs-page-gradient: linear-gradient(135deg,#101923 0%,#142b3c 50%,#26231f 100%);
+    --hs-heading-gradient: linear-gradient(110deg,#fff4c4 0%,#ffbd80 48%,#81d8c7 100%);
+    --hs-glass: #192735ed;
+    --hs-shadow: #00000026;
+    --hs-page: #101923;
+    --hs-surface: #192735;
+    --hs-ink: #f5f3e9;
+    --hs-muted: #c2cdd8;
+    --hs-line: #34495c;
+    --hs-control-border: #8199af;
+    --hs-action: #9fdcd3;
+    --hs-tint: #233e4b;
+    --hs-focus: #ffd06b;
+}

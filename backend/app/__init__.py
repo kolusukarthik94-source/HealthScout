@@ -1,0 +1,1 @@
+"""HealthScout backend app package."""

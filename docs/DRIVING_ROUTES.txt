@@ -1,0 +1,18 @@
+HealthScout in-app driving routes — 29 October 2026
+
+Emergency GPS results and MediMitra hospital results now include Calculate driving route. It shows road kilometres and estimated minutes directly in the hospital card. Search radius and initial ordering remain based on straight-line distance (2–50 km); a driving route can be longer than the selected radius.
+
+Provider: FOSSGIS OSRM using OpenStreetMap roads. This is free public routing, without live traffic, not Google Maps. Travel times are estimates, not guaranteed arrival times. Route choice and timing may differ from Google. Pins may be approximate campus locations rather than entrances; routing connects to nearby mapped roads and warns if a supplied pin is over 100 m from that connection. Confirm the actual hospital entrance.
+
+Privacy: No route request occurs until Calculate is clicked. Only origin and destination coordinates are sent through a local POST to the fixed provider endpoint; no account, patient, booking or voice content is included. HealthScout does not persist them, cache the response, or put them in its URL. The external provider logs requests as disclosed before the button. Routing & privacy links are shown beside the result. Location coordinates remain in page memory for the displayed search. Refresh your location before routing if you have moved.
+
+Internet is required for driving calculations. Offline, timeout, no-route, malformed-provider and rate-limit errors display a retry message, never a substituted straight-line ETA. Existing offline directory remains available; MediMitra voice settings were not changed.
+
+Public service limit: at most one outgoing routing request every 1.1 seconds per server process. This desktop launcher runs one process. The public service has no availability guarantee; deploy a self-hosted/dedicated routing service and shared rate limiter before multi-worker or heavy public deployment.
+
+Verified: 8 Python tests for unit conversion, input validation, timeout, malformed/no-route replies, no-store response and rate limiting. JavaScript checks cover deliberate click, body-only coordinates, no credentials, correct units, error/retry, and existing emergency/GPS/assistant privacy behavior. A live public-coordinate test from Vijayawada city centre to the saved AIIMS Mangalagiri campus pin returned 14.02 km / 16 minutes. That is a synthetic public starting point, NOT the user's location or their reported 8.8 km route.
+
+Sources:
+https://routing.openstreetmap.de/about.html
+https://project-osrm.org/docs/v5.24.0/api/
+https://www.openstreetmap.org/copyright

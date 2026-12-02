@@ -1,0 +1,16 @@
+HEALTHSCOUT: HOSPITAL SEARCH AND DATA SOURCES
+
+Normal patient searches include official-source hospitals and identity-reviewed hospital registrations. See OFFICIAL_HOSPITAL_SOURCES.txt for the expanded all-state directory and their source links.
+The superadmin must independently check the hospital registration, location and applicant authority before approval. Identity approval is not accreditation, a clinical-quality rating, or a guarantee of care.
+
+Nearby search ranks reviewed identities first, then straight-line distance, then listed specialties/currently reported equipment when distances tie. Unsupported star ratings are hidden. This project has no independently validated quality-ranking provider.
+
+Live GPS: Emergency search at the top of sign-in/home opens the live-location page. Its Use my live location button requests a fresh location. Radius choices run from 2 to 50 km; the server also accepts any whole-number radius in that range. Distance is straight-line. Travel time is a rough estimate, not a route or live traffic prediction.
+
+Across India: city centres use the included GeoNames catalogue. Public hospital locations come from the included OpenStreetMap/Healthsites snapshot and appear only if the user explicitly unchecks Identity-reviewed hospitals only. These are unreviewed locations, not verified clinical recommendations. Empty reviewed results do not mean no hospitals exist. Data sources and snapshot dates appear on the map.
+
+The database has 10 classroom sample records plus 83 real hospital identities from official sources across all 28 states and 8 union territories. Imported listings do not imply an approved staff account or live operational data. Samples stay available to staff for classroom history but are excluded from normal patient pages, APIs, new bookings, reports and exports. No hospital representative was granted staff access as part of the directory import. Existing bookings and private records were preserved.
+
+A separate classroom copy can explicitly use SHOW_DEMO_DIRECTORY=true together with DEMO_MODE=true. Do not enable it on a real patient deployment. The default is false. The saved walkthrough in docs/patient-staff-demo/index.html uses synthetic data in an isolated copy and shows the complete patient-to-staff workflow.
+
+Voice settings and privacy controls were preserved. MediMitra searches the same reviewed directory by default; it does not invent hospital results or speak patient records.

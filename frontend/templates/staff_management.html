@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Hospital verification & staff list{% endblock %}
+{% block content %}
+<div class="care-shell access-page verification-page">
+<header class="care-hero"><div><span class="care-kicker">TRUSTED STAFF ACCESS</span><h1>Verify. Invite. Connect.</h1><p>Official-source review for hospitals. Private staff records for your team.</p></div></header>
+<p><a href="/admin" class="btn btn-secondary">Back to staff portal</a></p>
+{% if error or message %}<p class="access-feedback {{ 'is-error' if error }}" role="{{ 'alert' if error else 'status' }}">{{ error or message }}</p>{% endif %}
+<form method="get" action="/admin/verification" class="access-card access-form"><label for="verification-hospital">Hospital</label><select id="verification-hospital" name="hospital_id">{% for h in hospitals %}<option value="{{ h.id }}" {% if hospital and hospital.id==h.id %}selected{% endif %}>{{ h.name }}</option>{% endfor %}</select><button class="btn btn-secondary">Open hospital</button></form>
+{% if hospital %}
+<section class="access-card access-form"><h2>1. Hospital verification</h2>
+{% if verification %}<p class="access-feedback">Evidence reviewed on {{ verification.reviewed_at }} UTC.</p><p>Registration: {{ verification.registration_number }}</p><a href="{{ verification.source_url }}" target="_blank" rel="noopener noreferrer">View official source ↗</a><p>{{ verification.authority_reference }}</p>{% else %}<p>Staff enrollment is locked until a superadmin records official-source and management-authority evidence. A directory listing does not unlock enrollment.</p>{% endif %}
+{% if current_user.role=='superadmin' %}<form method="post" action="/admin/verification" class="access-form"><input type="hidden" name="hospital_id" value="{{ hospital.id }}"><label>Registration / licence number<input name="registration_number" required minlength="3" maxlength="100"></label>{% include '_verification_evidence.html' %}<button class="btn btn-primary">Save reviewed evidence</button></form>{% endif %}
+</section>
+<section class="access-card access-form"><h2>2. Upload staff list</h2><p>CSV columns: <code>employee_id,full_name,email,role</code>. Maximum 500 rows / 100 KB. Roles: <strong>receptionist</strong> or <strong>bed_operator</strong>. Manager appointments remain with the superadmin.</p><p>Use work email addresses controlled by individual staff members. Existing entries are never silently overwritten.</p>
+{% if verification %}<form method="post" action="/admin/verification/roster" enctype="multipart/form-data" class="access-form"><input type="hidden" name="hospital_id" value="{{ hospital.id }}"><label for="roster-file">Staff CSV file</label><input id="roster-file" type="file" name="file" accept=".csv,text/csv" required><button class="btn btn-primary">Upload staff list</button></form>{% endif %}
+<p>Ask staff to create their own account, then open <a href="/staff-verification">staff email verification</a>. Matching a record alone never grants access.</p></section>
+<section class="access-card access-form"><h2>3. Staff records</h2>
+{% for member in roster %}<article class="ops-card"><h3>{{ member.full_name }}</h3><p>{{ member.employee_id }} · {{ member.email }}</p><p>{{ member.role.replace('_',' ')|title }} · {{ 'Revoked' if not member.active else ('Email verified' if member.user_id else 'Awaiting email verification') }}</p>{% if member.active %}<form method="post" action="/admin/verification/roster/{{ member.id }}/revoke"><input type="hidden" name="hospital_id" value="{{ hospital.id }}"><button class="btn btn-secondary">Revoke staff access</button></form>{% endif %}</article>{% else %}<p>No staff records uploaded yet.</p>{% endfor %}
+</section>{% endif %}</div>
+{% endblock %}

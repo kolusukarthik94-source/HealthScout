@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Routine Care - Doctors, Hospitals & Specialist Finder{% endblock %}
+
+{% block content %}
+<div class="directory-page">
+    <!-- Section Title -->
+    <div class="directory-heading">
+        <h1 style="font-size: 1.85rem; font-weight: 800;" data-i18n="routineTitle">Doctors & Hospital Directory</h1>
+        <p style="color: var(--text-muted); font-size: 1rem;" data-i18n="routineDesc">
+            Browse hospital listings, compare recorded consultation fees, and request outpatient appointments.
+        </p>
+        <p style="margin-top: .75rem;"><a href="/map" class="btn btn-secondary">🗺️ Search any Indian city on India Map</a></p>
+    </div>
+
+    <p class="care-meta">Hospitals are checked against official sources or reviewed during registration. This is not a clinical-quality ranking. {% if config.SHOW_DEMO_DIRECTORY %}Classroom samples are enabled in this isolated demo.{% else %}Sample hospitals are hidden.{% endif %}</p>
+    <!-- Visual Body Part Specialty Buttons (Universal Farmer & Rural Accessibility) -->
+    <div style="margin-bottom: 0.75rem; font-weight: 800; font-size: 0.95rem; color: var(--text-main);" data-i18n="specialtiesTitle">
+        Tap What You Need Help With (Easy Icons):
+    </div>
+    
+    <div class="specialty-icon-grid">
+        <a href="{{ request.url.include_query_params(specialty='all') }}" class="specialty-icon-btn {% if selected_specialty == 'all' %}active{% endif %}">
+            <span class="icon-symbol">🏥</span>
+            <span class="icon-label" data-i18n="allHospitals">All Hospitals</span>
+            <span class="icon-sublabel">అన్ని ఆసుపత్రులు</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='Cardiology') }}" class="specialty-icon-btn {% if selected_specialty == 'Cardiology' %}active{% endif %}">
+            <span class="icon-symbol">❤️</span>
+            <span class="icon-label" data-i18n="heartLabel">Heart / Chest</span>
+            <span class="icon-sublabel">గుండె / ఛాతీ నొప్పి</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='Orthopedics') }}" class="specialty-icon-btn {% if selected_specialty == 'Orthopedics' %}active{% endif %}">
+            <span class="icon-symbol">🦴</span>
+            <span class="icon-label" data-i18n="boneLabel">Bones / Joints</span>
+            <span class="icon-sublabel">కీళ్ళు & ఎముకలు</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='Ophthalmology') }}" class="specialty-icon-btn {% if selected_specialty == 'Ophthalmology' %}active{% endif %}">
+            <span class="icon-symbol">👁️</span>
+            <span class="icon-label" data-i18n="eyeLabel">Vision / Eyes</span>
+            <span class="icon-sublabel">కంటి సమస్యలు</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='Pediatrics') }}" class="specialty-icon-btn {% if selected_specialty == 'Pediatrics' %}active{% endif %}">
+            <span class="icon-symbol">👶</span>
+            <span class="icon-label" data-i18n="childLabel">Child Health</span>
+            <span class="icon-sublabel">చిన్న పిల్లలు</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='Neurology') }}" class="specialty-icon-btn {% if selected_specialty == 'Neurology' %}active{% endif %}">
+            <span class="icon-symbol">🧠</span>
+            <span class="icon-label" data-i18n="brainLabel">Brain / Head</span>
+            <span class="icon-sublabel">మెదడు / నరాలు</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='Pulmonology') }}" class="specialty-icon-btn {% if selected_specialty == 'Pulmonology' %}active{% endif %}">
+            <span class="icon-symbol">🫁</span>
+            <span class="icon-label" data-i18n="lungsLabel">Lungs / Cough</span>
+            <span class="icon-sublabel">దగ్గు / ఆయాసం</span>
+        </a>
+        <a href="{{ request.url.include_query_params(specialty='General Medicine') }}" class="specialty-icon-btn {% if selected_specialty == 'General Medicine' %}active{% endif %}">
+            <span class="icon-symbol">🩺</span>
+            <span class="icon-label" data-i18n="generalLabel">General Fever</span>
+            <span class="icon-sublabel">జ్వరం / తలనొప్పి</span>
+        </a>
+    </div>
+
+    {% if city_matches %}
+    <section class="site-city-matches" aria-labelledby="city-search-title">
+        <h2 id="city-search-title">Matching cities on India Map</h2>
+        <p>Explore public hospital locations around a city. These listings do not confirm bed availability or booking.</p>
+        <div class="site-city-links">
+        {% for place in city_matches %}
+            <a class="btn btn-secondary" href="/map?{{ {'city':place.name,'state':place.state}|urlencode }}">{{ place.name }}{% if place.district and place.district != place.name %} · {{ place.district }}{% endif %}, {{ place.state }} →</a>
+        {% endfor %}
+        </div>
+    </section>
+    {% elif city_search_unavailable %}
+    <p role="status" style="margin-bottom:1rem;color:var(--text-muted);">India Map city suggestions are unavailable. Registered hospital and doctor search still works.</p>
+    {% endif %}
+    <div data-availability-region="directory">
+    <!-- Hospitals Catalog Grid -->
+    <div style="margin-bottom: 1rem; font-size: 0.95rem; color: var(--text-muted); font-weight: 700;">
+        Showing <strong>{{ hospitals|length }}</strong> registered hospital listings{% if search_query %} matching “{{ search_query }}”{% endif %} and your filters:
+    </div>
+
+    <div class="hospital-results-grid">
+        {% for hosp in hospitals %}
+            <div class="hosp-card">
+                <div class="hosp-card-header">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                            <h2 class="hosp-title">{{ hosp.name }}</h2>
+                            <a href="/map?hospital_id={{ hosp.id }}" class="btn btn-secondary btn-sm">View on map</a>
+                            <span class="badge-verified">{{ 'Sample listing' if hosp.bed_status and hosp.bed_status.data_source == 'demo' else ('Official source' if hosp.directory_source else 'Identity reviewed') }}</span>
+                            
+
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            📍 {{ hosp.address }} ({{ hosp.district }}, {{ hosp.state }})
+                        </div>
+                    </div>
+                </div>
+
+                {% with hospital=hosp %}{% include "_hospital_source.html" %}{% endwith %}
+                {% with bed=hosp.bed_status %}{% include "_bed_source.html" %}{% endwith %}
+                <p class="hospital-select-note"><a href="/hospitals/{{ hosp.id }}">Select this hospital to view bed reports, doctors and fees →</a></p>
+
+                {% if hosp.doctors %}<p class="field-hint">Listed specialties: {{ hosp.doctors|map(attribute='specialty')|unique|join(', ') }}</p>{% endif %}
+                <!-- Directory information -->
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+                    <div>
+                        👨‍⚕️ <strong>{{ hosp.doctors|length }} Listed specialists</strong>
+                    </div>
+                    <div style="display: flex; gap: 0.35rem;">
+                        <span class="scheme-tag">Confirm fees and schemes with the hospital</span>
+                    </div>
+                </div>
+
+                <!-- Footer Actions: Direct 48px Thumb Buttons -->
+                <div style="display: grid; grid-template-columns: 1fr; gap: 0.5rem; margin-top: 0.5rem;">
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        {% if hosp.phone %}<a href="tel:{{ hosp.phone }}" class="btn btn-call" style="flex: 1; min-height: 48px; font-size: 0.95rem; justify-content: center;">
+                            📞 Call ({{ hosp.phone }})
+                        </a>{% endif %}
+                        <a href="/hospitals/{{ hosp.id }}" class="btn btn-primary" style="flex: 1.5; min-height: 48px; font-size: 1rem; justify-content: center;">
+                            {{ 'View Doctors & Book Visit →' if hosp.doctors else 'View hospital details →' }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div style="background: var(--bg-card); padding: 2.5rem; text-align: center; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+                <h3>No reviewed hospitals match this search</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Official-source hospitals and approved hospital registrations appear here. Sample records are excluded from normal search.{% if city_matches %} For public locations, choose a matching city above.{% else %} You can also <a href="/map">search an Indian city on India Map</a>.{% endif %}</p>
+                <a href="/routine" class="btn btn-primary">Show All Hospitals</a>
+            </div>
+        {% endfor %}
+    </div>
+    </div>
+</div>
+{% endblock %}

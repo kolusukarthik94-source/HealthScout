@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_ui_icons.html" import icon %}
+{% block title %}My Bookings & QR Passes · HealthScout{% endblock %}
+{% from '_booking_progress.html' import booking_progress %}
+{% block content %}
+<section class="care-shell bookings-page" aria-labelledby="bookingsTitle" data-live-page="bookings">
+    <header class="care-hero"><div><span class="care-kicker">YOUR VISITS</span><h1 id="bookingsTitle">My bookings</h1><p>Check your requests, track their status and open your appointment pass.</p></div><a href="/routine" class="btn care-hero-link">New appointment {{ icon('arrow') }}</a></header>
+    {% include '_live_updates.html' %}
+    <details class="workflow-help"><summary>How does booking work?</summary><p>Choose an available doctor slot → request saved → hospital confirms → attend your visit.</p><p>The slot is held for {{ config.PENDING_BOOKING_MINUTES }} minutes. Cancellation or expiry releases it. Bed availability is updated separately by hospital staff.</p></details>
+    <div class="booking-list-toolbar"><p class="care-meta" data-live-region="booking-count">{{ enhanced_appointments|length }} {{ 'request' if enhanced_appointments|length==1 else 'requests' }}{{ ' matching your filter' if phone_filter else ' in your account' }}</p><details class="booking-filter" {{ 'open' if phone_filter }}><summary>Filter by mobile number</summary><form method="GET" action="/my-bookings"><label for="bookingPhoneFilter">Patient's mobile number<input id="bookingPhoneFilter" type="tel" name="phone" value="{{ phone_filter or '' }}" placeholder="e.g. 9876543210" class="search-input"></label><button type="submit" class="btn btn-primary">Apply filter</button>{% if phone_filter %}<a href="/my-bookings" class="btn btn-secondary">Reset</a>{% endif %}</form></details></div>
+    <div data-live-region="booking-list">
+    {% if enhanced_appointments %}
+    <div class="patient-booking-list">
+        {% for item in enhanced_appointments %}{% set app=item.appointment %}
+        <article class="care-card patient-booking" data-live-item="booking-{{ app.id }}">
+            <div class="patient-booking-top"><span class="booking-token">TOKEN #{{ app.id }}</span><span class="booking-status status-{{ app.status.value }}">{{ app.status.value|upper }}</span><span class="care-meta">Requested {{ item.requested_date }}</span></div>
+            <div class="patient-booking-main"><div class="patient-booking-info"><h2>{{ item.doctor_name }}</h2><p class="booking-provider">{{ app.doctor_specialty or 'General Medicine' }} · {{ item.hospital_name }}</p><div class="booking-schedule">{{ icon('calendar') }}<div><strong>{{ app.appointment_date }}</strong><span>{{ app.time_slot }}</span></div></div><p class="booking-patient"><strong>{{ app.patient_name }}</strong> · {{ app.patient_phone }}</p><p class="care-meta">{% if app.consultation_fee is not none %}Recorded fee ₹{{ "%.0f"|format(app.consultation_fee) }} · Pay at hospital{% else %}Fee not recorded · Confirm with the hospital{% endif %}</p></div><div class="patient-booking-actions"><a href="/appointments/{{ app.id }}/slip" class="btn btn-primary">View pass &amp; QR {{ icon('arrow') }}</a>{% if item.hospital %}<a href="/hospitals/{{ item.hospital.id }}" class="btn btn-secondary">Hospital details</a>{% endif %}{% if app.status.value in ['pending','confirmed'] %}<form method="POST" action="/appointments/{{ app.id }}/cancel" onsubmit="return confirm('Cancel appointment token #{{ app.id }}?');"><button type="submit" class="booking-cancel">Cancel request</button></form>{% endif %}</div></div>
+            {{ booking_progress(app) }}
+            <details class="booking-extra" data-live-details="booking-{{ app.id }}"><summary>Visit details &amp; sharing</summary><div class="booking-extra-content"><div><p><strong>Reason for visit:</strong> {{ app.reason or 'Not recorded' }}</p><p class="care-meta">Sharing is optional. A pass link still requires an authorized sign-in.</p><div class="booking-share-links"><a href="{{ item.whatsapp_direct_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp to me</a><a href="{{ item.whatsapp_share_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Share with family</a></div></div><figure class="care-qr"><img src="{{ item.qr_code_base64 }}" alt="Appointment information QR code" width="110" height="110"><figcaption>{{ 'VOID / '+app.status.value|upper if app.status.value in ['cancelled','expired'] else 'INFORMATIONAL QR' }}</figcaption></figure></div></details>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}<div class="care-empty"><span class="care-icon">{{ icon('calendar') }}</span><h2>{{ 'No matching bookings' if phone_filter else 'Your next visit starts here' }}</h2><p>{% if phone_filter %}No appointment requests match <strong>{{ phone_filter }}</strong>. Try another number or clear the filter.{% else %}Choose a hospital and doctor to request an appointment.{% endif %}</p><a href="{{ '/my-bookings' if phone_filter else '/routine' }}" class="btn btn-primary">{{ 'Show all my bookings' if phone_filter else 'Find a doctor' }} {{ icon('arrow') }}</a></div>{% endif %}
+    </div>
+</section>
+{% endblock %}

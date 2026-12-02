@@ -1,0 +1,75 @@
+/* Hospital onboarding uses the same local fonts, crimson palette and focus system. */
+.access-page {max-width:1120px;}
+.access-hero {margin-bottom:1.5rem;}
+.access-hero-icon {display:grid;place-items:center;flex-shrink:0;width:96px;height:96px;border-radius:26px;background:#ffffff10;border:1px solid #ffffff30;box-shadow:inset 0 1px #ffffff30;}
+.access-hero-icon svg {width:50px;height:50px;}
+.access-layout {display:grid;grid-template-columns:290px minmax(0,1fr);gap:2rem;align-items:start;}
+.access-guide {padding:1rem 0;position:sticky;top:100px;}
+.access-guide h2 {font-size:1.45rem;letter-spacing:-.04em;margin:.7rem 0 1.3rem;}
+.access-guide ol {list-style:none;padding:0;margin:0;}
+.access-guide li {display:flex;gap:.85rem;align-items:start;margin:1.3rem 0;}
+.access-guide li > span {width:30px;height:30px;border:1px solid var(--primary-border);border-radius:9px;display:grid;place-items:center;color:var(--primary);font-size:.7rem;font-weight:700;flex-shrink:0;}
+.access-guide li strong {font-size:.87rem;}
+.access-guide li p {font-size:.79rem;line-height:1.7;color:var(--text-muted);margin:.3rem 0 0;}
+.access-note {display:flex;gap:.7rem;padding:1rem;border:1px solid var(--border-color);border-radius:14px;margin:1.5rem 0;background:var(--bg-card);}
+.access-note .ui-icon {color:var(--primary);width:18px;flex-shrink:0;}
+.access-note p {font-size:.76rem;line-height:1.7;color:var(--text-muted);margin:0;}
+.access-text-link {display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:650;color:var(--primary);line-height:1.7;}
+.access-text-link svg {width:16px;}
+.access-main {min-width:0;}
+.access-card {background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:1.6rem;margin:0 0 1rem;box-shadow:var(--shadow-card);transition:border-color 180ms,box-shadow 180ms;}
+.access-card h2,.access-intro h2 {font-size:1.4rem;letter-spacing:-.035em;margin:.6rem 0;}
+.access-card p,.access-intro p {font-size:.86rem;line-height:1.8;color:var(--text-muted);}
+.access-welcome {padding:2rem;}
+.access-welcome h2 {margin:1.3rem 0 .8rem;}
+.access-actions {display:flex;flex-direction:column;gap:.75rem;align-items:stretch;margin:1.5rem 0;}
+.access-card .access-small {font-size:.73rem;margin:.75rem 0 0;}
+.access-application-heading {display:flex;align-items:start;justify-content:space-between;gap:1rem;}
+.access-application-heading h2 {font-size:1rem;margin:0;}
+.access-application .care-pill {flex-shrink:0;}
+.access-feedback {border:1px solid var(--primary-border);background:var(--primary-light);padding:1rem 1.2rem;border-radius:14px;color:var(--primary-text);font-size:.88rem;line-height:1.7;margin-bottom:1.3rem;}
+.access-feedback.is-error {border-color:var(--emergency);}
+.access-intro {margin-bottom:1.4rem;}
+.access-option summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.access-option summary::-webkit-details-marker {display:none;}
+.access-option summary > span {display:flex;align-items:center;gap:.7rem;font-family:var(--font-heading);font-size:1rem;font-weight:750;}
+.access-option summary .ui-icon {color:var(--primary);}
+.access-option summary small {font-size:.72rem;color:var(--text-muted);text-align:right;}
+.access-option summary::after {content:'+';font-size:1.3rem;color:var(--primary);flex-shrink:0;}
+.access-option[open] summary::after {content:'−';}
+.access-form {margin-top:1.5rem;}
+.access-form fieldset {border:0;padding:1.1rem 0;margin:0 0 .75rem;min-width:0;border-top:1px solid var(--border-color);}
+.access-form legend {font-size:.84rem;font-weight:750;padding-right:.8rem;}
+.access-form legend span {color:var(--primary);margin-right:.6rem;font-size:.7rem;}
+.access-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.access-wide {grid-column:1/-1;}
+.access-field {min-width:0;}
+.access-field label {display:block;font-size:.76rem;font-weight:650;line-height:1.6;margin-bottom:.45rem;}
+.access-field :is(input,select) {width:100%;min-width:0;min-height:46px;border:1px solid var(--border-color);background:var(--bg-subtle);color:var(--text-main);border-radius:11px;padding:.7rem .8rem;font:inherit;font-size:.86rem;}
+.access-card .access-field-help {font-size:.74rem;margin:.6rem 0;line-height:1.7;}
+.access-form > .btn {width:100%;margin-top:1rem;}
+.staff-entry .auth-story-compact {padding:2.7rem;justify-content:center;}
+.staff-entry .auth-story-compact h1 {font-size:clamp(2rem,3.6vw,3rem);}
+.staff-entry .staff-capabilities {display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem;}
+.staff-capabilities span {border:1px solid #ffffff30;border-radius:10px;padding:.5rem .65rem;font-size:.72rem;color:#f8e1e8;background:#ffffff08;}
+.staff-entry .staff-access-note {display:flex;gap:.6rem;padding:.9rem 1rem;margin:1rem 0;border:1px solid var(--border-color);border-radius:12px;font-size:.76rem;line-height:1.65;color:var(--text-muted);background:var(--bg-subtle);}
+.staff-access-note .ui-icon {width:18px;height:18px;flex-shrink:0;color:var(--primary);}
+.staff-entry .auth-switch-note {font-size:.78rem;}
+@media(hover:hover) and (pointer:fine) {.access-card:hover {border-color:var(--primary-border);box-shadow:0 12px 30px #68192e10;}.access-text-link:hover {color:var(--primary-hover);}.staff-capabilities span {transition:background-color 180ms,border-color 180ms;}.staff-capabilities span:hover {background:#ffffff15;border-color:#ffffff60;}}
+@media(max-width:900px) {.access-main {order:-1;}.access-layout {grid-template-columns:1fr;gap:1rem;}.access-guide {position:static;padding:0;}.access-guide ol {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}.access-guide li {margin:.5rem 0;}.access-note {margin:1rem 0;}.access-text-link {margin-bottom:1rem;}.access-hero-icon {width:70px;height:70px;}.access-hero-icon svg {width:38px;height:38px;}.staff-entry .auth-story-compact {padding:2rem;}.staff-entry .auth-emblem {display:none;}}
+@media(max-width:600px) {.access-hero-icon {display:none;}.access-guide ol {grid-template-columns:1fr;gap:0;}.access-guide h2 {font-size:1.2rem;}.access-guide li p {margin:0;}.access-card,.access-welcome {padding:1.2rem;}.access-fields {grid-template-columns:1fr;}.access-option summary small {display:none;}.access-option summary > span {font-size:.9rem;}.access-application-heading {flex-direction:column;gap:.65rem;}.staff-entry .auth-story-compact {padding:1.5rem;}.staff-entry .staff-capabilities {margin-top:1rem;}}
+@media(prefers-reduced-motion:reduce) {.access-card,.staff-capabilities span {transition:none;}}
+
+/* Verification reuses onboarding tokens and keeps labels, inputs and feedback together. */
+.verification-page .care-hero {margin-bottom:1.5rem;}
+.verification-page form.access-form {display:grid;gap:1rem;}
+.verification-page label {display:block;line-height:1.6;font-weight:600;}
+.verification-page input:not([type="checkbox"]):not([type="hidden"]),
+.verification-page select,.verification-page textarea {
+ display:block;width:100%;min-height:48px;padding:.8rem 1rem;margin-top:.4rem;
+ border:1px solid var(--border-color);border-radius:12px;background:var(--bg-card);color:var(--text-main);font:inherit;
+}
+.verification-page textarea {min-height:110px;resize:vertical;}
+.verification-page .btn {justify-self:start;white-space:normal;}
+.verification-page .ops-card {margin:1rem 0;overflow-wrap:anywhere;}
+.verification-page code {overflow-wrap:anywhere;}
