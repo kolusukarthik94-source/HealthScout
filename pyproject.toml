@@ -1,0 +1,21 @@
+# Tooling configuration only. HealthScout is an application, not an installable
+# Python package; runtime dependencies are pinned in requirements.txt.
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+disallow_untyped_defs = false
+exclude = "(^|/)(data|backups|logs|\\.venv)/"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
