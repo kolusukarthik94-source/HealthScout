@@ -159,7 +159,7 @@ The web frontend is served by FastAPI. No npm install or frontend build is neede
 - [Executed verification and limitations](docs/VALIDATION.txt)
 - [Final engineering audit, sections A–J](docs/FINAL_REPORT.md)
 
-There is no separate production build artifact for this Python/Jinja application. `python -m compileall -q backend frontend main.py run_desktop.py scripts` checks Python syntax, and `python -m pytest tests -q` runs regressions. Lint and static type-check tools are not configured. Production readiness requires the additional operational work described above.
+There is no separate production build artifact for this Python/Jinja application. `python -m compileall -q backend frontend main.py run_desktop.py scripts` checks Python syntax, and `python -m pytest tests -q` runs regressions. Formatting, import-order, lint and type-check settings live in `pyproject.toml`, with optional pre-commit hooks in `.pre-commit-config.yaml`. Production readiness requires the additional operational work described above.
 
 
 ## Hospital registration and staff reporting
@@ -247,6 +247,10 @@ MediMitra uses one gentle female default, preferring Google UK English Female
 in Chrome. The voice picker is removed. This is not Apple Siri’s voice. “Show more hospitals” expands current results, and explicit
 “Open reports” / “Open my bookings” commands open the requested page. Live GPS
 was verified in Chrome; coordinates are not stored.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test and pull-request steps, [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md) for community expectations, and [CHANGELOG.md](CHANGELOG.md) for recent changes. CI runs the test suite, a syntax check and a dependency security audit on every push and pull request to `main`.
 
 ## License
 
