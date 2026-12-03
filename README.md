@@ -1,18 +1,18 @@
-# HealthScout — Python academic project
+# 🏥 HealthScout — Python academic project
 
 [![CI](https://github.com/kolusukarthik94-source/HealthScout/actions/workflows/ci.yml/badge.svg)](https://github.com/kolusukarthik94-source/HealthScout/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 
-HealthScout demonstrates hospital discovery, reported bed availability, appointment requests and reporting with FastAPI, SQLite and a browser interface. This version fixes patient-record access, staff permissions and bed-data handling, plus the booking and interface defects documented in [repair notes](docs/REPAIR_NOTES.md).
+HealthScout demonstrates hospital discovery, reported bed availability, appointment requests and reporting with FastAPI, SQLite and a browser interface. This version fixes patient-record access, staff permissions and bed-data handling, plus the booking and interface defects documented in the [repair report](REVIEW/HealthScout_Bug_Report.txt).
 
 **The default mode is a local demonstration.** Hospital records, doctors, fees and counts are samples. Use synthetic patient details only. No booking reserves a place in a real hospital, and no SMS or WhatsApp provider sends notifications.
 
-Opening the project now shows sign-in when you have no active session. Choose **Patient / Visitor** to sign in and reach the home page, or **Admin / Staff** for the approved staff workspace. The interface now uses chromium-red gradients and silver accents, with hover, click and entrance effects that respect reduced-motion preferences. See [hospital-first reports and data sources](docs/CHROMIUM_AND_LIVE_REPORTS.txt).
+Opening the project now shows sign-in when you have no active session. Choose **Patient / Visitor** to sign in and reach the home page, or **Admin / Staff** for the approved staff workspace. The interface now uses chromium-red gradients and silver accents, with hover, click and entrance effects that respect reduced-motion preferences. See [where the displayed information comes from](docs/DYNAMIC_WORKFLOW_GUIDE.txt).
 
-Name, email and phone fields now have consistent form and server checks. Emergency location searches calculate and open distance/time results as soon as the browser supplies coordinates. See [contact and GPS fixes](docs/CONTACT_AND_GPS_FIX.txt) for rules, permissions and estimate limitations.
+Name, email and phone fields now have consistent form and server checks. Emergency location searches calculate and open distance/time results as soon as the browser supplies coordinates. Contact rules live in `backend/utils/contact_validation.py`; permissions and estimate limitations are in the [GPS and voice test guide](docs/GPS_VOICE_TEST_GUIDE.md).
 
-## Screenshots
+## 📸 Screenshots
 
 Captured from the local demonstration with synthetic data.
 
@@ -24,7 +24,7 @@ Captured from the local demonstration with synthetic data.
 | **Live hospital reports**<br>![Live hospital reports](docs/screenshots/08-live-reports.png) | **Staff workspace**<br>![Hospital staff workspace](docs/screenshots/10-staff-workspace.png) |
 | **Patient / visitor sign-in**<br>![Patient and visitor sign-in](docs/screenshots/01-sign-in.png) | **MediMitra guide**<br>![MediMitra voice and text guide](docs/screenshots/09-medimitra.png) |
 
-## India Map and nationwide search
+## 🗺️ India Map and nationwide search
 
 Open **India Map** from the home page or navigation. Select any of India's 28
 states or 8 union territories (or All India), enter a city/town, and search within
@@ -45,7 +45,7 @@ India Map does not send city queries, patient records or device GPS to a geocodi
 service. It loads only the viewed map tiles from OpenStreetMap. Read
 `docs/INDIA_MAP.md` for sources, licences and catalogue rebuild instructions.
 
-## Start the local demo
+## 🚀 Start the local demo
 
 Tested with Python **3.12.14**; `requirements.txt` pins the tested dependency versions. Install Python 3.12 and open a terminal in the extracted folder containing `main.py`.
 
@@ -77,7 +77,7 @@ Open [HealthScout](http://127.0.0.1:8000), or [API documentation](http://127.0.0
 
 These accounts are shared demonstration accounts, not private accounts for real patients. Register separate synthetic citizen accounts when demonstrating ownership checks. New registrations require a password of at least 12 characters.
 
-## Try the corrected workflow
+## ✅ Try the corrected workflow
 
 1. Browse **Doctors & Beds**, then select a hospital to view its report. Reports also require hospital selection before showing counts or charts. Sample counts are hidden unless explicitly enabled for a demonstration; old or missing reports show unknown availability.
 2. Sign in as a citizen, choose a doctor, and request a future supported slot on that doctor's available weekday.
@@ -85,9 +85,9 @@ These accounts are shared demonstration accounts, not private accounts for real 
 4. Sign in as staff to confirm or cancel a pending request, then complete or cancel a confirmed request. Terminal statuses cannot be changed.
 5. Open the appointment record to print it or deliberately prepare a WhatsApp message. Sharing a protected link does not give its recipient access; an authorized account is still required.
 
-Only one pending/confirmed appointment is permitted per doctor, date and slot. Legacy slots start at 10:00, 12:00, 15:00 and 18:00 in `APP_TIMEZONE`; managers can now publish custom schedules. the server checks dates, start times, weekday schedules and doctor-hospital membership. The fee is saved at booking time.
+Only one pending/confirmed appointment is permitted per doctor, date and slot. Legacy slots start at 10:00, 12:00, 15:00 and 18:00 in `APP_TIMEZONE`; managers can publish custom schedules. The server checks dates, start times, weekday schedules and doctor-hospital membership. The fee is saved at booking time.
 
-## Access and data rules
+## 🔐 Access and data rules
 
 | Area | Access |
 | --- | --- |
@@ -99,7 +99,7 @@ Only one pending/confirmed appointment is permitted per doctor, date and slot. L
 
 Bed updates enforce `0 <= available <= total`. Explicit zero counts are saved; unrecognized scrape values do not become zero. Partial count updates retain the previous report timestamp until both count types are reported. Emergency search requires recent, positive ICU availability and every selected equipment requirement; it returns no matches rather than discarding filters. Unknown sources are excluded in every mode; sample sources are allowed only in demo mode.
 
-## What is simulated or limited
+## ⚠️ What is simulated or limited
 
 - The default scraper imports **three local sample pages**. No live hospital feed is configured. Public hospital detail reports refresh every 30 seconds, and the selected hospital’s Reports page refreshes every 15 seconds; staff still enter the observations. Sample imports are disabled outside demo mode.
 - Reports show recorded data for the selected hospital only. History needs at least two saved updates; the old fixed-rate forecast has been removed from the Reports screen. Legacy scenario helpers remain solely as illustrative academic examples.
@@ -109,7 +109,7 @@ Bed updates enforce `0 <= available <= total`. Explicit zero counts are saved; u
 - Distance is straight-line Haversine distance. Travel-time estimates do not incorporate roads, traffic or ambulance dispatch.
 - The directory JSON export excludes accounts, appointments and logs. It is **not a complete backup**, and there is no restore command.
 
-## Configuration
+## ⚙️ Configuration
 
 Copy `.env.example` to `.env` and edit it; keep `.env` private.
 
@@ -133,7 +133,7 @@ python scripts/create_admin.py --username owner --email owner@example.com --full
 
 For assigned staff, use `--role hospital_admin --hospital-id 1` with an existing hospital ID. Real operation additionally needs verified hospital data provisioning, live integrations, HTTPS hosting and operational review; these configuration switches do not supply them.
 
-## Run tests
+## 🧪 Run tests
 
 ```bash
 python -m pytest tests/ -q
@@ -141,9 +141,9 @@ python -m pytest tests/ -q
 
 On Windows without activation, use `.\.venv\Scripts\python.exe -m pytest tests/ -q`. Fixtures create temporary databases before application imports and restore baseline data between tests. Coverage includes ownership, roles, session revocation, input validation, slot conflicts, bed constraints/freshness, zero scrapes, parsers and rendered-page regressions.
 
-See [architecture](docs/ARCHITECTURE.md) for module boundaries and [repair/migration notes](docs/REPAIR_NOTES.md) before reusing an older database.
+See [architecture](docs/ARCHITECTURE.md) for module boundaries and [repair notes](REVIEW/HealthScout_Bug_Report.txt) before reusing an older database.
 
-## Desktop GUI and syllabus coverage
+## 🖥️ Desktop GUI and syllabus coverage
 
 The existing web application is retained, with a Tkinter desktop client added for the syllabus’s **GUI or Django** alternative. This project uses GUI through Tkinter and does not use Django.
 
@@ -156,13 +156,13 @@ The web frontend is served by FastAPI. No npm install or frontend build is neede
 - [Architecture and actual directory structure](docs/ARCHITECTURE.md)
 - [API contract](docs/API.md)
 - [Team participation, demonstration and viva guide](docs/TEAM_AND_VIVA.md)
-- [Executed verification and limitations](docs/VALIDATION.txt)
+- [Executed verification and limitations](docs/FINAL_REPORT.md)
 - [Final engineering audit, sections A–J](docs/FINAL_REPORT.md)
 
 There is no separate production build artifact for this Python/Jinja application. `python -m compileall -q backend frontend main.py run_desktop.py scripts` checks Python syntax, and `python -m pytest tests -q` runs regressions. Formatting, import-order, lint and type-check settings live in `pyproject.toml`, with optional pre-commit hooks in `.pre-commit-config.yaml`. Production readiness requires the additional operational work described above.
 
 
-## Hospital registration and staff reporting
+## 🏥 Hospital registration and staff reporting
 
 Open **Hospital registration & staff access** in the footer or on the sign-in page.
 Create a personal account, then register a hospital or request access to an existing
@@ -176,7 +176,7 @@ refresh every 30 seconds while the page is visible. Staff and booking forms are 
 reloaded. The nationwide public map remains a location directory without bed feeds.
 
 
-## Search HealthScout
+## 🔎 Search HealthScout
 
 Use the main **Search HealthScout** bar on Home. Search a registered
 hospital name or code, doctor name, specialty, district, city/address or state.
@@ -190,7 +190,7 @@ and state selected and start its public-location search. These nationwide listin
 still have unknown bed availability until a hospital participates and reports.
 Search never includes private patient records, account emails or applications.
 
-## Hospital operations workspace (3.0)
+## 📊 Hospital operations workspace (3.0)
 
 Staff Portal now includes bed lifecycle actions, separate bed-operator/receptionist/
 manager access, editable doctor schedules and leave, available appointment slots,
@@ -202,7 +202,7 @@ See [Operations guide](docs/OPERATIONS_GUIDE.md) for the demonstration workflow 
 [Deployment preparation](docs/DEPLOYMENT.md) for the optional Docker setup. Hosting
 and email/SMS are not connected; all current notifications stay inside the app.
 
-## Home and workspace design
+## 🎨 Home and workspace design
 
 Home and the admin/staff portal share the sign-in page's bundled Manrope and
 DM Sans fonts, chromium-red accents, gentle entrance motion, hover feedback and
@@ -210,17 +210,17 @@ visible keyboard focus. Home has one main search, four shortcuts and compact hel
 The staff workspace emphasizes the selected hospital, report source and daily
 actions. Bed reports remain dependent on hospital selection and staff reporting.
 Motion respects the device's reduced-motion setting. See
-[design verification](docs/HOME_AND_WORKSPACE_UI.txt) for checks and limitations.
+[design verification](docs/DESIGN_VISUAL_CHECKS.txt) for checks and limitations.
 
 Hospital details, the consultation form, My Bookings, the appointment pass and
-Reports now share the same design. See [care-page design verification](docs/CARE_PAGES_UI.txt)
+Reports now share the same design. See [design verification](docs/DESIGN_VISUAL_CHECKS.txt)
 for the preserved workflows, dynamic-data behavior and browser checks.
 
 India Map and Emergency now use the same fonts, chromium-red styling and motion.
 Map search, selected pins, location controls and contact cards are simplified for
-desktop and mobile. See [map and emergency verification](docs/MAP_AND_EMERGENCY_UI.txt).
+desktop and mobile. See [design verification](docs/DESIGN_VISUAL_CHECKS.txt).
 
-## MediMitra voice guide and hospital access
+## 🎙️ MediMitra voice guide and hospital access
 
 Choose **MediMitra** for page guidance, typed questions, speech-to-text input and
 text-to-speech replies. The app guide covers hospital search, bookings, reports,
@@ -248,10 +248,10 @@ in Chrome. The voice picker is removed. This is not Apple Siri’s voice. “Sho
 “Open reports” / “Open my bookings” commands open the requested page. Live GPS
 was verified in Chrome; coordinates are not stored.
 
-## Contributing
+## 🤝 Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test and pull-request steps, [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md) for community expectations, and [CHANGELOG.md](CHANGELOG.md) for recent changes. CI runs the test suite, a syntax check and a dependency security audit on every push and pull request to `main`.
 
-## License
+## 📄 License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

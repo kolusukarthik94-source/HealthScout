@@ -76,7 +76,7 @@ All 12 syllabus categories have concrete implementations. GUI is satisfied throu
 
 ## Evidence and academic responsibility
 
-See VALIDATION.txt for checks actually executed. See TEAM_AND_VIVA.md for a proposed three-member allocation and a record to complete after each member contributes. This document maps code coverage; it does not certify attendance, contribution or the faculty’s grading decision.
+See the validation logs in REVIEW/ for checks actually executed. See TEAM_AND_VIVA.md for a proposed three-member allocation and a record to complete after each member contributes. This document maps code coverage; it does not certify attendance, contribution or the faculty’s grading decision.
 
 ## Operations extension (3.0)
 

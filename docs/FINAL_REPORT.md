@@ -16,7 +16,7 @@ See the actual tree and responsibilities in ARCHITECTURE.md. Server code is in b
 - The original corrected ZIP is retained as a backup. No original source file or fixture was silently discarded.
 
 ## D. Bugs fixed and preserved repairs
-This revision fixed stale import and monkeypatch targets caused by restructuring, validated desktop server addresses and response schemas, preserved explicit zero bed counts in desktop display, cleared obsolete results on failed refresh, and moved network operations off the Tk thread. The previous repairs remain covered: owner-scoped patient data, hospital-scoped staff writes, revocable sessions, capacity constraints, freshness/source eligibility, atomic slot conflicts, shared booking validation, safe apostrophe handling and private-response caching rules. See REPAIR_NOTES.md for the earlier defect details.
+This revision fixed stale import and monkeypatch targets caused by restructuring, validated desktop server addresses and response schemas, preserved explicit zero bed counts in desktop display, cleared obsolete results on failed refresh, and moved network operations off the Tk thread. The previous repairs remain covered: owner-scoped patient data, hospital-scoped staff writes, revocable sessions, capacity constraints, freshness/source eligibility, atomic slot conflicts, shared booking validation, safe apostrophe handling and private-response caching rules. See REVIEW/HealthScout_Bug_Report.txt for the earlier defect details.
 
 ## E. Frontend status
 The existing web frontend runs on the backend origin with no compilation step. Browser search and detail navigation were exercised. The desktop API and worker layer pass tests; native Tk display initialization failed in the sandbox, so visual/button acceptance remains for the local desktop.
@@ -25,7 +25,7 @@ The existing web frontend runs on the backend origin with no compilation step. B
 The server started on a loopback port. Real HTTP requests exercised public resources, authentication, appointment creation, protected slips, confirmation, bed-write rejection and export generation. SQLite schema creation, transactions and source/data rules pass automated regressions.
 
 ## G. Test results
-157 tests passed, with one dependency deprecation warning. Python compileall passed. All 48 pinned packages and their applicable dependencies matched the test environment. The test environment lacks pip; a metadata-based dependency check substituted for pip check. See VALIDATION.txt for commands, executed scope and unverified features.
+157 tests passed, with one dependency deprecation warning. Python compileall passed. All 48 pinned packages and their applicable dependencies matched the test environment. The test environment lacks pip; a metadata-based dependency check substituted for pip check. See the validation logs in REVIEW/ for commands, executed scope and unverified features.
 
 ## H. How to run
 Follow SETUP.md. Create a Python 3.12 virtual environment, install requirements.txt and copy .env.example for a new extraction. Run python main.py, then open http://127.0.0.1:8000. In a second terminal run python -m tkinter, then python run_desktop.py. Run python -m pytest tests -q for validation.
@@ -42,7 +42,7 @@ The web/API project is ready for local educational development and a synthetic-d
 Added a responsive hospital workspace, role-specific staff permissions, editable doctor
 schedules and leave, date-specific slot availability, pending expiry, private in-app
 notifications, aggregate bed lifecycle actions and full backup/restore. See
-OPERATIONS_GUIDE.md, DEPLOYMENT.md and VALIDATION.txt for behavior and verification.
+OPERATIONS_GUIDE.md, DEPLOYMENT.md and the validation logs in REVIEW/ for behavior and verification.
 Hosting and email/SMS remain unconnected; no automatic external messages are sent.
 
 ## MediMitra voice navigation extension — October 2026
