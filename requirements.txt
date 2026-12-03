@@ -1,5 +1,5 @@
 # Tested with CPython 3.12.14; pinned dependencies for repeatable installation.
-annotated-doc==0.0.5
+annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.15.1
 beautifulsoup4==4.15.0
