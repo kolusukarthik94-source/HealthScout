@@ -74,6 +74,9 @@ async def serve(listener: socket.socket, ready_file: Path) -> None:
     # Uvicorn replays SIGTERM after graceful shutdown. Let that replay return so
     # this wrapper can remove its readiness file before the process exits.
     previous_term_handler = signal.signal(signal.SIGTERM, lambda *_: None)
+    previous_break_handler = None
+    if hasattr(signal, "SIGBREAK"):
+        previous_break_handler = signal.signal(signal.SIGBREAK, lambda *_: setattr(server, "should_exit", True))
     try:
         await server.serve(sockets=[listener])
     finally:
@@ -81,6 +84,8 @@ async def serve(listener: socket.socket, ready_file: Path) -> None:
         await asyncio.gather(publisher, return_exceptions=True)
         ready_file.unlink(missing_ok=True)
         signal.signal(signal.SIGTERM, previous_term_handler)
+        if previous_break_handler is not None:
+            signal.signal(signal.SIGBREAK, previous_break_handler)
 
 
 def main() -> int:

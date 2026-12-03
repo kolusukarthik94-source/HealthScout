@@ -2,6 +2,7 @@
 import errno
 import json
 import os
+import signal
 from pathlib import Path
 import socket
 import subprocess
@@ -90,7 +91,8 @@ def test_real_server_readiness_and_stop_with_occupied_port(tmp_path):
         occupied_port = unrelated.getsockname()[1]
         env["PORT"] = str(occupied_port)
         child = subprocess.Popen([sys.executable, str(root / "scripts/launcher_server.py"),
-                                  "--ready-file", str(ready)], cwd=root, env=env, stdout=log, stderr=log)
+                                  "--ready-file", str(ready)], cwd=root, env=env, stdout=log, stderr=log,
+                                 creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
         try:
             deadline = time.monotonic() + 40
             while not ready.exists() and child.poll() is None and time.monotonic() < deadline:
@@ -107,10 +109,12 @@ def test_real_server_readiness_and_stop_with_occupied_port(tmp_path):
             with urlopen(payload["url"], timeout=10) as response:
                 assert response.status == 200
                 assert b"HealthScout" in response.read()
-            child.terminate()
+            if os.name == "nt":
+                child.send_signal(signal.CTRL_BREAK_EVENT)
+            else:
+                child.terminate()
             child.wait(timeout=12)
-            if os.name == "posix":
-                assert not ready.exists()
+            assert not ready.exists()
             with socket.socket() as probe:
                 assert probe.connect_ex(("127.0.0.1", url.port)) != 0
             # Stopping our child must leave the original listener intact.
