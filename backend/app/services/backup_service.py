@@ -3,6 +3,7 @@
 Uploaded schema is never executed. Only rows from an identical trusted schema
 are copied with bound parameters. Restore revokes every session.
 """
+import contextlib
 import os
 import sqlite3
 import tempfile
@@ -23,12 +24,17 @@ def tables(conn):
 
 
 def full_backup():
-    with db.get_connection() as conn, sqlite3.connect(':memory:') as target:
+    with db.get_connection() as conn, contextlib.closing(sqlite3.connect(':memory:')) as target:
         conn.backup(target)
         target.execute('DELETE FROM sessions')
         target.execute('DELETE FROM recovery_codes')
         target.commit()
-        return target.serialize()
+        with tempfile.TemporaryDirectory(prefix='healthscout-backup-') as temp:
+            snapshot = Path(temp) / 'snapshot.db'
+            with contextlib.closing(sqlite3.connect(snapshot)) as stored:
+                target.backup(stored)
+                stored.commit()
+            return snapshot.read_bytes()
 
 
 def restore_backup(payload,actor_id):
@@ -36,7 +42,7 @@ def restore_backup(payload,actor_id):
         raise ValueError('Choose a HealthScout database backup smaller than 50 MB.')
     with tempfile.TemporaryDirectory(prefix='healthscout-restore-') as temp:
         upload=Path(temp)/'backup.db';upload.write_bytes(payload);os.chmod(upload,0o600)
-        with sqlite3.connect(f'{upload.as_uri()}?mode=ro&immutable=1',uri=True) as source:
+        with contextlib.closing(sqlite3.connect(f'{upload.as_uri()}?mode=ro&immutable=1',uri=True)) as source:
             source.execute('PRAGMA trusted_schema=OFF')
             # Limit work on malformed uploads as well as file size.
             remaining=[2000]
@@ -60,8 +66,9 @@ def restore_backup(payload,actor_id):
                     backup_dir=db.db_path.parent/'backups';backup_dir.mkdir(mode=0o700,exist_ok=True)
                     safety=backup_dir/('before-restore-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.db')
                     fd=os.open(safety,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
-                    with sqlite3.connect(safety) as target:
+                    with contextlib.closing(sqlite3.connect(safety)) as target:
                         conn.backup(target)
+                        target.commit()
                     conn.execute('BEGIN IMMEDIATE')
                     conn.execute('PRAGMA defer_foreign_keys=ON')
                     names=tables(conn)

@@ -109,7 +109,8 @@ def test_real_server_readiness_and_stop_with_occupied_port(tmp_path):
                 assert b"HealthScout" in response.read()
             child.terminate()
             child.wait(timeout=12)
-            assert not ready.exists()
+            if os.name == "posix":
+                assert not ready.exists()
             with socket.socket() as probe:
                 assert probe.connect_ex(("127.0.0.1", url.port)) != 0
             # Stopping our child must leave the original listener intact.

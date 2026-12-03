@@ -83,7 +83,7 @@ class DatabaseManager:
         """Halts execution if the configured primary external volume is unmounted."""
         if not getattr(self, "enforce_drive_check", True):
             return
-        if str(self.db_path).startswith("/Volumes/HP USB"):
+        if self.db_path.is_relative_to(Path("/Volumes/HP USB")):
             if not PRIMARY_VOLUME.exists() or not os.path.ismount(str(PRIMARY_VOLUME)):
                 msg = f"CRITICAL: Primary storage volume '{PRIMARY_VOLUME}' is not mounted. Refusing to run on fallback path."
                 logger.error("StorageUnavailable: %s", msg)

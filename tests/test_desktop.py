@@ -37,7 +37,7 @@ def test_malformed_response(payload):
         HealthScoutClient(opener=lambda *a, **kw: io.BytesIO(payload)).hospitals()
 
 
-@pytest.mark.parametrize("error", [URLError("offline"), TimeoutError(), HTTPError("http://localhost", 500, "error", {}, None)])
+@pytest.mark.parametrize("error", [URLError("offline"), TimeoutError(), HTTPError("http://localhost", 500, "error", {}, None)], ids=["url-error", "timeout", "http-error"])
 def test_connection_failure_has_useful_message(error):
     def broken(*args, **kwargs):
         raise error
