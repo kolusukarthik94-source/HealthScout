@@ -70,3 +70,33 @@ backups/
 
 # Node
 node_modules/
+
+
+# Local AI development tools
+/.opencode/
+/AGENTS.md
+/.claude/
+/.cursor/
+/graphify-out/
+
+# Local academic documentation
+/healthscout.pdf
+
+# Generated review artifacts
+/REVIEW/*_validation.txt
+/REVIEW/source_fixes.patch
+
+# SQLite temporary files
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Local editor configuration
+.vscode/
+.idea/
