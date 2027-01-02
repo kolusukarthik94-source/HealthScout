@@ -56,7 +56,6 @@ The gradient adaptation uses local CSS and adds no runtime dependency. No imager
 | Resource | Decision |
 | --- | --- |
 | UI UX Pro Max | Installed skill used for accessible authentication, native controls, targets and consistent theme guidance; translated into existing components. |
-| Ponytail | Existing AGENTS.md and official project guidance used for focused changes, preserved validation and targeted regression checks. |
 | Animista | Reviewed CSS entrance approach; wrote a small original feedback transition using the app's motion scale. No generated CSS copied. |
 | CSS-Tricks | Homepage and Grid article returned HTTP 403. Used MDN's minmax documentation for flexible grids. |
 | Uiverse | Assumed uiverse.io as requested. Reviewed button gallery; retained and refined existing native buttons instead of importing a competing style. No community code copied. |
